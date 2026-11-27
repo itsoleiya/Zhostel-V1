@@ -3,7 +3,7 @@ import Hero from "../components/Hero";
 import { heroes } from "../data/pages";
 import {
   ADDITIONAL_GUEST_RATE, DOWNPAYMENT_RATE, MENU_MIN_PAX, downpaymentNote, eventTypes, exclusions, inclusions, menuNote, menuSets,
-  packagesIntro, peso, spaces, startTimes,
+  packagesIntro, peso, priceDisclaimer, spaces, startTimes,
 } from "../data/eventPackages";
 import { supabase } from "../lib/supabase";
 import { usePageMeta } from "../utils/meta";
@@ -129,6 +129,7 @@ export default function EventPackages() {
                 </li>
               ))}
             </ul>
+            <p className="ep-disclaimer">{priceDisclaimer}</p>
           </div>
         </section>
 

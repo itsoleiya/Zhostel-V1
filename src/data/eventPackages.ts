@@ -46,6 +46,8 @@ export const exclusions = [
   "Other Additional Services upon Request",
 ];
 
+export const priceDisclaimer = "Please note that package prices are starting rates and may vary depending on the final quotation, event requirements, and agreed arrangements.";
+
 export const ADDITIONAL_GUEST_RATE = 1500;
 
 /** Downpayment to reserve a slot: share of the estimated total. Non-refundable. */
@@ -70,11 +72,11 @@ export type Space = {
 };
 
 export const spaces: Space[] = [
-  { id: "sundeck", name: "Sundeck", capacityLabel: "50 pax", capacity: 50, rate: 75000, rooms: 2, parking: 2, image: `${IMG}/sundeck.webp` },
-  { id: "roofdeck", name: "Roofdeck", option: "Option 1: Roofdeck A or B", capacityLabel: "40 pax", capacity: 40, rate: 60000, rooms: 2, parking: 2, image: `${IMG}/roofdeck.webp` },
-  { id: "roofdeck-both", name: "Roofdeck", option: "Option 2: Both Roofdecks", capacityLabel: "80 pax", capacity: 80, rate: 120000, rooms: 2, parking: 2, image: `${IMG}/roofdeck-both.webp` },
-  { id: "salakot", name: "Salakot Lounge", capacityLabel: "30–60 pax", capacity: 60, rate: 50000, rooms: 1, parking: 1, image: `${IMG}/salakot.webp` },
-  { id: "theater", name: "Theater", capacityLabel: "15 pax", capacity: 15, rate: 20000, rooms: 1, parking: 1, idealFor: "Movie / Screening Nights and KTV", image: `${IMG}/theater.webp` },
+  { id: "sundeck", name: "Sundeck", capacityLabel: "50 pax", capacity: 50, rate: 40000, rooms: 2, parking: 2, image: `${IMG}/sundeck.webp` },
+  { id: "roofdeck", name: "Roofdeck", option: "Option 1: Roofdeck A or B", capacityLabel: "40 pax", capacity: 40, rate: 30000, rooms: 2, parking: 2, image: `${IMG}/roofdeck.webp` },
+  { id: "roofdeck-both", name: "Roofdeck", option: "Option 2: Both Roofdecks", capacityLabel: "80 pax", capacity: 80, rate: 70000, rooms: 2, parking: 2, image: `${IMG}/roofdeck-both.webp` },
+  { id: "salakot", name: "Salakot Lounge", capacityLabel: "30–60 pax", capacity: 60, rate: 30000, rooms: 1, parking: 1, image: `${IMG}/salakot.webp` },
+  { id: "theater", name: "Theater", capacityLabel: "15 pax", capacity: 15, rate: 10000, rooms: 1, parking: 1, idealFor: "Movie / Screening Nights and KTV", image: `${IMG}/theater.webp` },
   { id: "custom", name: "Custom", capacityLabel: "Flexible", capacity: null, rate: null, rooms: null, parking: null, idealFor: "Special setups",
     quoteNote: "Tell us your plan and our team will put together a package with a personalized quote.", image: `${IMG}/custom.webp` },
 ];
