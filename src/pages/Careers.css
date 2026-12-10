@@ -62,3 +62,5 @@
   .job-card__body { grid-template-columns: 1fr; gap: 18px; }
   .apply-form__row { grid-template-columns: 1fr; }
 }
+/* Desktop: the footer's "Need Help" box rises ~87px into the last section, so leave room for it. */
+@media (min-width: 992px) { .careers > .section:last-child > .container { padding-bottom: 152px; } }

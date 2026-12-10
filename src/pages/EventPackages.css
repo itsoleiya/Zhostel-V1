@@ -96,3 +96,5 @@
   .ep-banner h1 { font-size: 34px; }
   .ep-banner p { font-size: 16px; }
 }
+/* Desktop: the footer's "Need Help" box rises ~87px into the last section, so leave room for it. */
+@media (min-width: 992px) { .ep > .section:last-child > .container { padding-bottom: 152px; } }
