@@ -11,6 +11,7 @@ import "./InquiryWizard.css";
 
 const BANNER_IMG = "/events/packages/salakot-banner.webp";
 const BANNER_IMG_SMALL = "/events/packages/salakot-banner-960.webp";
+const XMAS_ART = "/events/packages/salakot-christmas.webp"; // December banner illustration
 
 export default function EventPackages() {
   usePageMeta({
@@ -38,13 +39,27 @@ export default function EventPackages() {
 
   return (
     <>
-      <section className="ep-banner" style={{ backgroundImage: `linear-gradient(90deg, rgba(48,6,10,.92) 0%, rgba(48,6,10,.75) 45%, rgba(48,6,10,.25) 100%), url(${BANNER_IMG})` }}>
-        <div className="container ep-banner__inner">
-          <h1>{banner.title} <span>{banner.accent}</span></h1>
-          <p>{bannerText(salakotRate)}</p>
-          <button type="button" className="ep-banner__btn" onClick={() => { if (xmas) setPreset((p) => ({ space: "salakot", event: "christmas", nonce: p.nonce + 1 })); toForm(); }}>Unlock your date</button>
-        </div>
-      </section>
+      {xmas ? (
+        <section className="ep-banner ep-banner--xmas">
+          <div className="container ep-banner__grid">
+            <div className="ep-banner__inner">
+              <h1>{banner.title} <span>{banner.accent}</span></h1>
+              <p>{bannerText(salakotRate)}</p>
+              <button type="button" className="ep-banner__btn" onClick={() => { setPreset((p) => ({ space: "salakot", event: "christmas", nonce: p.nonce + 1 })); toForm(); }}>Unlock your date</button>
+            </div>
+            <img className="ep-banner__art" src={XMAS_ART} width={1131} height={1600}
+              alt="Illustration of Z Hostel at night dressed for Christmas, with the glowing Salakot sign on the ground floor" />
+          </div>
+        </section>
+      ) : (
+        <section className="ep-banner" style={{ backgroundImage: `linear-gradient(90deg, rgba(48,6,10,.92) 0%, rgba(48,6,10,.75) 45%, rgba(48,6,10,.25) 100%), url(${BANNER_IMG})` }}>
+          <div className="container ep-banner__inner">
+            <h1>{banner.title} <span>{banner.accent}</span></h1>
+            <p>{bannerText(salakotRate)}</p>
+            <button type="button" className="ep-banner__btn" onClick={toForm}>Unlock your date</button>
+          </div>
+        </section>
+      )}
       <main id="content" className="ep">
         <section className="section section--white ep-intro">
           <div className="container text-center">
