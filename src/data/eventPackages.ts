@@ -78,7 +78,7 @@ export type Space = {
 };
 
 export const spaces: Space[] = [
-  { id: "salakot", name: "Salakot Bar & Restaurant", tag: "New", tagline: "Streetside resto-bar, ground floor of Z.", capacityLabel: "30–60 pax", capacity: 60, rate: 30000, rooms: 1, parking: 1, image: `${IMG}/salakot-banner-960.webp` },
+  { id: "salakot", name: "Salakot Bar & Restaurant", tag: "New", tagline: "Streetside resto-bar, ground floor of Z.", capacityLabel: "30–60 pax", capacity: 60, rate: 30000, rooms: 1, parking: 1, image: `${IMG}/salakot-card.webp` },
   { id: "sundeck", name: "Sundeck", capacityLabel: "50 pax", capacity: 50, rate: 40000, rooms: 2, parking: 2, image: `${IMG}/sundeck.webp` },
   { id: "roofdeck", name: "Roofdeck", option: "Option 1: Roofdeck A or B", capacityLabel: "40 pax", capacity: 40, rate: 30000, rooms: 2, parking: 2, image: `${IMG}/roofdeck.webp` },
   { id: "roofdeck-both", name: "Roofdeck", option: "Option 2: Both Roofdecks", capacityLabel: "80 pax", capacity: 80, rate: 70000, rooms: 2, parking: 2, image: `${IMG}/roofdeck-both-v2.webp` },
