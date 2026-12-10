@@ -10,6 +10,8 @@ export const packagesIntro = {
   badge: "No venue fee!",
   badgeNote: "Enjoy our event spaces with fully consumable rates",
   phone: "+63 917 316 9362",
+  /** Both numbers guests can call (guide + poster). */
+  phones: ["0917 316 9362", "0945 597 7596"],
   email: "reservations@zhostel.com",
 };
 
@@ -67,15 +69,19 @@ export type Space = {
   parking: number | null;
   /** Shown instead of the rate/facts for the custom option. */
   quoteNote?: string;
+  /** Small badge on the card, e.g. "New". */
+  tag?: string;
+  /** One line under the name, e.g. "Streetside resto-bar, ground floor of Z." */
+  tagline?: string;
   idealFor?: string;
   image: string;
 };
 
 export const spaces: Space[] = [
+  { id: "salakot", name: "Salakot Lounge", tag: "New", tagline: "Streetside resto-bar, ground floor of Z.", capacityLabel: "30–60 pax", capacity: 60, rate: 30000, rooms: 1, parking: 1, image: `${IMG}/salakot.webp` },
   { id: "sundeck", name: "Sundeck", capacityLabel: "50 pax", capacity: 50, rate: 40000, rooms: 2, parking: 2, image: `${IMG}/sundeck.webp` },
   { id: "roofdeck", name: "Roofdeck", option: "Option 1: Roofdeck A or B", capacityLabel: "40 pax", capacity: 40, rate: 30000, rooms: 2, parking: 2, image: `${IMG}/roofdeck.webp` },
   { id: "roofdeck-both", name: "Roofdeck", option: "Option 2: Both Roofdecks", capacityLabel: "80 pax", capacity: 80, rate: 70000, rooms: 2, parking: 2, image: `${IMG}/roofdeck-both.webp` },
-  { id: "salakot", name: "Salakot Lounge", capacityLabel: "30–60 pax", capacity: 60, rate: 30000, rooms: 1, parking: 1, image: `${IMG}/salakot.webp` },
   { id: "theater", name: "Theater", capacityLabel: "15 pax", capacity: 15, rate: 10000, rooms: 1, parking: 1, idealFor: "Movie / Screening Nights and KTV", image: `${IMG}/theater.webp` },
   { id: "custom", name: "Custom", capacityLabel: "Flexible", capacity: null, rate: null, rooms: null, parking: null, idealFor: "Special setups",
     quoteNote: "Tell us your plan and our team will put together a package with a personalized quote.", image: `${IMG}/custom.webp` },
@@ -117,3 +123,41 @@ export const menuSets: MenuSet[] = [
 export const startTimes = ["11:00 AM", "1:00 PM", "3:00 PM", "5:00 PM", "6:00 PM", "7:00 PM", "8:00 PM", "Not sure yet"];
 
 export const peso = (n: number) => "₱" + n.toLocaleString("en-PH");
+
+
+/* ---------- Banner (switches by itself: Christmas in December, year-round otherwise) ---------- */
+export const isChristmasSeason = (now = new Date()) => new Date(now.getTime() + 8 * 3600e3).getUTCMonth() === 11; // Manila time
+export const banners = {
+  christmas: { title: "Christmas party venue:", accent: "unlocked." },
+  yearRound: { title: "Party venue:", accent: "unlocked." },
+};
+export const bannerText = (from: number) =>
+  `Welcome to Salakot, the new streetside resto-bar downstairs at Z Hostel. Parties from ${peso(from)}, fully consumable. No venue fee.`;
+
+/* ---------- 4-step inquiry form (from the Salakot Quick Guide) ---------- */
+export const formEventTypes = [
+  { id: "christmas", label: "Christmas party", icon: "🎄", seasonal: true },
+  { id: "barkada", label: "Barkada night", icon: "🍻" },
+  { id: "birthday", label: "Birthday", icon: "🎂" },
+  { id: "office", label: "Office party", icon: "💼" },
+  { id: "private", label: "Private event", icon: "🔑" },
+  { id: "special", label: "Special occasion", icon: "🥂" },
+];
+
+/** Spaces in the form, in the guide's order. "custom" = Help me choose. */
+export const formSpaces = [
+  { id: "salakot", label: "Salakot", line: "Streetside resto-bar, 30-60 guests", tag: "New" },
+  { id: "roofdeck", label: "Roofdeck A or B", line: "Up to 40 guests" },
+  { id: "roofdeck-both", label: "Both Roofdecks", line: "Up to 80 guests" },
+  { id: "sundeck", label: "Sundeck", line: "Up to 50 guests" },
+  { id: "theater", label: "Theater", line: "Movies and KTV, up to 15 guests" },
+  { id: "custom", label: "Help me choose", line: "We'll suggest the best fit" },
+];
+
+export const formFood = [
+  { id: "", label: "Order from the menu", line: "Fully consumable" },
+  { id: "marilag", label: "Marilag set", line: "₱1,800 per person" },
+  { id: "hiraya", label: "Hiraya set", line: "₱2,500 per person" },
+  { id: "sinag", label: "Sinag set", line: "₱3,000 per person" },
+  { id: "custom", label: "Custom menu", line: "We'll quote it for you" },
+];

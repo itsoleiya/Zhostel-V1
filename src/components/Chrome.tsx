@@ -1,9 +1,36 @@
 import { useEffect, useRef, useState } from "react";
+import { useLocation } from "react-router-dom";
 import { site } from "../data/site";
 import "./Chrome.css";
 
 /** "|| book now ||" fixed tab on the right edge. */
 export function BookFloat() {
+  const { pathname } = useLocation();
+  const onPackages = /^\/event-packages\/?$/.test(pathname);
+  // Hide the tab while the inquiry form itself is on screen (it would sit on top of the form on phones).
+  const [formInView, setFormInView] = useState(false);
+  useEffect(() => {
+    if (!onPackages || !("IntersectionObserver" in window)) return;
+    let io: IntersectionObserver | null = null;
+    const t = setTimeout(() => {
+      const el = document.getElementById("inquire");
+      if (!el) return;
+      io = new IntersectionObserver(([e]) => setFormInView(e.isIntersecting), { threshold: 0.05 });
+      io.observe(el);
+    }, 500);
+    return () => { clearTimeout(t); io?.disconnect(); setFormInView(false); };
+  }, [onPackages]);
+  // On the Event Packages page the tab opens the inquiry form instead of hotel booking (Salakot Quick Guide).
+  if (onPackages) {
+    if (formInView) return null;
+    return (
+      <div className="book-float">
+        <a href="#inquire" onClick={(e) => { e.preventDefault(); document.getElementById("inquire")?.scrollIntoView({ behavior: "smooth", block: "start" }); }}>
+          || unlock your date ||
+        </a>
+      </div>
+    );
+  }
   return (
     <div className="book-float">
       <a href={site.bookingUrl} target="_blank" rel="noopener noreferrer">

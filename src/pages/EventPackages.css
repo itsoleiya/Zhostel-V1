@@ -76,3 +76,21 @@
 .ep-dpnote { background: #fff6dc; border-left: 4px solid var(--yellow); padding: 12px 14px; margin: 20px 0 0; font-size: 14px; line-height: 1.5; }
 .ep-space__note { font-size: 14px; line-height: 1.5; margin: 0 0 18px; }
 .ep-disclaimer { text-align: center; font-size: 13px; font-style: italic; color: var(--muted); max-width: 680px; margin: 24px auto 0; line-height: 1.5; }
+/* Salakot banner (Quick Guide change 1) */
+.ep-banner { background: #30060a center / cover no-repeat; color: #fff; min-height: 560px; display: flex; align-items: center; padding: 140px 0 80px; }
+.ep-banner__inner { max-width: 1100px; }
+.ep-banner h1 { font: 800 52px/1.1 var(--font-display); margin: 0 0 18px; max-width: 640px; color: #fff; }
+.ep-banner h1 span { color: #fbb829; display: block; }
+.ep-banner p { font-size: 18px; line-height: 1.55; max-width: 520px; margin: 0 0 28px; color: #f3e9e6; }
+.ep-banner__btn { font: 800 16px/1 var(--font-button); background: #fbb829; color: #2a0508; border: 0; border-radius: 8px; padding: 16px 26px; cursor: pointer; }
+.ep-banner__btn:hover { background: #ffc94d; }
+.ep-banner__btn:focus-visible { outline: 3px solid #fff; outline-offset: 3px; }
+/* Salakot first card (change 2) */
+.ep-tag { display: inline-block; vertical-align: middle; margin-left: 10px; background: #fbb829; color: #2a0508; font: 800 11px/1 var(--font-body); letter-spacing: .06em; text-transform: uppercase; padding: 5px 8px; border-radius: 4px; }
+.ep-space__tagline { margin: 6px 0 0; font-size: 14px; font-weight: 700; color: #5c0f16; }
+.ep-inquire { background: #f6efe9; }
+@media (max-width: 760px) {
+  .ep-banner { min-height: 0; padding: 110px 0 56px; }
+  .ep-banner h1 { font-size: 34px; }
+  .ep-banner p { font-size: 16px; }
+}

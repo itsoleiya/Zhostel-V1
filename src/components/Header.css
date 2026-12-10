@@ -80,6 +80,8 @@
   .site-header__share b::before { opacity: 0; }
   .menu-tab { top: 50px; padding: 5px 14px; min-width: 50px; min-height: 50px; z-index: 40; }
   .menu-tab:hover { padding: 5px 14px; }
+  .menu-tab { box-shadow: 0 2px 8px rgba(0,0,0,.18); }
+  .menu-tab.is-tucked { opacity: 0; pointer-events: none; }
   .menu-tab b { display: none; }
   .menu-panel { width: 100%; left: -100%; }
   .menu-panel__logo { display: none; }

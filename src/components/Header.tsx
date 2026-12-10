@@ -8,6 +8,19 @@ import "./Header.css";
 export default function Header() {
   const [open, setOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
+  // Phones: tuck the menu button away while scrolling down so it never sits on top of text; back on scroll up.
+  const [tucked, setTucked] = useState(false);
+  useEffect(() => {
+    let last = window.scrollY;
+    const f = () => {
+      const y = window.scrollY;
+      if (Math.abs(y - last) < 8) return;
+      setTucked(y > 120 && y > last);
+      last = y;
+    };
+    window.addEventListener("scroll", f, { passive: true });
+    return () => window.removeEventListener("scroll", f);
+  }, []);
   const panelRef = useRef<HTMLDivElement>(null);
   const tabRef = useRef<HTMLButtonElement>(null);
   const { pathname, hash } = useLocation();
@@ -63,7 +76,7 @@ export default function Header() {
       <button
         ref={tabRef}
         type="button"
-        className={`menu-tab${open ? " is-hidden" : ""}`}
+        className={`menu-tab${open ? " is-hidden" : ""}${tucked ? " is-tucked" : ""}`}
         aria-expanded={open}
         aria-controls="site-menu"
         onClick={() => setOpen(true)}
