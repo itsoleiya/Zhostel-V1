@@ -79,7 +79,7 @@
 .ep-space__note { font-size: 14px; line-height: 1.5; margin: 0 0 18px; }
 .ep-disclaimer { text-align: center; font-size: 13px; font-style: italic; color: var(--muted); max-width: 680px; margin: 24px auto 0; line-height: 1.5; }
 /* Salakot banner (Quick Guide change 1) */
-.ep-banner { background: #30060a center / cover no-repeat; color: #fff; min-height: 560px; display: flex; align-items: center; padding: 140px 0 80px; }
+.ep-banner { background: #30060a 65% center / cover no-repeat; color: #fff; min-height: 560px; display: flex; align-items: center; padding: 140px 0 80px; }
 .ep-banner__inner { max-width: 1100px; }
 .ep-banner h1 { font: 800 52px/1.1 var(--font-display); margin: 0 0 18px; max-width: 640px; color: #fff; }
 .ep-banner h1 span { color: #fbb829; display: block; }
@@ -98,3 +98,4 @@
 }
 /* Desktop: the footer's "Need Help" box rises ~87px into the last section, so leave room for it. */
 @media (min-width: 992px) { .ep > .section:last-child > .container { padding-bottom: 152px; } }
+@media (max-width: 760px) { .ep-banner { background-image: linear-gradient(180deg, rgba(48,6,10,.55), rgba(48,6,10,.9)), url(/events/packages/salakot-banner-960.webp) !important; background-position: 70% center; } }

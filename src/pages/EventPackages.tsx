@@ -9,7 +9,8 @@ import "./pages.css";
 import "./EventPackages.css";
 import "./InquiryWizard.css";
 
-const SALAKOT_IMG = "/events/packages/salakot.webp";
+const BANNER_IMG = "/events/packages/salakot-banner.webp";
+const BANNER_IMG_SMALL = "/events/packages/salakot-banner-960.webp";
 
 export default function EventPackages() {
   usePageMeta({
@@ -37,7 +38,7 @@ export default function EventPackages() {
 
   return (
     <>
-      <section className="ep-banner" style={{ backgroundImage: `linear-gradient(90deg, rgba(48,6,10,.92) 0%, rgba(48,6,10,.75) 45%, rgba(48,6,10,.25) 100%), url(${SALAKOT_IMG})` }}>
+      <section className="ep-banner" style={{ backgroundImage: `linear-gradient(90deg, rgba(48,6,10,.92) 0%, rgba(48,6,10,.75) 45%, rgba(48,6,10,.25) 100%), url(${BANNER_IMG})` }}>
         <div className="container ep-banner__inner">
           <h1>{banner.title} <span>{banner.accent}</span></h1>
           <p>{bannerText(salakotRate)}</p>
@@ -126,7 +127,7 @@ export default function EventPackages() {
 
         <section ref={formRef} id="inquire" className="section section--white ep-inquire" aria-label="Unlock your date">
           <div className="container">
-            <InquiryWizard preset={preset} image={SALAKOT_IMG} />
+            <InquiryWizard preset={preset} image={BANNER_IMG_SMALL} />
           </div>
         </section>
       </main>
