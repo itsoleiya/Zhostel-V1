@@ -16,7 +16,7 @@ export default function EventPackages() {
   usePageMeta({
     title: "Event Packages | Z Hostel",
     path: "/event-packages/",
-    description: "Barkada, birthday, corporate and private events at Z Hostel, Poblacion Makati. No venue fee: fully consumable packages for the Sundeck, Roofdeck, Salakot Lounge and Theater.",
+    description: "Barkada, birthday, corporate and private events at Z Hostel, Poblacion Makati. No venue fee: fully consumable packages for the Sundeck, Roofdeck, Salakot Bar & Restaurant and Theater.",
   });
 
   const formRef = useRef<HTMLElement>(null);
@@ -68,7 +68,8 @@ export default function EventPackages() {
                 <li key={s.id} className="ep-space">
                   <img src={s.image} alt={`${s.name} at Z Hostel`} loading="lazy" width={800} height={533} />
                   <div className="ep-space__body">
-                    <h3>{s.name}{s.tag && <span className="ep-tag">{s.tag}</span>}</h3>
+                    {s.tag && <span className="ep-tag">{s.tag}</span>}
+                    <h3>{s.name}</h3>
                     {s.tagline && <p className="ep-space__tagline">{s.tagline}</p>}
                     {s.option && <p className="ep-space__opt">{s.option}</p>}
                     {s.rate !== null
