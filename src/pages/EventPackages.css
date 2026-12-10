@@ -1,4 +1,6 @@
-.ep .section { padding-top: 80px; padding-bottom: 80px; }
+/* One layer of spacing only (the site default adds 132/128px on .container, which doubled the gaps). */
+.ep .section { padding-top: 0; padding-bottom: 0; }
+.ep .section > .container { padding-top: 64px; padding-bottom: 64px; }
 .ep a { text-decoration: underline; }
 .ep-title { font: 800 48px/1.1 var(--font-display); margin: 0 0 16px; color: #000; }
 .ep-lede { max-width: 680px; margin: 0 auto; font-size: 17px; line-height: 1.6; }
@@ -64,7 +66,7 @@
 .ep-done h3 { font: 800 26px/1.2 var(--font-display); margin: 0 0 10px; }
 .ep-hp { position: absolute; left: -9999px; width: 1px; height: 1px; overflow: hidden; }
 @media (max-width: 760px) {
-  .ep .section { padding-top: 56px; padding-bottom: 56px; }
+  .ep .section > .container { padding-top: 40px; padding-bottom: 40px; }
   .ep-title { font-size: 34px; }
   .ep-h2 { font-size: 28px; }
   .ep-incwrap { grid-template-columns: 1fr; gap: 26px; }
