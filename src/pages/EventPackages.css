@@ -101,13 +101,9 @@
 @media (max-width: 760px) { .ep-banner { background-image: linear-gradient(180deg, rgba(48,6,10,.55), rgba(48,6,10,.9)), url(/events/packages/salakot-banner-960.webp) !important; background-position: 70% center; } }
 
 
-/* Poster fonts (self-hosted, OFL): Ysabeau = flared poster lettering, D-DIN = small letterspaced details.
+/* Poster fonts: Maragsa Display (John David Maza, free; the font used on the Salakot poster) + D-DIN for small details.
    Only downloaded when the December banner is on screen. */
-@font-face { font-family: "Ysabeau"; font-weight: 600; font-display: swap; src: url(/events/packages/fonts/ysabeau-latin-600-normal.woff2) format("woff2"); }
-@font-face { font-family: "Ysabeau"; font-weight: 700; font-display: swap; src: url(/events/packages/fonts/ysabeau-latin-700-normal.woff2) format("woff2"); }
-@font-face { font-family: "Ysabeau"; font-weight: 700; font-display: swap; src: url(/events/packages/fonts/ysabeau-latin-ext-700-normal.woff2) format("woff2");
-  unicode-range: U+0100-02BA, U+20A0-20AB, U+20AD-20C0; }
-@font-face { font-family: "Ysabeau"; font-weight: 800; font-display: swap; src: url(/events/packages/fonts/ysabeau-latin-800-normal.woff2) format("woff2"); }
+@font-face { font-family: "Maragsa Display"; font-weight: 400; font-display: swap; src: url(/events/packages/fonts/maragsa-display.woff2) format("woff2"); }
 @font-face { font-family: "Poster DIN"; font-weight: 400; font-display: swap; src: url(/events/tabi-tabi-po/assets/fonts/D-DINExp.woff2) format("woff2"); }
 /* December banner (Salakot Web Assets / README for IT). Copy is real HTML text over a "notext" image. */
 .ep-xmas { position: relative; background: #12050a; color: #fff; overflow: hidden; isolation: isolate;
@@ -118,14 +114,14 @@
   background-size: cover; background-position: 70% 100%; background-repeat: no-repeat; }
 .ep-xmas__inner { position: relative; width: 100%; max-width: none; padding: 90px 30px 40px 150px; }
 .ep-xmas__top, .ep-xmas__more { max-width: min(600px, 36vw); }
-.ep-xmas h1 { font: 800 clamp(40px, 4.6vw, 76px)/.98 Ysabeau, var(--font-display); letter-spacing: -.02em; text-transform: uppercase; color: #fff; margin: 0; }
-.ep-xmas__sub { font: 800 clamp(20px, 2vw, 32px)/1.15 Ysabeau, var(--font-display); letter-spacing: -.01em; text-transform: uppercase; color: #fcac08; margin: 10px 0 0; }
+.ep-xmas h1 { font: 400 clamp(40px, 4.6vw, 76px)/.98 "Maragsa Display", var(--font-display); letter-spacing: 0; text-transform: uppercase; color: #fff; margin: 0; }
+.ep-xmas__sub { font: 400 clamp(20px, 2vw, 32px)/1.15 "Maragsa Display", var(--font-display); letter-spacing: .01em; text-transform: uppercase; color: #fcac08; margin: 10px 0 0; }
 .ep-xmas__more { margin-top: clamp(28px, 4vw, 56px); }
-.ep-xmas__eyebrow { font: 700 clamp(24px, 2.2vw, 36px)/1.1 Ysabeau, var(--font-display); color: #fcac08; margin: 0 0 8px; }
-.ep-xmas__line { font: 600 clamp(16px, 1.3vw, 20px)/1.4 Ysabeau, var(--font-body); color: #fff; margin: 0 0 10px; }
-.ep-xmas__offer { font: 700 clamp(18px, 1.5vw, 24px)/1.3 Ysabeau, var(--font-display); color: #fff; margin: 0 0 4px; }
+.ep-xmas__eyebrow { font: 400 clamp(24px, 2.2vw, 36px)/1.1 "Maragsa Display", var(--font-display); color: #fcac08; margin: 0 0 8px; }
+.ep-xmas__line { font: 400 clamp(16px, 1.3vw, 20px)/1.4 "Maragsa Display", var(--font-body); letter-spacing: .01em; color: #fff; margin: 0 0 10px; }
+.ep-xmas__offer { font: 400 clamp(18px, 1.5vw, 24px)/1.3 "Maragsa Display", var(--font-display); letter-spacing: .01em; color: #fff; margin: 0 0 4px; }
 .ep-xmas__details { font: 400 clamp(13px, .95vw, 15px)/1.5 "Poster DIN", var(--font-body); letter-spacing: .06em; color: #e6dcdc; margin: 0; }
-.ep-xmas__btn { margin-top: 24px; font: 800 18px/1 Ysabeau, var(--font-button); background: #fdb827; color: #1d1413; border: 0; border-radius: 8px; padding: 16px 26px; cursor: pointer; }
+.ep-xmas__btn { margin-top: 24px; font: 400 18px/1 "Maragsa Display", var(--font-button); background: #fdb827; color: #1d1413; border: 0; border-radius: 8px; padding: 16px 26px; cursor: pointer; }
 .ep-xmas__btn:hover { background: #ffc94d; }
 .ep-xmas__btn:focus-visible { outline: 3px solid #fff; outline-offset: 3px; }
 /* Phones (<768px): headline over the clear top of the portrait image, details below it. */
