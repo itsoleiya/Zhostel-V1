@@ -13,7 +13,6 @@ const BANNER_IMG = "/events/packages/salakot-banner.webp";
 const BANNER_IMG_SMALL = "/events/packages/salakot-banner-960.webp";
 // December banner (Salakot Web Assets): building on the right, text on the left as real HTML text.
 // Images (xmas-hero-1920/2880/mobile.webp) are set in EventPackages.css (.ep-xmas__art).
-const XMAS_FONTS = "https://fonts.googleapis.com/css2?family=Montserrat:wght@700;800&family=Inter:wght@400;500;600&display=swap";
 
 export default function EventPackages() {
   // Christmas title + link preview (README). Year-round values return in the January publish:
@@ -41,10 +40,6 @@ export default function EventPackages() {
   const xmas = isChristmasSeason();
   const banner = xmas ? banners.christmas : banners.yearRound;
   const salakotRate = spaces.find((s) => s.id === "salakot")?.rate ?? 30000;
-  useEffect(() => {
-    if (!xmas || document.querySelector(`link[href="${XMAS_FONTS}"]`)) return;
-    const l = document.createElement("link"); l.rel = "stylesheet"; l.href = XMAS_FONTS; document.head.appendChild(l);
-  }, [xmas]);
 
   return (
     <>
