@@ -1,6 +1,6 @@
 import { useCallback, useEffect, useRef, useState } from "react";
 import {
-  ADDITIONAL_GUEST_RATE, bannerText, banners, eventTypes, exclusions, inclusions, isChristmasSeason, menuNote, menuSets,
+  ADDITIONAL_GUEST_RATE, bannerText, banners, eventTypes, xmasBanner, exclusions, inclusions, isChristmasSeason, menuNote, menuSets,
   packagesIntro, peso, priceDisclaimer, spaces,
 } from "../data/eventPackages";
 import { usePageMeta } from "../utils/meta";
@@ -11,13 +11,18 @@ import "./InquiryWizard.css";
 
 const BANNER_IMG = "/events/packages/salakot-banner.webp";
 const BANNER_IMG_SMALL = "/events/packages/salakot-banner-960.webp";
-const XMAS_ART = "/events/packages/salakot-christmas.webp"; // December banner illustration
+// December banner (Salakot Web Assets): building on the right, text on the left as real HTML text.
+// Images (xmas-hero-1920/2880/mobile.webp) are set in EventPackages.css (.ep-xmas__art).
+const XMAS_FONTS = "https://fonts.googleapis.com/css2?family=Montserrat:wght@700;800&family=Inter:wght@400;500;600&display=swap";
 
 export default function EventPackages() {
+  // Christmas title + link preview (README). Year-round values return in the January publish:
+  //   title "Event Packages | Z Hostel", image omitted, and the matching entry in scripts/generate-sitemap.mjs.
   usePageMeta({
-    title: "Event Packages | Z Hostel",
+    title: "Christmas Party Venue in Poblacion, Makati | Salakot at Z Hostel",
     path: "/event-packages/",
-    description: "Barkada, birthday, corporate and private events at Z Hostel, Poblacion Makati. No venue fee: fully consumable packages for the Sundeck, Roofdeck, Salakot Bar & Restaurant and Theater.",
+    description: "New streetside resto-bar at Z Hostel. Private parties for 30–60 guests from ₱30,000, fully consumable. No venue fee.",
+    image: "https://zhostel.com/events/packages/og-share-1200x630.jpg",
   });
 
   const formRef = useRef<HTMLElement>(null);
@@ -36,19 +41,28 @@ export default function EventPackages() {
   const xmas = isChristmasSeason();
   const banner = xmas ? banners.christmas : banners.yearRound;
   const salakotRate = spaces.find((s) => s.id === "salakot")?.rate ?? 30000;
+  useEffect(() => {
+    if (!xmas || document.querySelector(`link[href="${XMAS_FONTS}"]`)) return;
+    const l = document.createElement("link"); l.rel = "stylesheet"; l.href = XMAS_FONTS; document.head.appendChild(l);
+  }, [xmas]);
 
   return (
     <>
       {xmas ? (
-        <section className="ep-banner ep-banner--xmas">
-          <div className="container ep-banner__grid">
-            <div className="ep-banner__inner">
-              <h1>{banner.title} <span>{banner.accent}</span></h1>
-              <p>{bannerText(salakotRate)}</p>
-              <button type="button" className="ep-banner__btn" onClick={() => { setPreset((p) => ({ space: "salakot", event: "christmas", nonce: p.nonce + 1 })); toForm(); }}>Unlock your date</button>
+        <section className="ep-xmas" aria-label="New Christmas party venue">
+          <div className="ep-xmas__art" role="img" aria-label={xmasBanner.alt} />
+          <div className="container ep-xmas__inner">
+            <div className="ep-xmas__top">
+              <h1>{xmasBanner.h1}</h1>
+              <p className="ep-xmas__sub">{xmasBanner.subhead}</p>
             </div>
-            <img className="ep-banner__art" src={XMAS_ART} width={1131} height={1600}
-              alt="Illustration of Z Hostel at night dressed for Christmas, with the glowing Salakot sign on the ground floor" />
+            <div className="ep-xmas__more">
+              <p className="ep-xmas__eyebrow">{xmasBanner.eyebrow}</p>
+              <p className="ep-xmas__line">{xmasBanner.line}</p>
+              <p className="ep-xmas__offer">{xmasBanner.offer(salakotRate)}</p>
+              <p className="ep-xmas__details">{xmasBanner.details}</p>
+              <button type="button" className="ep-xmas__btn" onClick={() => { setPreset((p) => ({ space: "salakot", event: "christmas", nonce: p.nonce + 1 })); toForm(); }}>{xmasBanner.button}</button>
+            </div>
           </div>
         </section>
       ) : (
@@ -81,7 +95,9 @@ export default function EventPackages() {
             <ul className="ep-spaces">
               {spaces.map((s) => (
                 <li key={s.id} className="ep-space">
-                  <img src={s.image} alt={`${s.name} at Z Hostel`} loading="lazy" width={800} height={533} />
+                  {s.id === "salakot" && xmas
+                    ? <img src={xmasBanner.cardImage} alt={xmasBanner.cardAlt} loading="lazy" width={960} height={720} style={{ objectPosition: "50% 15%" }} />
+                    : <img src={s.image} alt={`${s.name} at Z Hostel`} loading="lazy" width={800} height={533} />}
                   <div className="ep-space__body">
                     {s.tag && <span className="ep-tag">{s.tag}</span>}
                     <h3>{s.name}</h3>

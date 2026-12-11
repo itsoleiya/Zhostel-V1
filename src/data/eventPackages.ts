@@ -131,6 +131,20 @@ export const banners = {
   christmas: { title: "Christmas party venue:", accent: "unlocked." },
   yearRound: { title: "Party venue:", accent: "unlocked." },
 };
+/** December banner copy, from the creative team's "README for IT" (Salakot Web Assets). */
+export const xmasBanner = {
+  h1: "New Christmas party venue.",
+  subhead: "Now taking bookings.",
+  eyebrow: "Meet Salakot.",
+  line: "The new streetside resto-bar, downstairs at Z Hostel.",
+  offer: (from: number) => `Parties from ${peso(from)}, fully consumable`,
+  details: "30–60 guests. 4 hours. No venue fee.",
+  button: "Book your date",
+  alt: "Illustration of Z Hostel in Poblacion at night, decorated for Christmas, with the new Salakot resto-bar glowing on the ground floor",
+  cardImage: "/events/packages/salakot-card-xmas.webp",
+  cardAlt: "Salakot, the streetside resto-bar on the ground floor of Z Hostel, decorated for Christmas",
+};
+
 export const bannerText = (from: number) =>
   `Welcome to Salakot, the new streetside resto-bar downstairs at Z Hostel. Parties from ${peso(from)}, fully consumable. No venue fee.`;
 

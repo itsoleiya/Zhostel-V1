@@ -34,14 +34,16 @@ const pageTitles = {
   "/": ["Z Hostel", null], "/about-z/": ["About Z | Z Hostel", null],
   "/rooms-and-services/": ["Rooms and Services | Z Hostel", null], "/events-and-activities/": ["Events and Activities | Z Hostel", null],
   "/gallery/": ["Gallery | Z Hostel", null], "/contact-us/": ["Contact Us | Z Hostel", null],
-  "/event-packages/": ["Event Packages | Z Hostel", "Barkada, birthday, corporate and private events at Z Hostel, Poblacion Makati. No venue fee: fully consumable packages."],
+  // Christmas title + link preview until the January publish. Year-round entry to restore then:
+  //   "/event-packages/": ["Event Packages | Z Hostel", "Barkada, birthday, corporate and private events at Z Hostel, Poblacion Makati. No venue fee: fully consumable packages."],
+  "/event-packages/": ["Christmas Party Venue in Poblacion, Makati | Salakot at Z Hostel", "New streetside resto-bar at Z Hostel. Private parties for 30–60 guests from ₱30,000, fully consumable. No venue fee.", "/events/packages/og-share-1200x630.jpg", [1200, 630]],
   "/careers/": ["Careers | Z Hostel", "Join the Z Hostel team in Poblacion, Makati. See our open positions and apply online."], "/blog/": ["Blog | Z Hostel", null],
 };
 const totalPages = Math.ceil(posts.length / perPage);
 for (let i = 2; i <= totalPages; i++) pageTitles[`/blog/page/${i}/`] = [`Blog | Page ${i} of ${totalPages} | Z Hostel`, null];
 for (const p of posts) pageTitles[`/${p.slug}/`] = [`${p.title} | Z Hostel`, (p.excerpt || "").slice(0, 160), p.featuredImage?.src];
 let written = 0;
-for (const [route, [title, desc, image]] of Object.entries(pageTitles)) {
+for (const [route, [title, desc, image, imageSize]] of Object.entries(pageTitles)) {
   const url = site + route;
   let html = shell.replace(/<title>[^<]*<\/title>/, `<title>${esc(title)}</title>`);
   const extra = [
@@ -52,6 +54,10 @@ for (const [route, [title, desc, image]] of Object.entries(pageTitles)) {
   ].filter(Boolean).join("\n    ");
   html = html.replace(/<meta property="og:title" content="[^"]*" \/>/, `<meta property="og:title" content="${esc(title.replace(/ \| Z Hostel$/, ""))}" />`);
   if (image) html = html.replace(/<meta property="og:image" content="[^"]*" \/>/, `<meta property="og:image" content="${esc(/^https?:/.test(image) ? image : (env.VITE_ASSET_ORIGIN || site) + image)}" />`);
+  if (imageSize) {
+    html = html.replace(/<meta property="og:image:width" content="[^"]*" \/>/, `<meta property="og:image:width" content="${imageSize[0]}" />`);
+    html = html.replace(/<meta property="og:image:height" content="[^"]*" \/>/, `<meta property="og:image:height" content="${imageSize[1]}" />`);
+  }
   html = html.replace("</head>", `    ${extra}\n  </head>`);
   const file = route === "/" ? "dist/index.html" : `dist${route}index.html`;
   mkdirSync(dirname(file), { recursive: true });
