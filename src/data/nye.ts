@@ -14,7 +14,7 @@ export const nye = {
   dateShort: "Thu, Dec 31",
   time: "7PM til late",
   dressCode: "White",
-  intro: "Ring in 2027 dressed in white, drink in hand, with a premium view of the fireworks from our decks.",
+  intro: "Ring in 2027 dressed in white, drink in hand, up on the decks of Z Hostel in Poblacion.",
   startsAt: "2026-12-31T19:00:00+08:00",
   /** Online requests stop here (same as reservation_events.closes_at). */
   closesAt: "2026-12-31T18:00:00+08:00",
@@ -24,20 +24,21 @@ export const nye = {
   og: `${IMG}/og-share-1200x630.jpg`,
   inclusions: [
     { title: "Your drinks", text: "Choice of 2 cocktails, 4 local beers, or 3 Corona beers" },
-    { title: "1 shooter", text: "For the countdown" },
-    { title: "Open buffet", text: "Bar bites all night" },
-    { title: "The view", text: "Exclusive access to your deck for a premium view of the fireworks display" },
+    { title: "1 shooter", text: "Included for every guest" },
+    { title: "Open buffet", text: "Open buffet of bar bites" },
   ],
   venues: [
     {
       id: "sundeck", name: "Sundeck", price: 1500, capacity: 60,
       line: "Up to 60 guests.",
+      extra: "Plus exclusive Sundeck access for a premium view of the fireworks display.",
       poster: `${IMG}/poster-sundeck-720.webp`, posterFull: `${IMG}/nye-white-party-sundeck.jpg`,
       alt: "New Year's Eve White Party at the Sundeck poster, PHP 1,500 per pax",
     },
     {
       id: "roofdeck", name: "Roofdeck", price: 1000, capacity: 150,
       line: "Roofdeck A and B together, up to 150 guests.",
+      extra: "",
       poster: `${IMG}/poster-roofdeck-720.webp`, posterFull: `${IMG}/nye-white-party-roofdeck.jpg`,
       alt: "New Year's Eve White Party at the Roofdeck poster, PHP 1,000 per pax",
     },

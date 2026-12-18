@@ -37,7 +37,7 @@ const pageTitles = {
   // Christmas title + link preview until the January publish. Year-round entry to restore then:
   //   "/event-packages/": ["Event Packages | Z Hostel", "Barkada, birthday, corporate and private events at Z Hostel, Poblacion Makati. No venue fee: fully consumable packages."],
   "/event-packages/": ["Christmas Party Venue in Poblacion, Makati | Salakot at Z Hostel", "New streetside resto-bar at Z Hostel. Private parties for 30–60 guests from ₱30,000, fully consumable. No venue fee.", "/events/packages/og-share-1200x630.jpg", [1200, 630]],
-  "/events/new-years-eve/": ["New Year's Eve White Party at Z Hostel | Sundeck & Roofdeck", "Thursday, Dec 31, 7PM til late. Sundeck PHP 1,500 or Roofdeck PHP 1,000 per pax: drinks, a shooter, open bar bites buffet and a premium view of the fireworks. Dress code: white.", "/events/new-years-eve/og-share-1200x630.jpg", [1200, 630]],
+  "/events/new-years-eve/": ["New Year's Eve White Party at Z Hostel | Sundeck & Roofdeck", "Thursday, Dec 31, 7PM til late. Sundeck PHP 1,500 or Roofdeck PHP 1,000 per pax, with drinks, a shooter and an open buffet of bar bites. Dress code: white.", "/events/new-years-eve/og-share-1200x630.jpg", [1200, 630]],
   "/careers/": ["Careers | Z Hostel", "Join the Z Hostel team in Poblacion, Makati. See our open positions and apply online."], "/blog/": ["Blog | Z Hostel", null],
 };
 const totalPages = Math.ceil(posts.length / perPage);

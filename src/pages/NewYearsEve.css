@@ -69,6 +69,7 @@ body.hero-light .site-header { color: #141414; }
 .nye-inc { list-style: none; padding: 0; margin: 8px 0 32px; display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; }
 .nye-inc li { background: #fff; border-top: 3px solid var(--nye-ink); padding: 20px 18px; display: flex; flex-direction: column; gap: 6px; }
 .nye-inc b { font: 400 28px/1 var(--nye-caps); letter-spacing: .03em; }
+.nye-inc li.nye-inc--sundeck { border-top-color: var(--nye-gold); }
 .nye-inc span { font: 400 17px/1.35 var(--nye-cond); color: #333; }
 .nye-facts { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; margin: 0; }
 .nye-facts div { border-left: 2px solid var(--nye-ink); padding: 2px 0 2px 14px; }

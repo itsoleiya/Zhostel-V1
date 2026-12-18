@@ -19,7 +19,7 @@ export default function NewYearsEve() {
   usePageMeta({
     title: "New Year's Eve White Party at Z Hostel | Sundeck & Roofdeck",
     path: nye.path,
-    description: "Thursday, Dec 31, 7PM til late. Sundeck PHP 1,500 or Roofdeck PHP 1,000 per pax: drinks, a shooter, open bar bites buffet and a premium view of the fireworks. Dress code: white.",
+    description: "Thursday, Dec 31, 7PM til late. Sundeck PHP 1,500 or Roofdeck PHP 1,000 per pax, with drinks, a shooter and an open buffet of bar bites. Dress code: white.",
     image: `https://zhostel.com${nye.og}`,
   });
 
@@ -83,8 +83,8 @@ export default function NewYearsEve() {
       <section className="nye-sec" id="venues" aria-labelledby="nye-venues">
         <div className="container">
           <p className="nye-kicker">Pick your spot</p>
-          <h2 id="nye-venues">Two decks. Same party.</h2>
-          <p className="nye-lead">Everything is included on both decks. The only difference is the price.</p>
+          <h2 id="nye-venues">Two decks. One party.</h2>
+          <p className="nye-lead">Drinks, a shooter and the open buffet are included on both decks.</p>
           <div className="nye-venues">
             {nye.venues.map((v) => (
               <article key={v.id} className="nye-venue">
@@ -95,7 +95,7 @@ export default function NewYearsEve() {
                 <div className="nye-venue__body">
                   <h3>{v.name}</h3>
                   <p className="nye-price"><b>{php(v.price)}</b> <span>per pax</span></p>
-                  <p className="nye-venue__line">{v.line}</p>
+                  <p className="nye-venue__line">{v.line}{v.extra ? <><br /><b>{v.extra}</b></> : null}</p>
                   {soldOut(v.id) ? <p className="nye-soldout">Sold out</p> : phase === "open" ? (
                     <button type="button" className="nye-btn" onClick={() => reserve(v.id)}>Reserve the {v.name}</button>
                   ) : null}
@@ -114,6 +114,7 @@ export default function NewYearsEve() {
             {nye.inclusions.map((i) => (
               <li key={i.title}><b>{i.title}</b><span>{i.text}</span></li>
             ))}
+            <li className="nye-inc--sundeck"><b>Sundeck only</b><span>Exclusive Sundeck access for a premium view of the fireworks display</span></li>
           </ul>
           <dl className="nye-facts">
             <div><dt>When</dt><dd>{nye.dateLong}, {nye.time}</dd></div>

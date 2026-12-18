@@ -21,7 +21,7 @@ export const upcomingEvents: UpcomingEvent[] = [
     startsAt: "2026-12-31T19:00:00+08:00",
     endsAt: "2027-01-01T04:00:00+08:00",
     description:
-      "Dress in white and count down to 2027 with drinks, a shooter, an open buffet of bar bites and a premium view of the fireworks. Sundeck PHP 1,500 or Roofdeck PHP 1,000 per pax.",
+      "Dress in white and count down to 2027 with drinks, a shooter and an open buffet of bar bites. Sundeck PHP 1,500 per pax (with a premium view of the fireworks) or Roofdeck PHP 1,000 per pax.",
     image: "events/new-years-eve/card.webp", // local copy in public/
     imageAlt: "New Year's Eve White Party at Z Hostel, fireworks behind silver lettering",
     primary: { label: "Reserve your slot", url: "events/new-years-eve/" }, // page inside this site
