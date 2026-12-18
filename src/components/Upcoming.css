@@ -10,6 +10,9 @@
 .upc-title { margin: 0 0 56px; font: 800 clamp(44px, 6vw, 78px)/0.95 var(--upc-display); text-transform: uppercase; letter-spacing: -.01em; }
 
 .upc-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 36px; }
+/* Only one event: centre the heading and the card (same width as one of two columns). */
+.upc--single .upc-kicker, .upc--single .upc-title { text-align: center; }
+.upc--single .upc-grid { grid-template-columns: minmax(0, calc((100% - 36px) / 2)); justify-content: center; }
 .upc-card {
   position: relative; overflow: hidden; isolation: isolate; min-height: 640px;
   border: 1px solid rgba(246, 241, 234, .14); border-radius: 18px; background: #151311;
@@ -56,7 +59,7 @@
 .upc a:focus-visible { outline: 3px solid var(--upc-orange); outline-offset: 3px; }
 
 @media (max-width: 991px) {
-  .upc-grid { grid-template-columns: 1fr; }
+  .upc-grid, .upc--single .upc-grid { grid-template-columns: 1fr; }
   .upc-card { min-height: 0; }
 }
 @media (max-width: 575px) {

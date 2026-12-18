@@ -53,14 +53,14 @@ function Btn({ href, kind, children }: { href: string; kind: "primary" | "ghost"
   );
 }
 
-/** "Coming up / Halloween at Z" — two event cards with live countdowns, as on zhostel.github.io/events/. */
+/** "Coming up" event cards with live countdowns. One event = one centered card; two or more = two columns. */
 export default function Upcoming({ id = "coming-up" }: { id?: string }) {
   const now = useNow();
   const live = upcomingEvents.filter((e) => now < Date.parse(e.endsAt));
   if (live.length === 0) return null;
 
   return (
-    <section className="upc" id={id} aria-labelledby={`${id}-title`}>
+    <section className={`upc${live.length === 1 ? " upc--single" : ""}`} id={id} aria-labelledby={`${id}-title`}>
       <div className="container">
         <p className="upc-kicker">{upcomingSection.kicker}</p>
         <h2 className="upc-title" id={`${id}-title`}>{upcomingSection.title}</h2>
