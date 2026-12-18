@@ -8,6 +8,7 @@ import { assetUrl } from "../utils/assets";
 import { usePageMeta } from "../utils/meta";
 import Upcoming from "../components/Upcoming";
 import { Link } from "react-router-dom";
+import { StatBand, StoryTeaser, UpdatesFeed } from "../components/Story";
 
 export default function Home() {
   usePageMeta({ title: pageMeta.home.title, path: "/" });
@@ -16,6 +17,7 @@ export default function Home() {
       <Hero data={heroes.home} />
       <main id="content">
         <Upcoming />
+        <StatBand />
         <section className="section section--grey" id="con_zexplore">
           <div className="container text-center">
             <SectionTitle>Explore Z</SectionTitle>
@@ -37,6 +39,10 @@ export default function Home() {
             ))}
           </div>
         </section>
+
+        <StoryTeaser />
+
+        <UpdatesFeed limit={3} />
 
         <PhotoCta {...homeCtas.manila} />
 

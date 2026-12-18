@@ -7,6 +7,7 @@ import { about, heroes, pageMeta } from "../data/pages";
 import { assetUrl } from "../utils/assets";
 import { usePageMeta } from "../utils/meta";
 import "./pages.css";
+import { StoryTeaser } from "../components/Story";
 
 export default function About() {
   usePageMeta({ title: pageMeta.about.title, path: pageMeta.about.slug });
@@ -37,6 +38,8 @@ export default function About() {
             </div>
           </div>
         </section>
+
+        <StoryTeaser />
 
         <section className="section section--photo section--fixed on-dark" id="con_rfid" style={{ backgroundImage: `url(${assetUrl(about.rfid.background)})` }}>
           <div className="overlay" style={{ opacity: 0.5 }} />

@@ -2,6 +2,7 @@
 import { readFileSync, writeFileSync, existsSync, copyFileSync, mkdirSync } from "node:fs";
 import { dirname } from "node:path";
 import { loadEnv } from "./env.mjs";
+import { storySeo } from "./story-seo.mjs";
 
 const env = loadEnv();
 const site = (env.VITE_SITE_URL || "https://zhostel.com").replace(/\/$/, "");
@@ -10,7 +11,7 @@ const perPage = 10;
 
 const urls = [
   ["/", null], ["/about-z/", null], ["/rooms-and-services/", null], ["/events-and-activities/", null],
-  ["/gallery/", null], ["/contact-us/", null], ["/careers/", null], ["/event-packages/", null], ["/events/new-years-eve/", null], ["/blog/", posts[0]?.modified],
+  ["/gallery/", null], ["/contact-us/", null], ["/careers/", null], ["/event-packages/", null], ["/events/new-years-eve/", null], ["/our-story/", null], ["/z-street/", null], ["/whats-on/", null], ["/blog/", posts[0]?.modified],
   ...Array.from({ length: Math.ceil(posts.length / perPage) - 1 }, (_, i) => [`/blog/page/${i + 2}/`, null]),
   ...posts.map((p) => [`/${p.slug}/`, p.modified]),
 ];
@@ -38,6 +39,9 @@ const pageTitles = {
   //   "/event-packages/": ["Event Packages | Z Hostel", "Barkada, birthday, corporate and private events at Z Hostel, Poblacion Makati. No venue fee: fully consumable packages."],
   "/event-packages/": ["Christmas Party Venue in Poblacion, Makati | Salakot at Z Hostel", "New streetside resto-bar at Z Hostel. Private parties for 30–60 guests from ₱30,000, fully consumable. No venue fee.", "/events/packages/og-share-1200x630.jpg", [1200, 630]],
   "/events/new-years-eve/": ["New Year's Eve White Party at Z Hostel | Sundeck & Roofdeck", "Thursday, Dec 31, 7PM til late. Sundeck PHP 1,500 or Roofdeck PHP 1,000 per pax, with drinks, a shooter and an open buffet of bar bites. Dress code: white.", "/events/new-years-eve/og-share-1200x630.jpg", [1200, 630]],
+  "/our-story/": ["The Z Story: How Z Hostel Gave Poblacion Its Street | Z Hostel", "Z Hostel opened on Don Pedro Street, Poblacion, Makati in 2015. Since 2017 it has run Z Street, Poblacion's biggest recurring street party: 25 editions and 300,000+ people.", "/story/street-aerial-1600.webp"],
+  "/z-street/": ["Z Street: Poblacion's Street Party Since 2017 | Z Hostel", "Five street parties a year on Don Pedro and Alfonso Streets, Poblacion, Makati: Summer Kick Off, Rev Up, Repoblacion, Halloween and the Holiday Bazaar. Record night: 25,000 people.", "/story/street-crowd-1600.webp"],
+  "/whats-on/": ["What's On at Z Hostel, Poblacion | Events and Updates", "What's happening at Z Hostel and on Z Street right now: upcoming parties, the Roofdeck, and the latest news from Poblacion, Makati.", "/story/roofdeck-night-1600.webp"],
   "/careers/": ["Careers | Z Hostel", "Join the Z Hostel team in Poblacion, Makati. See our open positions and apply online."], "/blog/": ["Blog | Z Hostel", null],
 };
 const totalPages = Math.ceil(posts.length / perPage);
@@ -60,6 +64,12 @@ for (const [route, [title, desc, image, imageSize]] of Object.entries(pageTitles
     html = html.replace(/<meta property="og:image:height" content="[^"]*" \/>/, `<meta property="og:image:height" content="${imageSize[1]}" />`);
   }
   html = html.replace("</head>", `    ${extra}\n  </head>`);
+  // Story pages: structured data in <head> and the full text inside #root, readable without JavaScript.
+  const seo = await storySeo(route, site);
+  if (seo) {
+    html = html.replace("</head>", `    ${seo.head}\n  </head>`);
+    html = html.replace('<div id="root"></div>', `<div id="root">${seo.body}</div>`);
+  }
   const file = route === "/" ? "dist/index.html" : `dist${route}index.html`;
   mkdirSync(dirname(file), { recursive: true });
   writeFileSync(file, html); written++;

@@ -10,7 +10,7 @@ export const site = {
   groupEmail: "sales@zhostelph.com",
   address: "5660 Don Pedro St. Brgy. Poblacion, Makati City, Philippines 1210",
   addressShort: "5660 Don Pedro St. Brgy. Poblacion, Makati City, Philippines, 1210",
-  copyright: "© 2024 Flashpacker Inc.",
+  copyright: `© ${new Date().getFullYear()} Flashpacker Inc.`,
   footerTitle: "Makati - Philippines",
   helpLine: "Need Help. (632) 8856 0851 | (63) 917 889 8531",
   helpText: "If you want to talk to a human being, then you can ring us on the following number.",
@@ -37,9 +37,12 @@ export const site = {
   ],
 } as const;
 
-/** Main menu, in the original order. "Contact Us" points at the homepage section, as on the live site. */
+/** Main menu: the original order, with What's On, Our Story and Z Street added after Home. "Contact Us" points at the homepage section, as on the live site. */
 export const navigation = [
   { label: "Home", to: "/" },
+  { label: "What's On", to: "/whats-on/" },
+  { label: "Our Story", to: "/our-story/" },
+  { label: "Z Street", to: "/z-street/" },
   { label: "About Z", to: "/about-z/" },
   { label: "Rooms & Services", to: "/rooms-and-services/", long: true },
   { label: "Events & Activities", to: "/events-and-activities/", long: true },
