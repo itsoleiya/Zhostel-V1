@@ -150,3 +150,6 @@ on conflict (event_id, venue_id) do update set label = excluded.label, price = e
 insert into public.reservation_admins (email) values
   ('reservations@zhostel.com'), ('it@virginbeachresort.com'), ('sales.manager@zhostel.com'), ('marketing@virginbeachresort.com')
 on conflict (email) do nothing;
+
+-- 2026-12-18: Front office added (to check website bookings).
+insert into public.reservation_admins (email) values ('fo@zhostel.com') on conflict (email) do nothing;
