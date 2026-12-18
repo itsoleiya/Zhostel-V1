@@ -1,1 +1,4 @@
+# Tabi Tabi Po (Halloween 2026) is over: old links and QR codes go to the Events page.
+/events/tabi-tabi-po/*   /events-and-activities/   301
+/events/tabi-tabi-po     /events-and-activities/   301
 /*    /index.html   200

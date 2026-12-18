@@ -1,0 +1,23 @@
+.rv-venues { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-bottom: 20px; }
+.rv-venue { border: 1px solid #ddd; padding: 16px; background: #fafafa; }
+.rv-venue h2 { font-size: 20px; margin: 0 0 10px; }
+.rv-venue p { margin: 8px 0 0; }
+.rv-venue.is-full { border-color: #b3261e; }
+.rv-full { color: #b3261e; }
+.rv-bar { display: flex; height: 12px; background: #e6e6e6; overflow: hidden; }
+.rv-bar i { display: block; background: #1e7d32; }
+.rv-bar i.rv-bar__pending { background: #ffc425; }
+.rv-tools { display: flex; gap: 8px; flex-wrap: wrap; }
+.rv-stats { grid-template-columns: repeat(5, 1fr); }
+.rv-add { border: 1px solid #222; padding: 18px; margin: 0 0 20px; background: #fff; }
+.rv-add h2 { margin-bottom: 12px; }
+.rv-add label { display: block; font-weight: 700; font-size: 13px; margin-bottom: 10px; }
+.rv-add label input, .rv-add label select, .rv-add label textarea { margin-top: 4px; font-weight: 400; }
+.rv-add__grid { display: grid; grid-template-columns: repeat(3, 1fr); column-gap: 12px; }
+.rv-card--paid { border-left-color: #1e7d32; }
+.rv-card--cancelled { border-left-color: #999; opacity: .75; }
+.rv-card--awaiting_payment { border-left-color: #ff8f00; }
+@media (max-width: 760px) {
+  .rv-venues, .rv-add__grid { grid-template-columns: 1fr; }
+  .rv-stats { grid-template-columns: repeat(3, 1fr); }
+}

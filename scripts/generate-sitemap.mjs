@@ -10,7 +10,7 @@ const perPage = 10;
 
 const urls = [
   ["/", null], ["/about-z/", null], ["/rooms-and-services/", null], ["/events-and-activities/", null],
-  ["/gallery/", null], ["/contact-us/", null], ["/careers/", null], ["/event-packages/", null], ["/blog/", posts[0]?.modified],
+  ["/gallery/", null], ["/contact-us/", null], ["/careers/", null], ["/event-packages/", null], ["/events/new-years-eve/", null], ["/blog/", posts[0]?.modified],
   ...Array.from({ length: Math.ceil(posts.length / perPage) - 1 }, (_, i) => [`/blog/page/${i + 2}/`, null]),
   ...posts.map((p) => [`/${p.slug}/`, p.modified]),
 ];
@@ -37,6 +37,7 @@ const pageTitles = {
   // Christmas title + link preview until the January publish. Year-round entry to restore then:
   //   "/event-packages/": ["Event Packages | Z Hostel", "Barkada, birthday, corporate and private events at Z Hostel, Poblacion Makati. No venue fee: fully consumable packages."],
   "/event-packages/": ["Christmas Party Venue in Poblacion, Makati | Salakot at Z Hostel", "New streetside resto-bar at Z Hostel. Private parties for 30–60 guests from ₱30,000, fully consumable. No venue fee.", "/events/packages/og-share-1200x630.jpg", [1200, 630]],
+  "/events/new-years-eve/": ["New Year's Eve White Party at Z Hostel | Sundeck & Roofdeck", "Thursday, Dec 31, 7PM til late. Sundeck PHP 1,500 or Roofdeck PHP 1,000 per pax: drinks, a shooter, open bar bites buffet and a premium view of the fireworks. Dress code: white.", "/events/new-years-eve/og-share-1200x630.jpg", [1200, 630]],
   "/careers/": ["Careers | Z Hostel", "Join the Z Hostel team in Poblacion, Makati. See our open positions and apply online."], "/blog/": ["Blog | Z Hostel", null],
 };
 const totalPages = Math.ceil(posts.length / perPage);
@@ -64,5 +65,5 @@ for (const [route, [title, desc, image, imageSize]] of Object.entries(pageTitles
   writeFileSync(file, html); written++;
 }
 console.log(`route pages: ${written} index.html files (HTTP 200 on GitHub Pages)`);
-writeFileSync("dist/robots.txt", `User-agent: *\nAllow: /\nDisallow: /events/tabi-tabi-po/admin.html\nDisallow: /careers/admin/\nDisallow: /event-packages/admin/\n\nSitemap: ${site}/sitemap.xml\n`);
+writeFileSync("dist/robots.txt", `User-agent: *\nAllow: /\nDisallow: /events/new-years-eve/admin/\nDisallow: /careers/admin/\nDisallow: /event-packages/admin/\n\nSitemap: ${site}/sitemap.xml\n`);
 console.log(`sitemap.xml: ${urls.length} URLs for ${site}`);

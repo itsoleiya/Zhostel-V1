@@ -7,32 +7,32 @@ import { site } from "./site";
  */
 export const upcomingSection = {
   kicker: "Coming up",
-  title: "Halloween at Z",
+  title: "New Year's Eve at Z",
   sourceUrl: "https://zhostel.github.io/events/",
 };
 
 export const upcomingEvents: UpcomingEvent[] = [
   {
-    id: "tabi-tabi-po",
-    tag: "Salakot opening night · Halloween",
-    title: "Tabi Tabi Po",
-    dateText: "Fri & Sat, Oct 30–31, 2026 · 6:00PM onwards",
-    venue: "Salakot at Z Hostel, 5660 Don Pedro St.",
-    startsAt: "2026-10-30T18:00:00+08:00",
-    endsAt: "2026-11-01T04:00:00+08:00",
+    id: "nye-2026",
+    tag: "New Year's Eve · Sundeck & Roofdeck",
+    title: "New Year's Eve White Party",
+    dateText: "Thu, Dec 31, 2026 · 7PM til late",
+    venue: "Sundeck & Roofdeck at Z Hostel, 5660 Don Pedro St.",
+    startsAt: "2026-12-31T19:00:00+08:00",
+    endsAt: "2027-01-01T04:00:00+08:00",
     description:
-      "A night with the spirits of Philippine folklore. DJ sets all night, drinks at the bar, and best in costume for whoever brings the best myth from home.",
-    image: "events/tabi-tabi-po/assets/myths/whitelady-720.webp", // local copy in public/
-    imageAlt: "The White Lady, one of the Filipino myths of Tabi Tabi Po",
-    primary: { label: "RSVP for your QR ticket", url: "events/tabi-tabi-po/" }, // page inside this site (public/events/tabi-tabi-po)
+      "Dress in white and count down to 2027 with drinks, a shooter, an open buffet of bar bites and a premium view of the fireworks. Sundeck PHP 1,500 or Roofdeck PHP 1,000 per pax.",
+    image: "events/new-years-eve/card.webp", // local copy in public/
+    imageAlt: "New Year's Eve White Party at Z Hostel, fireworks behind silver lettering",
+    primary: { label: "Reserve your slot", url: "events/new-years-eve/" }, // page inside this site
     secondary: { label: "Stay for the party", url: site.bookingUrl },
   },
 ];
 
 /** Orange bar at the top of every page (copied from zhostel.github.io/events/). Links hide after their event ends. */
 export const announcement = {
-  label: "", // no prefix; Halloween is over
+  label: "",
   links: [
-    { eventId: "tabi-tabi-po", text: "Tabi Tabi Po at Salakot, Oct 30–31", url: "events/tabi-tabi-po/" },
+    { eventId: "nye-2026", text: "New Year's Eve White Party, Dec 31: reserve your slot", url: "events/new-years-eve/" },
   ],
 };

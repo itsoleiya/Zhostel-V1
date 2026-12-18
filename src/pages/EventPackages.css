@@ -104,7 +104,7 @@
 /* Poster fonts: Maragsa Display (John David Maza, free; the font used on the Salakot poster) + D-DIN for small details.
    Only downloaded when the December banner is on screen. */
 @font-face { font-family: "Maragsa Display"; font-weight: 400; font-display: swap; src: url(/events/packages/fonts/maragsa-display.woff2) format("woff2"); }
-@font-face { font-family: "Poster DIN"; font-weight: 400; font-display: swap; src: url(/events/tabi-tabi-po/assets/fonts/D-DINExp.woff2) format("woff2"); }
+@font-face { font-family: "Poster DIN"; font-weight: 400; font-display: swap; src: url(/events/packages/fonts/D-DINExp.woff2) format("woff2"); }
 /* December banner (Salakot Web Assets / README for IT). Copy is real HTML text over a "notext" image. */
 .ep-xmas { position: relative; background: #12050a; color: #fff; overflow: hidden; isolation: isolate;
   height: min(56.25vw, 100vh); min-height: 600px; display: flex; align-items: center; }

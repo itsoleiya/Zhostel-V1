@@ -4,29 +4,34 @@ import { site } from "../data/site";
 import "./Chrome.css";
 
 /** "|| book now ||" fixed tab on the right edge. */
+/** Pages where the yellow side tab scrolls to the page's own form instead of hotel booking. */
+const FORM_TABS: { test: RegExp; target: string; label: string }[] = [
+  { test: /^\/event-packages\/?$/, target: "inquire", label: "|| unlock your date ||" },       // Salakot Quick Guide
+  { test: /^\/events\/new-years-eve\/?$/, target: "reserve", label: "|| reserve your slot ||" },
+];
+
 export function BookFloat() {
   const { pathname } = useLocation();
-  const onPackages = /^\/event-packages\/?$/.test(pathname);
-  // Hide the tab while the inquiry form itself is on screen (it would sit on top of the form on phones).
+  const tab = FORM_TABS.find((t) => t.test.test(pathname));
+  // Hide the tab while the form itself is on screen (it would sit on top of the form on phones).
   const [formInView, setFormInView] = useState(false);
   useEffect(() => {
-    if (!onPackages || !("IntersectionObserver" in window)) return;
+    if (!tab || !("IntersectionObserver" in window)) return;
     let io: IntersectionObserver | null = null;
     const t = setTimeout(() => {
-      const el = document.getElementById("inquire");
+      const el = document.getElementById(tab.target);
       if (!el) return;
       io = new IntersectionObserver(([e]) => setFormInView(e.isIntersecting), { threshold: 0.05 });
       io.observe(el);
     }, 500);
     return () => { clearTimeout(t); io?.disconnect(); setFormInView(false); };
-  }, [onPackages]);
-  // On the Event Packages page the tab opens the inquiry form instead of hotel booking (Salakot Quick Guide).
-  if (onPackages) {
+  }, [tab]);
+  if (tab) {
     if (formInView) return null;
     return (
       <div className="book-float">
-        <a href="#inquire" onClick={(e) => { e.preventDefault(); document.getElementById("inquire")?.scrollIntoView({ behavior: "smooth", block: "start" }); }}>
-          || unlock your date ||
+        <a href={`#${tab.target}`} onClick={(e) => { e.preventDefault(); document.getElementById(tab.target)?.scrollIntoView({ behavior: "smooth", block: "start" }); }}>
+          {tab.label}
         </a>
       </div>
     );
