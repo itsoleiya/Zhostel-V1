@@ -131,6 +131,31 @@
 .nye-done p { line-height: 1.6; }
 .nye-done a { color: var(--nye-gold); }
 
+/* White sections ("wear white"): Pick your spot + Reserve. Same layout, light colours. */
+.nye-light {
+  --nye-panel: #fff; --nye-ink: #0a0a0a; --nye-soft: #5e5e5e; --nye-line: #d6d6d6; --nye-gold: #a06a12;
+  background: #fff; color: #0a0a0a;
+}
+.nye-light .nye-lead, .nye-light .nye-venue__line { color: #333; }
+.nye-light .nye-venue { box-shadow: 0 10px 30px rgba(0, 0, 0, .06); }
+.nye-light .nye-price { border-color: #0a0a0a; }
+.nye-light .nye-btn { background: #0a0a0a; color: #fff; border-color: #0a0a0a; }
+.nye-light .nye-btn:hover, .nye-light .nye-btn:focus-visible { background: #fff; color: #0a0a0a; }
+.nye-light .nye-steps__n { background: #0a0a0a; color: #fff; }
+.nye-light .nye-steps li > span:last-child { color: #444; }
+.nye-light .nye-res__side { background: #f4f4f4; border-color: #e4e4e4; }
+.nye-light .nye-contact a { color: #0a0a0a; }
+.nye-light .nye-contact a:hover, .nye-light .nye-contact a:focus-visible { border-color: #0a0a0a; }
+.nye-light .nye-form legend, .nye-light .nye-row label { color: #0a0a0a; }
+.nye-light .nye-pick__opt { background: #fff; }
+.nye-light .nye-pick__opt.is-on { border-color: #0a0a0a; background: #f6f6f6; box-shadow: inset 0 0 0 1px #0a0a0a; }
+.nye-light .nye-form input, .nye-light .nye-form select, .nye-light .nye-form textarea { background: #fff; color: #0a0a0a; border-color: #b5b5b5; }
+.nye-light .nye-form input::placeholder, .nye-light .nye-form textarea::placeholder { color: #8a8a8a; }
+.nye-light .nye-form input:focus, .nye-light .nye-form select:focus, .nye-light .nye-form textarea:focus { outline-color: #0a0a0a; }
+.nye-light .nye-total { background: #f6f6f6; }
+.nye-light .nye-error { background: #fdecea; color: #0a0a0a; border-left-color: #c0392b; }
+.nye-light .nye-soldout { border-color: #b3261e; color: #b3261e; }
+
 /* Keep text clear of the fixed "Z Hostel" menu tab on laptops */
 @media (min-width: 992px) {
   .nye-hero__inner, .nye-sec > .container { padding-left: max(15px, calc(140px - max(0px, (100vw - var(--container)) / 2))); }

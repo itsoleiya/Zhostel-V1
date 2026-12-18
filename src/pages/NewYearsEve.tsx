@@ -77,7 +77,7 @@ export default function NewYearsEve() {
         </div>
       </section>
 
-      <section className="nye-sec" id="venues" aria-labelledby="nye-venues">
+      <section className="nye-sec nye-light" id="venues" aria-labelledby="nye-venues">
         <div className="container">
           <p className="nye-kicker">Pick your spot</p>
           <h2 id="nye-venues">Two decks. One party.</h2>
@@ -121,7 +121,7 @@ export default function NewYearsEve() {
         </div>
       </section>
 
-      <section className="nye-sec" id="reserve" ref={formRef} aria-labelledby="nye-res">
+      <section className="nye-sec nye-light" id="reserve" ref={formRef} aria-labelledby="nye-res">
         <div className="container">
           <p className="nye-kicker">Reservations</p>
           <h2 id="nye-res">Reserve your slot</h2>
