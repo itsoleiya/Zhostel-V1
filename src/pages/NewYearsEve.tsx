@@ -28,12 +28,6 @@ export default function NewYearsEve() {
   const [venue, setVenue] = useState<string>("");
   const formRef = useRef<HTMLElement>(null);
 
-  // Light hero: switch the white header text (phone numbers, share) to dark while this page is open.
-  useEffect(() => {
-    document.body.classList.add("hero-light");
-    return () => document.body.classList.remove("hero-light");
-  }, []);
-
   useEffect(() => {
     supabase().rpc("event_reservation_seats", { p_event_id: nye.eventId }).then(({ data }) => {
       const s: Seats = {};
@@ -56,8 +50,11 @@ export default function NewYearsEve() {
           <div className="nye-hero__text">
             <p className="nye-kicker">{nye.presents}</p>
             <h1 id="nye-title">New Year's Eve<br />White Party</h1>
-            <p className="nye-where">At the <b>Sundeck</b> &amp; <b>Roofdeck</b></p>
-            <p className="nye-when"><span>{nye.dateLong.split(",")[0]}</span><i aria-hidden="true" /> <span>12.31.26</span></p>
+            <div className="nye-when">
+              <p className="nye-date"><span className="sr-only">{nye.dateLong}: </span><span aria-hidden="true">12.31.26</span></p>
+              <p className="nye-addr">5660 Don Pedro Street,<br />Poblacion Makati City</p>
+            </div>
+            <p className="nye-where"><span>At the</span> <b>Sundeck</b> <span>&amp;</span> <b>Roofdeck</b></p>
             <p className="nye-meta">{nye.time} · Dress code: <b>{nye.dressCode}</b></p>
             <p className="nye-intro">{nye.intro}</p>
             {phase === "over" ? (
@@ -94,7 +91,7 @@ export default function NewYearsEve() {
                 </a>
                 <div className="nye-venue__body">
                   <h3>{v.name}</h3>
-                  <p className="nye-price"><b>{php(v.price)}</b> <span>per pax</span></p>
+                  <p className="nye-price"><span>PHP</span> <b>{v.price.toLocaleString("en-PH")}</b> <span>per pax</span></p>
                   <p className="nye-venue__line">{v.line}{v.extra ? <><br /><b>{v.extra}</b></> : null}</p>
                   {soldOut(v.id) ? <p className="nye-soldout">Sold out</p> : phase === "open" ? (
                     <button type="button" className="nye-btn" onClick={() => reserve(v.id)}>Reserve the {v.name}</button>
