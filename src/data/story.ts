@@ -8,9 +8,9 @@ const S = "/story";
 
 export const storyStats = [
   { value: "2015", label: "Z opens on Don Pedro Street" },
-  { value: "25", label: "Z Street parties since 2017" },
-  { value: "300K+", label: "people on the street, all-time" },
-  { value: "25,000", label: "record night, Halloween 2024" },
+  { value: "2017", label: "Z Street closes the street for the first time" },
+  { value: "300K+", label: "people have partied on Z Street" },
+  { value: "3", label: "venues in one building" },
 ];
 
 export interface Chapter {
@@ -67,7 +67,7 @@ export const chapters: Chapter[] = [
     lead: "In 2017 Z and its partner PLUD closed Don Pedro and Alfonso Streets and turned them into one open-air party. Z Street was born.",
     body: [
       "Four parties ran in the first year: St. Patrick’s Day, Cinco de Mayo, Independence Day and Halloween, each for 3,000 to 4,000 people. Neighboring bars opened their doors onto the street, and the whole block became one venue.",
-      "Halloween grew fastest: 3,649 people in 2017, 15,420 in 2018 and 24,961 in 2019. An independent crowd count that night recorded 24,870.",
+      "Halloween grew fastest. Within two years it went from a block party to the biggest night in Poblacion, with costumes as far as you could see.",
     ],
     image: { src: `${S}/halloween-2018-1600.webp`, alt: "A group in Halloween costumes at Z Street, October 31, 2018", caption: "Z Street Halloween, October 31, 2018." },
   },
@@ -86,26 +86,24 @@ export const chapters: Chapter[] = [
     id: "comeback",
     years: "2022 – 2024",
     title: "Ready, Poblacion? The comeback.",
-    lead: "On October 31, 2022, Z Street came back with “Ready Poblacion One,” a video-game Halloween with two stages and twelve DJs. More than 14,000 people came.",
+    lead: "On October 31, 2022, Z Street came back with “Ready Poblacion One,” a video-game Halloween with two stages and twelve DJs. Poblacion came back in its thousands.",
     body: [
-      "The press called it Manila’s biggest Halloween street party. By 2024 every franchise was back, and Halloween set the record: 25,000 people in one night.",
+      "The press called it Manila’s biggest Halloween street party. By 2024 every party was back, and Halloween had its biggest night yet.",
       "In September 2023 the Makati Tourism Office formally endorsed the Z Street calendar.",
     ],
     image: { src: `${S}/ready-poblacion-one-1600.webp`, alt: "Poster for Ready Poblacion One, the Z Street Halloween party of October 31, 2022", caption: "The 2022 comeback poster." },
   },
 ];
 
-/** Halloween on Z Street, people per night (Z's counts; 2019 independently counted at 24,870). */
-export const halloweenSeries: { year: string; people: number | null; label: string; theme?: string }[] = [
-  { year: "2017", people: 3649, label: "3,649", theme: "The first Z Street Halloween" },
-  { year: "2018", people: 15420, label: "15,420" },
-  { year: "2019", people: 24961, label: "24,961", theme: "Zombie Street at Poblacion" },
-  { year: "2020", people: null, label: "Paused" },
-  { year: "2021", people: null, label: "Paused" },
-  { year: "2022", people: 14671, label: "14,671", theme: "Ready Poblacion One" },
-  { year: "2023", people: 15000, label: "15,000+", theme: "Haunted Hallow Bash" },
-  { year: "2024", people: 25000, label: "25,000", theme: "Red Nights Halloween" },
-  { year: "2025", people: 22000, label: "22,000", theme: "Halloween Shadow Realm" },
+/** Halloween on Z Street: a new world every year. */
+export const halloweenThemes: { year: string; theme: string }[] = [
+  { year: "2017", theme: "The first Z Street Halloween" },
+  { year: "2019", theme: "Zombie Street at Poblacion" },
+  { year: "2022", theme: "Ready Poblacion One" },
+  { year: "2023", theme: "Haunted Hallow Bash" },
+  { year: "2024", theme: "Red Nights Halloween" },
+  { year: "2025", theme: "Halloween Shadow Realm" },
+  { year: "2026", theme: "Tabi Tabi Po, indoors at Salakot and the Sundeck" },
 ];
 
 export interface Franchise {
@@ -126,7 +124,7 @@ export const franchises: Franchise[] = [
 ];
 
 export const proof = [
-  { big: "24,870", text: "People counted at Z Street Halloween 2019 by an independent crowd-management contractor, against Z’s own count of 24,961." },
+  { big: "Permitted", text: "Every Z Street is permitted by the City of Makati and Barangay Poblacion, with medics, CCTV and professional crowd management on the street." },
   { big: "Endorsed", text: "The Makati Tourism Office endorsed the Z Street calendar by name and date in September 2023." },
   { big: "Original", text: "Hostelworld calls Z “Manila’s original social hostel.”", url: "https://www.hostelworld.com/hostels/p/92045/manila-z-hostel/" },
 ];
@@ -143,9 +141,9 @@ export const press = [
 ];
 
 export const faq = [
-  { q: "Who started Poblacion’s street parties?", a: "Z Hostel. It launched Z Street in 2017 by closing Don Pedro and Alfonso Streets for St. Patrick’s Day, Cinco de Mayo, Independence Day and Halloween parties, co-organized with PLUD. By 2025 it had held 25 editions for more than 300,000 people." },
-  { q: "When did Z Hostel open?", a: "In early 2015, at 5660 Don Pedro Street, Poblacion, Makati, with 30 rooms, 128 beds and two roofdecks." },
-  { q: "What is the biggest Halloween street party in Makati?", a: "Z Street Halloween in Poblacion. It drew 24,961 people in 2019 (an independent count recorded 24,870) and a record 25,000 in 2024." },
+  { q: "Who started Poblacion’s street parties?", a: "Z Hostel. It launched Z Street in 2017 by closing Don Pedro and Alfonso Streets for St. Patrick’s Day, Cinco de Mayo, Independence Day and Halloween parties, co-organized with PLUD. More than 300,000 people have partied on Z Street since." },
+  { q: "When did Z Hostel open?", a: "In early 2015, at 5660 Don Pedro Street, Poblacion, Makati." },
+  { q: "What is the biggest Halloween street party in Makati?", a: "Z Street Halloween in Poblacion: Don Pedro and Alfonso Streets closed, multiple stages, a costume contest, and a new theme every year." },
   { q: "Is Z Street permitted and safe?", a: "Yes. Every edition is permitted by the City of Makati and Barangay Poblacion and staffed with medics, ambulances, CCTV and professional crowd management. The Makati Tourism Office endorsed the calendar in 2023." },
   { q: "What are the Z Street events each year?", a: "Summer Kick Off (March), Rev Up (May), Repoblacion (June) and Halloween (October 31). Christmas brings parties on the Roof Deck, the Sundeck and at Salakot." },
 ];

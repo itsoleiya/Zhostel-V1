@@ -1,5 +1,5 @@
 import { Link } from "react-router-dom";
-import { faq, franchises, halloweenSeries, storyStats, updates, type Franchise } from "../data/story";
+import { faq, franchises, halloweenThemes, storyStats, updates, type Franchise } from "../data/story";
 import { assetUrl } from "../utils/assets";
 import { venues } from "../data/venues";
 import "./Story.css";
@@ -59,25 +59,15 @@ export function ZStreetCalendar({ id = "calendar" }: { id?: string }) {
   );
 }
 
-/** Halloween crowd per year as simple bars. */
-export function HalloweenChart() {
-  const max = Math.max(...halloweenSeries.map((h) => h.people ?? 0));
+/** Halloween themes by year: a new world every October. */
+export function HalloweenThemes() {
   return (
-    <figure className="z-chart" id="halloween">
-      <figcaption>
-        <h3>One night a year: 3,649 to 25,000</h3>
-        <p>Z Street Halloween, people per night. Z’s own counts; 2019 was independently counted at 24,870.</p>
-      </figcaption>
-      <ul>
-        {halloweenSeries.map((h) => (
-          <li key={h.year} className={h.people === max ? "is-record" : h.people ? undefined : "is-paused"}>
-            <span className="z-chart__year">{h.year}</span>
-            <span className="z-chart__track"><span style={{ width: h.people ? `${(h.people / max) * 100}%` : "0%" }} /></span>
-            <span className="z-chart__val">{h.label}{h.theme && <em>{h.theme}</em>}</span>
-          </li>
-        ))}
-      </ul>
-    </figure>
+    <div className="z-themes" id="halloween">
+      <h3>A new world every Halloween</h3>
+      <ol>
+        {halloweenThemes.map((h) => <li key={h.year}><span>{h.year}</span>{h.theme}</li>)}
+      </ol>
+    </div>
   );
 }
 
@@ -145,7 +135,7 @@ export function StoryTeaser() {
       <div className="container">
         <p className="z-kicker">Since 2015 on Don Pedro Street</p>
         <h2 className="z-teaser__title">We gave Poblacion its street.</h2>
-        <p className="z-teaser__text">Z opened in 2015. In 2017 we closed the street and threw a party. 25 street parties and 300,000 people later, Don Pedro Street is the heart of Poblacion.</p>
+        <p className="z-teaser__text">Z opened in 2015. In 2017 we closed the street and threw a party. Hundreds of thousands of people later, Don Pedro Street is the heart of Poblacion.</p>
         <Link className="btn-outline" to="/our-story/"><span>Read the Z story</span></Link>
         <Link className="btn-outline" to="/z-street/"><span>Discover Z Street</span></Link>
       </div>
