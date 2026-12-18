@@ -10,6 +10,9 @@ export const pageMeta: Record<string, PageMeta> = {
   events: { slug: "/events-and-activities/", title: "Events and Activities | Z Hostel", metaDescription: null, navigationLabel: "Events & Activities", sourceUrl: "https://zhostel.com/events-and-activities/" },
   gallery: { slug: "/gallery/", title: "Gallery | Z Hostel", metaDescription: null, navigationLabel: "Gallery", sourceUrl: "https://zhostel.com/gallery/" },
   contact: { slug: "/contact-us/", title: "Contact Us | Z Hostel", metaDescription: null, navigationLabel: null, sourceUrl: "https://zhostel.com/contact-us/" },
+  story: { slug: "/our-story/", title: "The Z Story: How Z Hostel Gave Poblacion Its Street | Z Hostel", metaDescription: "Z Hostel opened on Don Pedro Street, Poblacion, Makati in 2015. Since 2017 it has run Z Street, Poblacion's biggest recurring street party: 25 editions and 300,000+ people.", navigationLabel: "Our Story", sourceUrl: "https://zhostel.com/our-story/" },
+  zstreet: { slug: "/z-street/", title: "Z Street: Poblacion's Street Party Since 2017 | Z Hostel", metaDescription: "Five street parties a year on Don Pedro and Alfonso Streets, Poblacion, Makati: Summer Kick Off, Rev Up, Repoblacion, Halloween and the Holiday Bazaar. Record night: 25,000 people.", navigationLabel: "Z Street", sourceUrl: "https://zhostel.com/z-street/" },
+  whatsOn: { slug: "/whats-on/", title: "What's On at Z Hostel, Poblacion | Events and Updates", metaDescription: "What's happening at Z Hostel and on Z Street right now: upcoming parties, the Roofdeck, and the latest news from Poblacion, Makati.", navigationLabel: "What's On", sourceUrl: "https://zhostel.com/whats-on/" },
   blog: { slug: "/blog/", title: "Blog | Z Hostel", metaDescription: null, navigationLabel: "Blog", sourceUrl: "https://zhostel.com/blog/" },
 };
 
@@ -23,6 +26,10 @@ export const heroes: Record<string, Hero> = {
   careers: { image: null, logo: `${U}/2019/03/Black-_-Yellow-Logo-300x300.png`, title: "Careers", subtitle: "(join the Z team)", copyright: null, noVideo: true },
   // Event Packages (new page): photo from the 2026 event packages deck behind the logo, no video.
   eventPackages: { image: "/events/packages/hero.webp", logo: `${U}/2019/03/Black-_-Yellow-Logo-300x300.png`, title: "Event Packages", subtitle: "(no venue fee)", copyright: null, noVideo: true },
+  // New story pages: Z's own street photos, no cover video.
+  story: { image: "/story/street-aerial-1600.webp", logo: `${U}/2019/03/Yellow-_-Black-Logo-300x300.png`, title: "We gave Poblacion its street", subtitle: "(the Z story, since 2015)", copyright: null, noVideo: true },
+  zstreet: { image: "/story/street-crowd-1600.webp", logo: `${U}/2019/03/Yellow-_-Black-Logo-300x300.png`, title: "Z Street", subtitle: "(Poblacion's street party since 2017)", copyright: null, noVideo: true },
+  whatsOn: { image: "/story/roofdeck-night-1600.webp", logo: `${U}/2019/03/Black-_-Yellow-Logo-300x300.png`, title: "What's On", subtitle: "(events & updates)", copyright: null, noVideo: true },
   // The original Contact, Blog and post pages set no hero photo or title, so only the cover video shows.
   plain: { image: null, logo: null, title: null, subtitle: null, copyright: null },
 };

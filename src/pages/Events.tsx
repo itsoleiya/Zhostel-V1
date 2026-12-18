@@ -7,6 +7,8 @@ import { assetUrl } from "../utils/assets";
 import { usePageMeta } from "../utils/meta";
 import "./pages.css";
 import Upcoming from "../components/Upcoming";
+import { Link } from "react-router-dom";
+import { ZStreetCalendar } from "../components/Story";
 
 export default function Events() {
   usePageMeta({ title: pageMeta.events.title, path: pageMeta.events.slug });
@@ -37,6 +39,9 @@ export default function Events() {
         <section className="section section--grey" id="z-street">
           <div className="container text-center">
             <SectionTitle>Z Street</SectionTitle>
+            <p style={{ maxWidth: 760, margin: "0 auto 30px" }}>Since 2017 we have closed Don Pedro Street five times a year for Poblacion’s biggest street parties. Here is the calendar, and the neighbors who make the street.</p>
+            <ZStreetCalendar id="events-calendar" />
+            <p style={{ margin: "30px 0 50px" }}><Link className="text-link" to="/z-street/">MORE ABOUT Z STREET</Link></p>
             <FlipGrid items={zStreet} variant="logo" />
           </div>
         </section>
