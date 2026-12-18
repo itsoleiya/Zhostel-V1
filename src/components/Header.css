@@ -1,96 +1,83 @@
-.site-header { position: absolute; top: 0; left: 0; right: 0; z-index: 30; color: #fff; }
-.site-header__bar { position: relative; height: 68px; font-size: 14px; }
-.site-header__phone { position: absolute; padding-top: 20px; }
-.site-header__phone a:hover { text-decoration: none; opacity: .8; }
-.site-header__share { position: absolute; right: 12px; top: 70px; display: flex; align-items: center; }
-.site-header__share b { font-weight: 700; position: relative; transition: margin .5s; }
-.site-header__share-btns a { display: inline-grid; place-items: center; width: 20px; margin: 0 3px; }
-.site-header__share b::before { content: "\2192"; position: absolute; left: -20px; font-weight: 400; font-size: 11px; top: 1px; }
-.site-header__share-btns { display: inline-flex; align-items: center; gap: 4px; height: 25px; overflow: hidden; max-width: 0; opacity: 0; transition: all .3s; }
-.site-header__share:hover b, .site-header__share:focus-within b { margin-right: 30px; }
-.site-header__share:hover b::before, .site-header__share:focus-within b::before { opacity: 0; }
-.site-header__share:hover .site-header__share-btns,
-.site-header__share:focus-within .site-header__share-btns { max-width: 90px; opacity: 1; }
-.site-header__share b::before { transition: opacity .3s; }
-@media (hover: none) { .site-header__share-btns { max-width: 90px; opacity: 1; } }
+/* Top bar: transparent over the hero, black once you scroll. Z yellow accents, Raleway. */
+.znav { position: absolute; inset: 0 0 auto 0; z-index: 40; color: #fff; }
+.znav__bar {
+  position: absolute; left: 0; right: 0; top: 0; z-index: 2;
+  display: flex; align-items: center; gap: 24px; height: 72px; padding: 0 clamp(16px, 3vw, 40px);
+  background: linear-gradient(180deg, rgba(0,0,0,.55), rgba(0,0,0,0));
+  transition: background .25s, top .25s, height .25s, box-shadow .25s;
+}
+.znav.is-solid .znav__bar { position: fixed; top: 0; height: 64px; background: #000; box-shadow: 0 2px 0 var(--yellow); }
+.znav__brand { display: flex; align-items: center; gap: 10px; color: #fff; text-decoration: none !important; flex: none; }
+.znav__brand img { width: 44px; height: 44px; border-radius: 50%; }
+.znav__brand span { font: 900 18px/1 var(--font-display); letter-spacing: .04em; text-transform: uppercase; }
+.znav__links { display: flex; gap: 4px; margin: 0 auto; }
+.znav__links a {
+  color: #fff; padding: 10px 14px; font: 800 15px/1 var(--font-display); letter-spacing: .02em; position: relative; text-decoration: none !important;
+}
+.znav__links a::after { content: ""; position: absolute; left: 14px; right: 14px; bottom: 2px; height: 3px; background: var(--yellow); transform: scaleX(0); transform-origin: left; transition: transform .2s; }
+.znav__links a:hover::after, .znav__links a[aria-current="page"]::after { transform: scaleX(1); }
+.znav__actions { display: flex; align-items: center; gap: 10px; margin-left: auto; flex: none; }
+.znav__book {
+  background: var(--yellow); color: #000 !important; padding: 11px 18px; font: 900 14px/1 var(--font-display);
+  text-transform: uppercase; letter-spacing: .06em; text-decoration: none !important; border: 2px solid var(--yellow);
+}
+.znav__book:hover { background: #000; color: var(--yellow) !important; }
+.znav__menu {
+  display: flex; align-items: center; gap: 10px; background: transparent; color: #fff; border: 2px solid #fff;
+  padding: 9px 14px; font: 800 14px/1 var(--font-display); text-transform: uppercase; letter-spacing: .06em; cursor: pointer;
+}
+.znav__menu:hover, .znav.is-open .znav__menu { background: #fff; color: #000; }
+.znav__burger { display: grid; gap: 4px; width: 18px; }
+.znav__burger span { display: block; height: 2px; background: currentColor; transition: transform .2s, opacity .2s; }
+.znav.is-open .znav__burger span:nth-child(1) { transform: translateY(6px) rotate(45deg); }
+.znav.is-open .znav__burger span:nth-child(2) { opacity: 0; }
+.znav.is-open .znav__burger span:nth-child(3) { transform: translateY(-6px) rotate(-45deg); }
+.znav :focus-visible { outline: 3px solid var(--yellow); outline-offset: 3px; }
 
-/* Rotated menu tab: white box, "Z Hostel" in the theme's unloaded Raleway (serif fallback). */
-.menu-tab {
-  position: fixed; z-index: 40; left: 0; top: 60%;
-  transform: rotate(-90deg); transform-origin: 0 0;
-  background: #fff; border: 0; color: #333; padding: 40px; display: block; text-align: left;
-  transition: padding .3s, left .3s, opacity .3s;
+/* Menu panel */
+.zmenu {
+  position: fixed; inset: 0; z-index: 1; background: #0b0b0b; color: #fff; overflow-y: auto;
+  opacity: 0; visibility: hidden; transform: translateY(-12px); transition: opacity .25s, transform .25s, visibility .25s;
 }
-@media (min-width: 1224px) { .menu-tab { padding: 30px; } }
-.menu-tab:hover { padding: 60px 40px 40px; }
-.menu-tab b { position: relative; font: 800 40px/40px var(--font-display-bare); margin-left: 30px; display: inline-block; }
-.menu-tab__lines { width: 21px; position: absolute; transform: rotate(180deg); margin-top: 7px; transition: margin .3s; }
-.menu-tab:hover .menu-tab__lines { margin-top: -15px; }
-.menu-tab__lines span { display: block; float: left; width: 1px; height: 28px; margin: 7px 3px 0; background: #000; transition: height .3s; transform-origin: 100%; }
-.menu-tab:hover .menu-tab__lines span:nth-child(1),
-.menu-tab:hover .menu-tab__lines span:nth-child(3) { height: 0; }
-.menu-tab:hover .menu-tab__lines span:nth-child(2) { height: 50px; }
-.menu-tab.is-hidden { opacity: 0; pointer-events: none; }
+.zmenu.is-open { opacity: 1; visibility: visible; transform: none; }
+.zmenu__inner {
+  max-width: 1240px; margin: 0 auto; padding: 110px clamp(16px, 3vw, 40px) 40px;
+  display: grid; grid-template-columns: minmax(0, 1.6fr) minmax(0, 1fr); gap: 40px 56px;
+}
+.zmenu__groups { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 32px 40px; }
+.zmenu__group h2 { margin: 0 0 12px; font: 900 13px/1 var(--font-display); letter-spacing: .18em; text-transform: uppercase; color: var(--yellow); }
+.zmenu__group ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 4px; }
+.zmenu__group a { color: #fff; font: 800 clamp(22px, 2.4vw, 30px)/1.25 var(--font-display); text-decoration: none !important; }
+.zmenu__group a:hover, .zmenu__group a[aria-current="page"] { color: var(--yellow); }
+.zmenu__kicker { margin: 0 0 12px; font: 900 13px/1 var(--font-display); letter-spacing: .18em; text-transform: uppercase; color: var(--yellow); }
+.zmenu__venues { display: grid; gap: 12px; align-content: start; }
+.zmenu__venue { display: grid; grid-template-columns: 120px minmax(0, 1fr); gap: 14px; align-items: center; color: #fff; text-decoration: none !important; border: 2px solid #2a2a2a; padding: 8px; transition: border-color .2s; }
+.zmenu__venue:hover { border-color: var(--yellow); }
+.zmenu__venue img { width: 120px; height: 80px; object-fit: cover; }
+.zmenu__venue b { display: block; font: 900 20px/1.1 var(--font-display); }
+.zmenu__venue em { font-style: normal; background: var(--yellow); color: #000; font-size: 11px; padding: 2px 6px; margin-left: 8px; vertical-align: middle; letter-spacing: .08em; text-transform: uppercase; }
+.zmenu__venue small { color: #bdbdbd; font-size: 13px; }
+.zmenu__foot { grid-column: 1 / -1; display: flex; flex-wrap: wrap; gap: 12px 28px; align-items: center; border-top: 1px solid #2a2a2a; padding-top: 22px; font-size: 14px; color: #bdbdbd; }
+.zmenu__foot a { color: #fff; }
+.zmenu__social { display: flex; gap: 16px; margin-left: auto; }
 
-.menu-scrim { position: fixed; inset: 0; z-index: 44; background: rgba(0,0,0,.4); opacity: 0; pointer-events: none; transition: opacity .4s; }
-.menu-scrim.is-open { opacity: 1; pointer-events: auto; }
-
-.menu-panel {
-  position: fixed; z-index: 45; top: 0; left: -600px; width: 600px; max-width: 100%; height: 100%;
-  background: var(--dark); color: #fff; transition: left .5s; overflow-y: auto;
+/* Tablets and phones: links move into the menu */
+@media (max-width: 1100px) { .znav__links { display: none; } }
+@media (max-width: 860px) {
+  .zmenu__inner { grid-template-columns: minmax(0, 1fr); padding-top: 92px; }
+  .zmenu__social { margin-left: 0; }
 }
-.menu-panel.is-open { left: 0; }
-.menu-panel__logo {
-  position: absolute; left: 40px; top: 50%; font: 800 40px/40px var(--font-display-bare); color: #eee;
-  transform: rotate(-90deg) translateX(50%); transform-origin: 0 0; white-space: nowrap;
+@media (max-width: 560px) {
+  .znav__bar { gap: 10px; height: 60px; }
+  .znav.is-solid .znav__bar { height: 56px; }
+  .znav__brand span { display: none; }
+  .znav__brand img { width: 38px; height: 38px; }
+  .znav__book { padding: 9px 12px; font-size: 12px; }
+  .znav__menu { padding: 8px 10px; }
+  .znav__menu-label { display: none; }
+  .zmenu__groups { grid-template-columns: minmax(0, 1fr); gap: 26px; }
 }
-.menu-panel__close {
-  position: absolute; top: 34px; right: 34px; width: 56px; height: 56px; background: none; border: 0;
-}
-.menu-panel__close span { position: absolute; left: 3px; top: 27px; width: 50px; height: 1px; background: #eee; transition: transform .3s; }
-.menu-panel__close span:nth-child(1) { transform: rotate(45deg); }
-.menu-panel__close span:nth-child(2) { transform: rotate(-45deg); }
-.menu-panel__close:hover span:nth-child(1) { transform: rotate(135deg); }
-.menu-panel__close:hover span:nth-child(2) { transform: rotate(45deg); }
-
-.menu-panel__body { position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%); width: 360px; }
-.menu-panel ul { list-style: none; margin: 0; padding: 0; }
-.menu-panel li { overflow: hidden; }
-.menu-panel li a {
-  display: block; position: relative; top: 50px; margin-top: -3px;
-  font: 800 40px/47px var(--font-display-bare); color: #fff; transition: top .3s, color .3s;
-}
-.menu-panel li.is-long a { font: 800 33px/47px var(--font-display-bare); }
-.menu-panel.is-open li a { top: 0; }
-.menu-panel li a span { transition: color .3s; color: rgba(255,255,255,.35); }
-.menu-panel li a:hover { text-decoration: none; }
-.menu-panel li a:hover span, .menu-panel li a[aria-current="page"] span { color: #fff; }
-.menu-panel__social { margin-top: 30px; padding-top: 30px; border-top: 1px solid rgba(255,255,255,.1); color: #eee; display: flex; gap: 10px; align-items: center; }
-.menu-panel__social a { color: #eee; }
-
-@media (max-width: 767px) {
-}
-/* Theme rule (max-width: 769px): 50px square menu button, no phone number, share icons shown,
-   full-width menu panel, links 800 20px/27px, social icons 14px. */
-@media (max-width: 769px) {
-  .site-header__phone { display: none; }
-  .site-header__share { top: 12px; }
-  .site-header__share-btns { max-width: 90px; opacity: 1; }
-  .site-header__share b { margin-right: 30px; }
-  .site-header__share b::before { opacity: 0; }
-  .menu-tab { top: 50px; padding: 5px 14px; min-width: 50px; min-height: 50px; z-index: 40; }
-  .menu-tab:hover { padding: 5px 14px; }
-  .menu-tab { box-shadow: 0 2px 8px rgba(0,0,0,.18); }
-  .menu-tab.is-tucked { opacity: 0; pointer-events: none; }
-  .menu-tab b { display: none; }
-  .menu-panel { width: 100%; left: -100%; }
-  .menu-panel__logo { display: none; }
-  .menu-panel__body { width: auto; left: 40px; right: 30px; transform: translateY(-50%); }
-  .menu-panel li a { font-size: 20px; line-height: 27px; }  /* the two long items keep 33px/47px (!important in site CSS) */
-  .menu-panel__social a svg { width: 14px; height: 14px; }
-}
-/* Site custom CSS (max-width: 767px): links 24px, the two long items 24px/24px, 10px spacing. */
-@media (max-width: 767px) {
-  .menu-panel li a { font-size: 24px; line-height: 27px; margin: 10px 0; }
-  .menu-panel li.is-long a { font-size: 24px; line-height: 24px; margin: 10px 0; }
-}
+/* The new bar carries Book, so the old side tab and its phone offset go */
+.book-float { display: none; }
+@media (max-width: 769px) { .announce { padding: 8px 12px !important; text-align: center !important; justify-content: center !important; } }
+@media (prefers-reduced-motion: reduce) { .znav__bar, .zmenu, .znav__links a::after { transition: none; } }

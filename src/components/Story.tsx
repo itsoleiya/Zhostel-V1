@@ -1,6 +1,7 @@
 import { Link } from "react-router-dom";
 import { faq, franchises, halloweenSeries, storyStats, updates, type Franchise } from "../data/story";
 import { assetUrl } from "../utils/assets";
+import { venues } from "../data/venues";
 import "./Story.css";
 
 const DAY = 86400000;
@@ -37,7 +38,7 @@ export function franchiseStatus(f: Franchise, now = Date.now()) {
   return { state: "tba" as const, text: `${f.month} ${year} · date to be announced` };
 }
 
-/** The five Z Street parties with live status. */
+/** The Z Street parties with live status. */
 export function ZStreetCalendar({ id = "calendar" }: { id?: string }) {
   const now = Date.now();
   return (
@@ -147,6 +148,32 @@ export function StoryTeaser() {
         <p className="z-teaser__text">Z opened in 2015. In 2017 we closed the street and threw a party. 25 street parties and 300,000 people later, Don Pedro Street is the heart of Poblacion.</p>
         <Link className="btn-outline" to="/our-story/"><span>Read the Z story</span></Link>
         <Link className="btn-outline" to="/z-street/"><span>Discover Z Street</span></Link>
+      </div>
+    </section>
+  );
+}
+
+/** The three venues, top floor first, as tall photo cards. Used on Home. */
+export function VenueStrip() {
+  return (
+    <section className="z-venues" aria-labelledby="venues-title">
+      <div className="container">
+        <p className="z-kicker">Eat & drink at Z</p>
+        <h2 id="venues-title" className="z-venues__title">Three floors. One building. All Z.</h2>
+        <ul>
+          {venues.map((v) => (
+            <li key={v.id}>
+              <Link to={`/eat-and-drink/#${v.id}`}>
+                <img src={assetUrl(v.images[0].src.replace("-1600", "-800"))} alt="" loading="lazy" decoding="async" />
+                <span className="z-venues__label">
+                  <small>{v.floor.split(",")[0]}</small>
+                  <b>{v.name}{v.tag && <em>{v.tag}</em>}</b>
+                  <span>{v.short}</span>
+                </span>
+              </Link>
+            </li>
+          ))}
+        </ul>
       </div>
     </section>
   );

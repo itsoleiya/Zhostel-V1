@@ -8,7 +8,7 @@ import { assetUrl } from "../utils/assets";
 import { usePageMeta } from "../utils/meta";
 import Upcoming from "../components/Upcoming";
 import { Link } from "react-router-dom";
-import { StatBand, StoryTeaser, UpdatesFeed } from "../components/Story";
+import { StatBand, StoryTeaser, UpdatesFeed, VenueStrip } from "../components/Story";
 
 export default function Home() {
   usePageMeta({ title: pageMeta.home.title, path: "/" });
@@ -18,6 +18,7 @@ export default function Home() {
       <main id="content">
         <Upcoming />
         <StatBand />
+        <VenueStrip />
         <section className="section section--grey" id="con_zexplore">
           <div className="container text-center">
             <SectionTitle>Explore Z</SectionTitle>

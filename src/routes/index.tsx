@@ -25,6 +25,7 @@ import NotFound from "../pages/NotFound";
 import OurStory from "../pages/OurStory";
 import ZStreet from "../pages/ZStreet";
 import WhatsOn from "../pages/WhatsOn";
+import EatDrink from "../pages/EatDrink";
 
 /** URLs match the WordPress site, so existing links and search results keep working. */
 export const router = createBrowserRouter([
@@ -45,6 +46,8 @@ export const router = createBrowserRouter([
       { path: "/our-story", element: <OurStory /> },
       { path: "/z-street", element: <ZStreet /> },
       { path: "/whats-on", element: <WhatsOn /> },
+      { path: "/eat-and-drink", element: <EatDrink /> },
+      { path: "/venues", element: <EatDrink /> },
       { path: "/rooms-and-services", element: <Rooms /> },
       { path: "/events-and-activities", element: <Events /> },
       { path: "/gallery", element: <Gallery /> },

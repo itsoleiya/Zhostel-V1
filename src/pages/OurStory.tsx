@@ -45,8 +45,8 @@ export default function OurStory() {
         <section className="section on-dark z-teaser" style={{ background: "#000" }}>
           <div className="container">
             <p className="z-kicker">Today</p>
-            <h2 className="z-teaser__title">Five street parties a year. One street.</h2>
-            <p className="z-teaser__text">More than 30 neighboring venues take part, and Filipino artists headline, from Rivermaya and Ebe Dancel to Jess Connelly and Marina Summers.</p>
+            <h2 className="z-teaser__title">Four street parties a year. One street.</h2>
+            <p className="z-teaser__text">Summer Kick Off, Rev Up, Repoblacion and Halloween. More than 30 neighboring venues take part, and Filipino artists headline, from Rivermaya and Ebe Dancel to Jess Connelly and Marina Summers.</p>
             <Link className="btn-outline" to="/z-street/"><span>See the Z Street calendar</span></Link>
             <Link className="btn-outline" to="/whats-on/"><span>What’s on now</span></Link>
           </div>

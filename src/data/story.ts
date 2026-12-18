@@ -123,7 +123,6 @@ export const franchises: Franchise[] = [
   { id: "rev-up", name: "Rev Up", formerly: "Cinco de Mayo", month: "May", dates: [{ start: "2026-05-16" }], blurb: "A summer street party." },
   { id: "repoblacion", name: "Repoblacion", formerly: "Independence Day", month: "June", dates: [{ start: "2026-06-11" }], blurb: "Costume parade, brass band and folk dance." },
   { id: "halloween", name: "Halloween", month: "October", dates: [{ start: "2026-10-31" }], blurb: "The flagship. A new world every year." },
-  { id: "holiday-bazaar", name: "Holiday Bazaar", month: "December", dates: [{ start: "2026-12-11", end: "2026-12-20" }], blurb: "Christmas on Don Pedro Street." },
 ];
 
 export const proof = [
@@ -148,7 +147,7 @@ export const faq = [
   { q: "When did Z Hostel open?", a: "In early 2015, at 5660 Don Pedro Street, Poblacion, Makati, with 30 rooms, 128 beds and two roofdecks." },
   { q: "What is the biggest Halloween street party in Makati?", a: "Z Street Halloween in Poblacion. It drew 24,961 people in 2019 (an independent count recorded 24,870) and a record 25,000 in 2024." },
   { q: "Is Z Street permitted and safe?", a: "Yes. Every edition is permitted by the City of Makati and Barangay Poblacion and staffed with medics, ambulances, CCTV and professional crowd management. The Makati Tourism Office endorsed the calendar in 2023." },
-  { q: "What are the Z Street events each year?", a: "Summer Kick Off (March), Rev Up (May), Repoblacion (June), Halloween (October 31) and the Holiday Bazaar (December)." },
+  { q: "What are the Z Street events each year?", a: "Summer Kick Off (March), Rev Up (May), Repoblacion (June) and Halloween (October 31). Christmas brings parties on the Roof Deck, the Sundeck and at Salakot." },
 ];
 
 export interface Update {
@@ -165,7 +164,10 @@ export interface Update {
 /** News feed for "What's on". Items show newest first; anything from the last 14 days gets a "New" badge. */
 export const updates: Update[] = [
   { id: "story-live", date: "2026-12-18", tag: "News", title: "The Z Story is here", text: "From a dark street in 2015 to 300,000 people on Don Pedro Street: how Z gave Poblacion its street.", image: `${S}/street-aerial-1600.webp`, link: { label: "Read the story", url: "/our-story/" } },
-  { id: "holiday-bazaar-2026", date: "2026-12-11", tag: "Z Street", title: "Holiday Bazaar on Z Street, Dec 11 to 20", text: "Ten days of Christmas on Don Pedro Street, ending with a street party on December 20.", image: `${S}/street-crowd-1600.webp`, link: { label: "See Z Street", url: "/z-street/" } },
+  { id: "sundeck-christmas-weekends", date: "2026-12-18", tag: "Roofdeck", title: "Christmas weekends on the Sundeck", text: "DJs take over the Sundeck every weekend of the Christmas season, from sundown until late, above the Makati skyline.", image: "/venues/sundeck-skyline-800.webp", link: { label: "Meet the Sundeck", url: "/eat-and-drink/#sundeck" } },
+  { id: "salakot-sessions", date: "2026-12-16", tag: "News", title: "Salakot Sessions: DJs Wednesday to Saturday", text: "A different DJ and genre every night at Salakot, our new streetside resto-bar on the ground floor of Z.", image: "/venues/salakot-bar-night-800.webp", link: { label: "Meet Salakot", url: "/eat-and-drink/#salakot" } },
+  { id: "salakot-opens", date: "2026-12-11", tag: "News", title: "Meet Salakot, downstairs at Z", text: "You know our rooftop. Now meet the ground floor: Salakot Bar & Restaurant, Makati's new Christmas party venue. Parties from ₱30,000, fully consumable, no venue fee.", image: "/venues/salakot-candlelit-800.webp", link: { label: "Unlock your date", url: "/event-packages/?space=salakot#inquire" } },
+  { id: "tabi-tabi-po", date: "2026-11-02", tag: "News", title: "Tabi Tabi Po: Halloween moved indoors", text: "With The Ody-Z street party postponed, Halloween 2026 brought Philippine folklore to Salakot and the Sundeck for two nights, October 30 and 31. The street party will be back, bigger.", image: "/venues/salakot-crowd-above-800.webp" },
   { id: "rev-up-2026", date: "2026-05-16", tag: "Z Street", title: "Rev Up takes over Don Pedro Street", text: "Our May street party, formerly Cinco de Mayo, filled Don Pedro and Alfonso Streets for a summer night in Poblacion.", image: `${S}/street-crowd-1600.webp`, link: { label: "See the Z Street calendar", url: "/z-street/#calendar" } },
 ];
 

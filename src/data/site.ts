@@ -43,6 +43,7 @@ export const navigation = [
   { label: "What's On", to: "/whats-on/" },
   { label: "Our Story", to: "/our-story/" },
   { label: "Z Street", to: "/z-street/" },
+  { label: "Eat & Drink", to: "/eat-and-drink/" },
   { label: "About Z", to: "/about-z/" },
   { label: "Rooms & Services", to: "/rooms-and-services/", long: true },
   { label: "Events & Activities", to: "/events-and-activities/", long: true },
@@ -52,3 +53,40 @@ export const navigation = [
   { label: "Careers", to: "/careers/" },
   { label: "Contact Us", to: "/#contact-us" },
 ] as const;
+
+/** Links shown directly in the top bar (wide screens). */
+export const navPrimary = [
+  { label: "Stay", to: "/rooms-and-services/" },
+  { label: "Eat & Drink", to: "/eat-and-drink/" },
+  { label: "Z Street", to: "/z-street/" },
+  { label: "What's On", to: "/whats-on/" },
+  { label: "Our Story", to: "/our-story/" },
+];
+
+/** The full menu, grouped. Every page of the site is here. */
+export const navGroups = [
+  { title: "Stay", links: [
+    { label: "Rooms & Services", to: "/rooms-and-services/" },
+    { label: "Book a bed", to: "https://hotels.cloudbeds.com/reservation/oL7RdR" },
+    { label: "Gallery", to: "/gallery/" },
+  ] },
+  { title: "Eat & Drink", links: [
+    { label: "Salakot · ground floor", to: "/eat-and-drink/#salakot" },
+    { label: "Roof Deck", to: "/eat-and-drink/#roof-deck" },
+    { label: "Sundeck", to: "/eat-and-drink/#sundeck" },
+    { label: "Private events & packages", to: "/event-packages/" },
+  ] },
+  { title: "Party", links: [
+    { label: "What's On", to: "/whats-on/" },
+    { label: "Z Street", to: "/z-street/" },
+    { label: "New Year's Eve", to: "/events/new-years-eve/" },
+    { label: "Events & Activities", to: "/events-and-activities/" },
+  ] },
+  { title: "Z", links: [
+    { label: "Our Story", to: "/our-story/" },
+    { label: "About Z", to: "/about-z/" },
+    { label: "Blog", to: "/blog/" },
+    { label: "Careers", to: "/careers/" },
+    { label: "Contact Us", to: "/#contact-us" },
+  ] },
+];
