@@ -128,3 +128,14 @@ a.z-updates__link:hover { text-decoration: none; transform: translate(-3px, -3px
 .z-venues__label span { font-size: 15px; }
 @media (max-width: 860px) { .z-venues ul { grid-template-columns: minmax(0, 1fr); } .z-venues a { aspect-ratio: 16 / 10; } }
 @media (prefers-reduced-motion: reduce) { .z-venues img { transition: none; } }
+
+/* Z today photo grid */
+.z-today .container { text-align: left; }
+.z-today__grid { list-style: none; margin: 28px 0 0; padding: 0; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 14px; }
+.z-today__grid li { position: relative; overflow: hidden; border: 3px solid #000; }
+.z-today__grid li.is-wide { grid-column: span 2; }
+.z-today__grid img { width: 100%; height: 100%; aspect-ratio: 4 / 3; object-fit: cover; display: block; }
+.z-today__grid li.is-wide img { aspect-ratio: 8 / 3; }
+.z-today__grid span { position: absolute; left: 0; bottom: 0; background: var(--yellow); color: #000; font: 800 13px/1 var(--font-display); padding: 8px 10px; }
+@media (max-width: 860px) { .z-today__grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } .z-today__grid li.is-wide img { aspect-ratio: 4 / 3; } }
+.on-dark .z-teaser__title, .on-dark .z-teaser__text { color: #fff; }

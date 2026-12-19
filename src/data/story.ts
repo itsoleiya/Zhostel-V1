@@ -35,7 +35,7 @@ export const chapters: Chapter[] = [
       "By the 1990s its side streets were known for something else. Go-go bars had moved in, and most people who had a choice stayed away after dark. In the early 2010s a few bars and hostels on Felipe and Burgos took a chance on the neighborhood and showed that people would come.",
       "Don Pedro Street was still waiting for its turn.",
     ],
-    image: { src: `${S}/street-crowd-1600.webp`, alt: "Night crowd on Don Pedro Street under string lights", caption: "Don Pedro Street on a Z Street night." },
+    image: { src: "/z/poblacion-church-1600.webp", alt: "The old stone church of Poblacion under strings of fiesta flags", caption: "Old Poblacion: the church at the heart of Makati’s first town." },
   },
   {
     id: "2015",
@@ -46,7 +46,7 @@ export const chapters: Chapter[] = [
     body: [
       "It was built for travelers who wanted to discover the real Manila, and for the locals who wanted to meet them. Foreigners drew locals, and locals drew foreigners. That loop is still how Z works.",
     ],
-    image: { src: `${S}/facade-1600.webp`, alt: "Z Hostel entrance with the Z logo and turf steps on Don Pedro Street", caption: "5660 Don Pedro Street, Poblacion." },
+    image: { src: "/z/entrance-1600.webp", alt: "The Z Hostel entrance on Don Pedro Street: green turf steps, the big Z on a wooden wall and the Philippine flag", caption: "5660 Don Pedro Street, Poblacion." },
   },
   {
     id: "roofdeck",

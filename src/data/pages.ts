@@ -30,7 +30,7 @@ export const heroes: Record<string, Hero> = {
   // New story pages: Z's own street photos, no cover video.
   story: { image: "/story/street-aerial-1600.webp", logo: `${U}/2019/03/Yellow-_-Black-Logo-300x300.png`, title: "We gave Poblacion its street", subtitle: "(the Z story, since 2015)", copyright: null, noVideo: true },
   zstreet: { image: "/story/street-crowd-1600.webp", logo: `${U}/2019/03/Yellow-_-Black-Logo-300x300.png`, title: "Z Street", subtitle: "(Poblacion's street party since 2017)", copyright: null, noVideo: true },
-  whatsOn: { image: "/story/roofdeck-night-1600.webp", logo: `${U}/2019/03/Black-_-Yellow-Logo-300x300.png`, title: "What's On", subtitle: "(events & updates)", copyright: null, noVideo: true },
+  whatsOn: { image: "/z/skyline-night-1600.webp", logo: `${U}/2019/03/Black-_-Yellow-Logo-300x300.png`, title: "What's On", subtitle: "(events & updates)", copyright: null, noVideo: true },
   // The original Contact, Blog and post pages set no hero photo or title, so only the cover video shows.
   plain: { image: null, logo: null, title: null, subtitle: null, copyright: null },
 };

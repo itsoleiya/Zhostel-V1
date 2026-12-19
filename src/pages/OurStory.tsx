@@ -6,6 +6,15 @@ import { assetUrl } from "../utils/assets";
 import { usePageMeta } from "../utils/meta";
 import { Link } from "react-router-dom";
 
+const today = [
+  { src: "/z/drone-decks-flag-1600.webp", alt: "The Z rooftop decks from the air, with the Philippine flag", caption: "The Sundeck and Roof Deck, July 2026", wide: true },
+  { src: "/z/entrance-wide-1600.webp", alt: "The Z Hostel entrance with turf steps and the big Z", caption: "The front steps" },
+  { src: "/z/lobby-cafe-1600.webp", alt: "The Z lobby and café with world clocks and framed photos", caption: "Lobby and Z Café" },
+  { src: "/z/room-private-1600.webp", alt: "A Z private room with a queen bed and wooden headboard", caption: "Private room" },
+  { src: "/z/room-dorm-1600.webp", alt: "A Z dorm room with steel bunk pods and lockers", caption: "Dorm" },
+  { src: "/z/skyline-night-1600.webp", alt: "The Makati skyline lit up at night, seen from Poblacion", caption: "The view at night", wide: true },
+];
+
 export default function OurStory() {
   const m = pageMeta.story;
   usePageMeta({ title: m.title, description: m.metaDescription, path: m.slug });
@@ -42,13 +51,28 @@ export default function OurStory() {
           </section>
         ))}
 
-        <section className="section on-dark z-teaser" style={{ background: "#000" }}>
+        <section className="section on-dark z-teaser" style={{ background: "#000", color: "#fff" }}>
           <div className="container">
             <p className="z-kicker">Today</p>
             <h2 className="z-teaser__title">Four street parties a year. One street.</h2>
             <p className="z-teaser__text">Summer Kick Off, Rev Up, Repoblacion and Halloween. More than 30 neighboring venues take part, and Filipino artists headline, from Rivermaya and Ebe Dancel to Jess Connelly and Marina Summers.</p>
             <Link className="btn-outline" to="/z-street/"><span>See the Z Street calendar</span></Link>
             <Link className="btn-outline" to="/whats-on/"><span>What’s on now</span></Link>
+          </div>
+        </section>
+
+        <section className="section section--white z-today">
+          <div className="container">
+            <p className="z-kicker" style={{ color: "#000" }}>Z today</p>
+            <h2 className="z-teaser__title" style={{ color: "#000" }}>Still on Don Pedro Street.</h2>
+            <ul className="z-today__grid">
+              {today.map((t) => (
+                <li key={t.src} className={t.wide ? "is-wide" : undefined}>
+                  <img src={assetUrl(t.src)} srcSet={`${assetUrl(t.src.replace("-1600", "-800"))} 800w, ${assetUrl(t.src)} 1600w`} sizes="(max-width: 860px) 100vw, 50vw" alt={t.alt} loading="lazy" decoding="async" />
+                  <span>{t.caption}</span>
+                </li>
+              ))}
+            </ul>
           </div>
         </section>
 
