@@ -10,7 +10,7 @@ export const storyStats = [
   { value: "2015", label: "Z opens on Don Pedro Street" },
   { value: "2017", label: "Z Street closes the street for the first time" },
   { value: "300K+", label: "people have partied on Z Street" },
-  { value: "3", label: "venues in one building" },
+  { value: "128", label: "beds between Salakot on the street and the Roof Deck and Sundeck up top" },
 ];
 
 export interface Chapter {
