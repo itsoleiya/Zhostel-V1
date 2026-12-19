@@ -21,7 +21,7 @@ export const upcomingEvents: UpcomingEvent[] = [
     startsAt: "2026-12-16T18:00:00+08:00",
     endsAt: "2026-12-20T03:00:00+08:00",
     description: "A different DJ and genre every night at our new streetside resto-bar: Si Don Jaime, Breaking Silence, Herb Cabral and Don Renato.",
-    image: "venues/salakot-bar-night-800.webp",
+    image: "venues/salakot-lounge-night-800.webp",
     imageAlt: "Guests at Salakot's tables in front of the nipa-roofed bar",
     primary: { label: "Meet Salakot", url: "eat-and-drink/#salakot" },
     secondary: { label: "Book a party", url: "event-packages/?space=salakot#inquire" },

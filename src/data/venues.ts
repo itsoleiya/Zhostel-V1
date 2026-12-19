@@ -64,8 +64,9 @@ export const venues: Venue[] = [
     ],
     facts: ["DJ sessions Wednesday to Saturday", "Parties from ₱30,000, fully consumable", "No venue fee · 30 to 60 guests"],
     images: [
+      { src: `${V}/salakot-interior-1600.webp`, alt: "Salakot's wood-panelled dining room and bar on the ground floor of Z, in daylight" },
+      { src: `${V}/salakot-lounge-night-1600.webp`, alt: "Guests at Salakot at night under the nipa bar and warm yellow lights" },
       { src: `${V}/salakot-candlelit-1600.webp`, alt: "Salakot's candlelit dining room with Philippine folklore paintings on wooden walls" },
-      { src: `${V}/salakot-bar-night-1600.webp`, alt: "Guests at Salakot's tables in front of the nipa-roofed bar" },
       { src: `${V}/salakot-party-1600.webp`, alt: "A company Christmas party filling Salakot, seen from the stairs" },
     ],
     cta: { label: "Unlock your date at Salakot", to: "/event-packages/?space=salakot#inquire" },
