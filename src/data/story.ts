@@ -108,11 +108,11 @@ export const chapters: Chapter[] = [
   {
     id: "back",
     years: "Now",
-    title: "The OG is back",
-    lead: "Z is the pioneer: the original that started Poblacion’s nightlife as a destination. The neighborhood it built is full now, and Z is still at the center of it.",
+    title: "The OG lives on, and gets even better",
+    lead: "Z is the pioneer: the original that started Poblacion’s nightlife as a destination. The neighborhood it built is full now, and Z is still at the center of it, and still growing.",
     body: [
       "Today there are three venues in one building: Salakot on the street, the original Roof Deck, and the Sundeck above it. The Vine Building across the street has joined the Z Street block.",
-      "Same vision as day one. A real local place, Filipino hospitality, and the travelers of the world meeting the city that welcomes them.",
+      "Same vision as day one, only bigger: a real local place, Filipino hospitality, and the travelers of the world meeting the city that welcomes them.",
     ],
     image: { src: "/venues/salakot-interior-1600.webp", alt: "Salakot's wood-panelled dining room and bar on the ground floor of Z", caption: "Salakot, the newest floor of Z." },
   },
