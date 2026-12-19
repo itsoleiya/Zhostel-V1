@@ -2,7 +2,7 @@ import Hero from "../components/Hero";
 import Upcoming from "../components/Upcoming";
 import { SectionTitle } from "../components/Media";
 import { PhotoCta } from "../components/Sections";
-import { UpdatesFeed, ZStreetCalendar } from "../components/Story";
+import { NewsArchive, UpdatesFeed, ZStreetCalendar } from "../components/Story";
 import { heroes, pageMeta } from "../data/pages";
 import { site } from "../data/site";
 import { usePageMeta } from "../utils/meta";
@@ -32,6 +32,7 @@ export default function WhatsOn() {
             </ul>
           </div>
         </section>
+        <NewsArchive />
         <PhotoCta title="Follow the vibe" image="/story/roofdeck-night-1600.webp" button="Follow on Instagram" url={site.social.instagram} external />
       </main>
     </>

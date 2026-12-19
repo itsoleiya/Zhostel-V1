@@ -203,3 +203,4 @@ export const storySources = [
   { name: "Inquirer (2017)", url: "https://lifestyle.inquirer.net/?p=275810" },
   { name: "Manila Bulletin (2022)", url: "https://mb.com.ph/2022/11/6/budweiser-powered-manilas-biggest-halloween-street-party-after-two-years" },
 ];
+export { archive } from "./archive";

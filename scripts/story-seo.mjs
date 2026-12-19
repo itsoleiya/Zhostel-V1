@@ -53,7 +53,7 @@ export async function storySeo(route, site) {
     graph = [hostel, series];
   } else {
     const ups = [...d.updates].sort((a, b) => b.date.localeCompare(a.date));
-    body = `<h1>What's on at Z Hostel and Z Street</h1><h2>Updates</h2>${ups.map((u) => `<article><h3>${esc(u.title)}</h3><p><time datetime="${u.date}">${u.date}</time> · ${esc(u.tag)}</p><p>${esc(u.text)}</p></article>`).join("")}${cal}`;
+    body = `<h1>What's on at Z Hostel and Z Street</h1><h2>Updates</h2>${ups.map((u) => `<article><h3>${esc(u.title)}</h3><p><time datetime="${u.date}">${u.date}</time> · ${esc(u.tag)}</p><p>${esc(u.text)}</p></article>`).join("")}${cal}<h2>From the Z archive</h2>${[...(d.archive || [])].sort((a, b) => b.date.localeCompare(a.date)).map((a) => `<article id="${a.id}"><h3>${esc(a.title)}</h3><p><time datetime="${a.date}">${a.date}</time> · ${esc(a.tag)}</p>${a.body.map((t) => `<p>${esc(t)}</p>`).join("")}</article>`).join("")}`;
     graph = [hostel, series];
   }
   return { head: ld({ "@context": "https://schema.org", "@graph": graph }), body: `<div class="seo-prerender">${nav}<main>${body}</main></div>` };

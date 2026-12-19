@@ -3,6 +3,7 @@ import { faq, franchises, halloweenThemes, storyStats, updates, type Franchise }
 import { assetUrl } from "../utils/assets";
 import { venues } from "../data/venues";
 import { block } from "../data/block";
+import { archive } from "../data/archive";
 import "./Story.css";
 
 const DAY = 86400000;
@@ -192,5 +193,36 @@ export function TheBlock() {
         </section>
       ))}
     </div>
+  );
+}
+
+/** The Z news archive, 2015 to 2025, grouped by year, newest year first. */
+export function NewsArchive() {
+  const years = [...new Set(archive.map((a) => a.date.slice(0, 4)))].sort((a, b) => b.localeCompare(a));
+  return (
+    <section className="section section--grey z-archive" id="archive" aria-labelledby="archive-title">
+      <div className="container">
+        <h2 className="title-bar title-bar--tight" id="archive-title">From the Z archive</h2>
+        <p className="z-archive__intro">Ten years of news from Don Pedro Street, as we posted it at the time.</p>
+        <nav className="z-archive__years" aria-label="Jump to year">
+          {years.map((y) => <a key={y} href={`#archive-${y}`}>{y}</a>)}
+        </nav>
+        {years.map((y) => (
+          <div key={y} className="z-archive__year" id={`archive-${y}`}>
+            <h3 className="z-archive__yearno">{y}</h3>
+            {archive.filter((a) => a.date.startsWith(y)).sort((a, b) => b.date.localeCompare(a.date)).map((a) => (
+              <article key={a.id} id={a.id} className={`z-archive__post${a.image ? "" : " z-archive__post--text"}`}>
+                {a.image && <img src={assetUrl(a.image.src)} alt={a.image.alt} loading="lazy" decoding="async" />}
+                <div>
+                  <p className="z-updates__meta"><span>{a.tag}</span> · <time dateTime={a.date}>{fmt(a.date, { month: "long", day: "numeric", year: "numeric" })}</time></p>
+                  <h4>{a.title}</h4>
+                  {a.body.map((t, i) => <p key={i}>{t}</p>)}
+                </div>
+              </article>
+            ))}
+          </div>
+        ))}
+      </div>
+    </section>
   );
 }
