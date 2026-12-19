@@ -9,7 +9,7 @@ import { Link } from "react-router-dom";
 const today = [
   { src: "/z/drone-decks-flag-1600.webp", alt: "The Z rooftop decks from the air, with the Philippine flag", caption: "The Sundeck and Roof Deck, July 2026", wide: true },
   { src: "/z/entrance-wide-1600.webp", alt: "The Z Hostel entrance with turf steps and the big Z", caption: "The front steps" },
-  { src: "/z/lobby-cafe-1600.webp", alt: "The Z lobby and café with world clocks and framed photos", caption: "Lobby and Z Café" },
+  { src: "/z/lobby-cafe-1600.webp", alt: "The Z lobby café with clocks for Amsterdam, Sydney, Manila and London and a wall of Philippine destinations", caption: "The lobby: world clocks, and the islands to visit next" },
   { src: "/z/room-private-1600.webp", alt: "A Z private room with a queen bed and wooden headboard", caption: "Private room" },
   { src: "/z/room-dorm-1600.webp", alt: "A Z dorm room with steel bunk pods and lockers", caption: "Dorm" },
   { src: "/z/skyline-night-1600.webp", alt: "The Makati skyline lit up at night, seen from Poblacion", caption: "The view at night", wide: true },

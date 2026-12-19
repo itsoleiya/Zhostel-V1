@@ -24,7 +24,8 @@ export async function storySeo(route, site) {
   const hostel = {
     "@type": "Hostel", "@id": `${site}/#hostel`, name: "Z Hostel", url: `${site}/`, foundingDate: "2015", slogan: "Good Vibes Only",
     legalName: "Flashpacker Inc.", telephone: "+63-917-889-8531",
-    description: "Social hostel and rooftop bar in Poblacion, Makati, opened in 2015. Organizer of Z Street, Poblacion's biggest recurring street party, since 2017.",
+    founder: { "@type": "Person", name: "Rommel Marasigan" },
+    description: "Social hostel and rooftop bar in Poblacion, Makati, founded in 2015 by backpacker Rommel Marasigan; the center of backpacking in Manila, where the world's travelers meet. Organizer of Z Street, Poblacion's biggest recurring street party, since 2017.",
     address: { "@type": "PostalAddress", streetAddress: "5660 Don Pedro St., Brgy. Poblacion", addressLocality: "Makati City", postalCode: "1210", addressRegion: "Metro Manila", addressCountry: "PH" },
     geo: { "@type": "GeoCoordinates", latitude: 14.564336, longitude: 121.031753 },
     sameAs: ["https://www.instagram.com/zhostelph/", "https://www.facebook.com/ZHostelph/", "https://www.youtube.com/@zhostel7847", "https://www.hostelworld.com/hostels/p/92045/manila-z-hostel/"],

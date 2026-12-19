@@ -2,6 +2,7 @@ import { Link } from "react-router-dom";
 import { faq, franchises, halloweenThemes, storyStats, updates, type Franchise } from "../data/story";
 import { assetUrl } from "../utils/assets";
 import { venues } from "../data/venues";
+import { block } from "../data/block";
 import "./Story.css";
 
 const DAY = 86400000;
@@ -166,5 +167,30 @@ export function VenueStrip() {
         </ul>
       </div>
     </section>
+  );
+}
+
+/** Z Street directory: Z, the Vine Building, and the neighbors on the street. */
+export function TheBlock() {
+  return (
+    <div className="z-block">
+      {block.map((g) => (
+        <section key={g.id} className={`z-block__group z-block__group--${g.id}`} aria-labelledby={`block-${g.id}`}>
+          <header>
+            <h3 id={`block-${g.id}`}>{g.title}</h3>
+            <p className="z-block__where">{g.where}</p>
+            <p>{g.text}</p>
+          </header>
+          <ul>
+            {g.venues.map((v) => (
+              <li key={v.name}>
+                {v.url ? <SmartLink to={v.url} className="z-block__name">{v.name}</SmartLink> : <span className="z-block__name">{v.name}</span>}
+                <span className="z-block__kind">{v.kind}{v.note ? ` · ${v.note}` : ""}</span>
+              </li>
+            ))}
+          </ul>
+        </section>
+      ))}
+    </div>
   );
 }

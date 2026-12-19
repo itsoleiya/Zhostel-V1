@@ -29,22 +29,23 @@ export const chapters: Chapter[] = [
   {
     id: "before",
     years: "Before 2015",
-    title: "Makati’s oldest neighborhood had gone dark",
-    lead: "Poblacion is where Makati began: the old town center and seat of government, long before the business district rose next door.",
+    title: "Next door to Rockwell, a different world after dark",
+    lead: "Poblacion sits right beside Rockwell and Bel-Air, two of Makati’s most exclusive addresses. Its own streets told another story.",
     body: [
       "By the 1990s its side streets were known for something else. Go-go bars had moved in, and most people who had a choice stayed away after dark. In the early 2010s a few bars and hostels on Felipe and Burgos took a chance on the neighborhood and showed that people would come.",
       "Don Pedro Street was still waiting for its turn.",
     ],
-    image: { src: "/z/poblacion-church-1600.webp", alt: "The old stone church of Poblacion under strings of fiesta flags", caption: "Old Poblacion: the church at the heart of Makati’s first town." },
+    image: { src: "/z/poblacion-church-1600.webp", alt: "The old stone church of Poblacion under strings of fiesta flags", caption: "Old Poblacion: the church and the fiesta flags." },
   },
   {
     id: "2015",
     years: "2015",
-    title: "Seven floors. Two roofdecks. One big bet.",
-    lead: "Z Hostel opened in early 2015: a whole seven-story building with 30 rooms, 128 beds, a café, a game room, a theater room and two roofdecks over the Makati and Rockwell skyline.",
-    quote: { text: "It’s the first luxury hostel in the Philippines. There’s nothing like it yet.", cite: "One of Z’s founders, to When In Manila, February 2015", url: "https://www.wheninmanila.com/?p=156074" },
+    title: "A backpacker builds the hostel he wanted",
+    lead: "Z Hostel was founded by Rommel Marasigan, a backpacker himself, who wanted to show the world the hospitality of the Filipinos. It opened in early 2015 on Don Pedro Street.",
+    quote: { text: "It’s the first luxury hostel in the Philippines. There’s nothing like it yet.", cite: "Z Hostel, to When In Manila, February 2015", url: "https://www.wheninmanila.com/?p=156074" },
     body: [
-      "It was built for travelers who wanted to discover the real Manila, and for the locals who wanted to meet them. Foreigners drew locals, and locals drew foreigners. That loop is still how Z works.",
+      "He took a whole seven-story building: 30 rooms, 128 beds, a café, a game room, a theater room and two roofdecks over the Makati and Rockwell skyline.",
+      "Filipinos speak English well, so the Philippines is an easy place to meet people from everywhere. Z was built for that: for travelers who wanted to discover the real Manila, and for the locals who wanted to meet them. Foreigners drew locals, and locals drew foreigners. That loop is still how Z works.",
     ],
     image: { src: "/z/entrance-1600.webp", alt: "The Z Hostel entrance on Don Pedro Street: green turf steps, the big Z on a wooden wall and the Philippine flag", caption: "5660 Don Pedro Street, Poblacion." },
   },
@@ -59,6 +60,17 @@ export const chapters: Chapter[] = [
     list: ["If you say “I love you,” mean it!", "No fighting aloud."],
     image: { src: `${S}/roofdeck-night-1600.webp`, alt: "Guests gathered on the Z Roofdeck at night above the city lights", caption: "The Z Roofdeck at night." },
     dark: true,
+  },
+  {
+    id: "travelers",
+    years: "Every night",
+    title: "Where the world’s travelers meet",
+    lead: "Manila is where most flights into the Philippines land. Even travelers headed for the islands spend a night or two here, and in Makati they find each other at Z.",
+    body: [
+      "That is why we call Z the center of backpacking in Manila. The lobby celebrates the world, with the flags of the countries our guests come from. Upstairs, the Philippine flag flies proudly over the Sundeck.",
+      "From the Sundeck you can see a great part of Metro Manila: a view that fits the place where the world’s travelers meet, and where they find out how Filipinos welcome a guest.",
+    ],
+    image: { src: "/z/drone-decks-flag-1600.webp", alt: "The Z Sundeck from above with the Philippine flag flying over Poblacion", caption: "The Philippine flag over the Sundeck." },
   },
   {
     id: "z-street",
@@ -143,6 +155,9 @@ export const press = [
 export const faq = [
   { q: "Who started Poblacion’s street parties?", a: "Z Hostel. It launched Z Street in 2017 by closing Don Pedro and Alfonso Streets for St. Patrick’s Day, Cinco de Mayo, Independence Day and Halloween parties, co-organized with PLUD. More than 300,000 people have partied on Z Street since." },
   { q: "When did Z Hostel open?", a: "In early 2015, at 5660 Don Pedro Street, Poblacion, Makati." },
+  { q: "Who founded Z Hostel?", a: "Rommel Marasigan, a backpacker himself, who wanted to show the world the hospitality of the Filipinos." },
+  { q: "Where do backpackers meet in Manila?", a: "At Z Hostel in Poblacion, Makati, the center of backpacking in Manila. Most flights into the Philippines land in Manila, so travelers headed for the islands often stay a night or two, and they meet each other on Z’s Roof Deck and Sundeck." },
+  { q: "Where is Poblacion?", a: "In Makati, Metro Manila, right next to Rockwell and Bel-Air. Z Hostel is at 5660 Don Pedro Street." },
   { q: "What is the biggest Halloween street party in Makati?", a: "Z Street Halloween in Poblacion: Don Pedro and Alfonso Streets closed, multiple stages, a costume contest, and a new theme every year." },
   { q: "Is Z Street permitted and safe?", a: "Yes. Every edition is permitted by the City of Makati and Barangay Poblacion and staffed with medics, ambulances, CCTV and professional crowd management. The Makati Tourism Office endorsed the calendar in 2023." },
   { q: "What are the Z Street events each year?", a: "Summer Kick Off (March), Rev Up (May), Repoblacion (June) and Halloween (October 31). Christmas brings parties on the Roof Deck, the Sundeck and at Salakot." },

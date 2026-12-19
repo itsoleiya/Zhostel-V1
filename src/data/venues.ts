@@ -22,7 +22,7 @@ export const venues: Venue[] = [
     short: "The highest seat in Poblacion",
     tagline: "Open air, the whole skyline, and the best fireworks view in Makati.",
     text: [
-      "Climb past the Roof Deck and you reach the Sundeck: an open-air deck over Makati, Rockwell and the Poblacion rooftops.",
+      "Climb past the Roof Deck and you reach the Sundeck: an open-air deck where the Philippine flag flies over Poblacion, with a great part of Metro Manila laid out around you.",
       "By day it is a quiet place to take in the view. On weekends the DJs move up from sundown until late, and on New Year's Eve it is the most wanted spot in the building.",
     ],
     facts: ["DJ nights on weekends", "Private events for up to 50 guests", "Limited guests on New Year's Eve"],

@@ -1,9 +1,8 @@
 import Hero from "../components/Hero";
 import { SectionTitle } from "../components/Media";
-import { FlipGrid, PhotoCta } from "../components/Sections";
-import { HalloweenThemes, StatBand, ZStreetCalendar } from "../components/Story";
+import { PhotoCta } from "../components/Sections";
+import { HalloweenThemes, StatBand, TheBlock, ZStreetCalendar } from "../components/Story";
 import { press, proof } from "../data/story";
-import { zStreet } from "../data/events";
 import { heroes, pageMeta } from "../data/pages";
 import { usePageMeta } from "../utils/meta";
 import "./pages.css";
@@ -46,8 +45,9 @@ export default function ZStreet() {
 
         <section className="section section--grey" id="venues">
           <div className="container text-center">
-            <SectionTitle>On the street</SectionTitle>
-            <FlipGrid items={zStreet} variant="logo" />
+            <SectionTitle>The block</SectionTitle>
+            <p style={{ maxWidth: 760, margin: "0 auto 30px" }}>Z Street is a block, not one venue: Z Hostel, the Vine Building across the street, and the bars and kitchens of Don Pedro, Alfonso and Fermina.</p>
+            <TheBlock />
           </div>
         </section>
 
