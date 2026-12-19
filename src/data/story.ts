@@ -29,36 +29,37 @@ export const chapters: Chapter[] = [
   {
     id: "before",
     years: "Before 2015",
-    title: "Next door to Rockwell, a different world after dark",
-    lead: "Poblacion sits right beside Rockwell and Bel-Air, two of Makati’s most exclusive addresses. Its own streets told another story.",
+    title: "Poblacion was overlooked",
+    lead: "Poblacion sits right beside Rockwell and Bel-Air, two of Makati’s most exclusive addresses. Yet before Z, it was not a destination. It was a quiet pocket of Makati that nobody had a reason to visit.",
     body: [
-      "By the 1990s its side streets were known for something else. Go-go bars had moved in, and most people who had a choice stayed away after dark. In the early 2010s a few bars and hostels on Felipe and Burgos took a chance on the neighborhood and showed that people would come.",
-      "Don Pedro Street was still waiting for its turn.",
+      "Its side streets had a reputation, and most people who had a choice stayed away after dark. A few bars had opened here and there, but nobody had imagined the whole district as a place people would travel to.",
+      "Don Pedro Street was waiting.",
     ],
     image: { src: "/z/poblacion-church-1600.webp", alt: "The old stone church of Poblacion under strings of fiesta flags", caption: "Old Poblacion: the church and the fiesta flags." },
   },
   {
     id: "2015",
     years: "2015",
-    title: "A backpacker builds the hostel he wanted",
+    title: "A backpacker’s vision",
     lead: "Z Hostel was founded by Rommel Marasigan, a backpacker himself, who wanted to show the world the hospitality of the Filipinos. It opened in early 2015 on Don Pedro Street.",
     quote: { text: "It’s the first luxury hostel in the Philippines. There’s nothing like it yet.", cite: "Z Hostel, to When In Manila, February 2015", url: "https://www.wheninmanila.com/?p=156074" },
     body: [
-      "He took a whole seven-story building: 30 rooms, 128 beds, a café, a game room, a theater room and two roofdecks over the Makati and Rockwell skyline.",
-      "Filipinos speak English well, so the Philippines is an easy place to meet people from everywhere. Z was built for that: for travelers who wanted to discover the real Manila, and for the locals who wanted to meet them. Foreigners drew locals, and locals drew foreigners. That loop is still how Z works.",
+      "His idea was specific: a hostel with a real, local, unpolished vibe. Not a manufactured tourist stop, but the kind of place a traveler feels they discovered for themselves. A jackpot local find, by design.",
+      "He took a whole seven-story building: 30 rooms, 128 beds, a café, a game room, a theater room and two roofdecks over the Makati and Rockwell skyline. And because Filipinos speak English well, it was built for meeting people from everywhere.",
     ],
     image: { src: "/z/entrance-1600.webp", alt: "The Z Hostel entrance on Don Pedro Street: green turf steps, the big Z on a wooden wall and the Philippine flag", caption: "5660 Don Pedro Street, Poblacion." },
   },
   {
-    id: "roofdeck",
+    id: "loop",
     years: "2015 onward",
-    title: "The Roofdeck became the neighborhood’s living room",
-    lead: "Within months, people who weren’t even staying at Z were climbing seven flights for sunset.",
+    title: "Foreigners attract locals. Locals attract foreigners.",
+    lead: "Z’s success was never a slogan. It was a loop, and Z was the first to set it spinning.",
     body: [
-      "Sunday Slowdown acoustic sets. A free first drink at the sunset session. Beer pong, movie nights, reggae Sundays, and free walking tours of Poblacion that ended back on the roof. Guests in pajamas shared counters with people dressed for a night out. By 2017 the Inquirer counted Z among the places that make Poblacion tick.",
+      "Filipinos love meeting travelers, and watching outsiders discover something local is its own draw. Travelers, with only a few nights in Manila, want the original local place, not a generic stop. Each crowd brought the other.",
+      "The Roof Deck became the neighborhood’s living room: sunset sessions, acoustic Sundays, beer pong, movie nights and free walking tours of Poblacion that ended back on the roof. Guests in pajamas shared counters with locals dressed for a night out.",
     ],
     list: ["If you say “I love you,” mean it!", "No fighting aloud."],
-    image: { src: `${S}/roofdeck-night-1600.webp`, alt: "Guests gathered on the Z Roofdeck at night above the city lights", caption: "The Z Roofdeck at night." },
+    image: { src: `${S}/roofdeck-night-1600.webp`, alt: "Guests gathered on the Z Roofdeck at night above the city lights", caption: "The Z Roof Deck at night." },
     dark: true,
   },
   {
@@ -76,10 +77,10 @@ export const chapters: Chapter[] = [
     id: "z-street",
     years: "2017",
     title: "Then we closed the street",
-    lead: "In 2017 Z and its partner PLUD closed Don Pedro and Alfonso Streets and turned them into one open-air party. Z Street was born.",
+    lead: "In 2017 Z and its partner PLUD closed Don Pedro and Alfonso Streets and turned them into one open-air party. Z Street was born, and Poblacion became a destination.",
     body: [
-      "Four parties ran in the first year: St. Patrick’s Day, Cinco de Mayo, Independence Day and Halloween, each for 3,000 to 4,000 people. Neighboring bars opened their doors onto the street, and the whole block became one venue.",
-      "Halloween grew fastest. Within two years it went from a block party to the biggest night in Poblacion, with costumes as far as you could see.",
+      "Four parties ran in the first year: St. Patrick’s Day, Cinco de Mayo, Independence Day and Halloween. Neighboring bars opened their doors onto the street, and the whole block became one venue.",
+      "Z didn’t join a trend. Z started one. The district filled with new bars and kitchens, and Poblacion became the place people now know.",
     ],
     image: { src: `${S}/halloween-2018-1600.webp`, alt: "A group in Halloween costumes at Z Street, October 31, 2018", caption: "Z Street Halloween, October 31, 2018." },
   },
@@ -89,7 +90,7 @@ export const chapters: Chapter[] = [
     title: "The street went quiet. The roof kept playing.",
     lead: "The pandemic shut every street party for two years.",
     body: [
-      "Z kept the community together online. The Lockdown Sessions streamed DJ and acoustic sets live from the Roofdeck, and the Quarantine Stories series kept the Z family talking. The hostel stayed open as a long-stay home for travelers who couldn’t get home.",
+      "Z kept the community together online. The Lockdown Sessions streamed DJ and acoustic sets live from the Roofdeck, and the hostel stayed open as a long-stay home for travelers who couldn’t get home.",
     ],
     image: { src: `${S}/lockdown-1600.webp`, alt: "Masked DJs playing on the Z Roofdeck beside a Philippine flag", caption: "Lockdown Sessions, streamed from the Roofdeck." },
     dark: true,
@@ -97,13 +98,23 @@ export const chapters: Chapter[] = [
   {
     id: "comeback",
     years: "2022 – 2024",
-    title: "Ready, Poblacion? The comeback.",
+    title: "Ready, Poblacion?",
     lead: "On October 31, 2022, Z Street came back with “Ready Poblacion One,” a video-game Halloween with two stages and twelve DJs. Poblacion came back in its thousands.",
     body: [
-      "The press called it Manila’s biggest Halloween street party. By 2024 every party was back, and Halloween had its biggest night yet.",
-      "In September 2023 the Makati Tourism Office formally endorsed the Z Street calendar.",
+      "The press called it Manila’s biggest Halloween street party. By 2024 every party was back. In September 2023 the Makati Tourism Office formally endorsed the Z Street calendar.",
     ],
     image: { src: `${S}/ready-poblacion-one-1600.webp`, alt: "Poster for Ready Poblacion One, the Z Street Halloween party of October 31, 2022", caption: "The 2022 comeback poster." },
+  },
+  {
+    id: "back",
+    years: "Now",
+    title: "The OG is back",
+    lead: "Z is the pioneer: the original that started Poblacion’s nightlife as a destination. The neighborhood it built is full now, and Z is still at the center of it.",
+    body: [
+      "Today there are three venues in one building: Salakot on the street, the original Roof Deck, and the Sundeck above it. The Vine Building across the street has joined the Z Street block.",
+      "Same vision as day one. A real local place, Filipino hospitality, and the travelers of the world meeting the city that welcomes them.",
+    ],
+    image: { src: "/venues/salakot-interior-1600.webp", alt: "Salakot's wood-panelled dining room and bar on the ground floor of Z", caption: "Salakot, the newest floor of Z." },
   },
 ];
 
@@ -153,6 +164,7 @@ export const press = [
 ];
 
 export const faq = [
+  { q: "How did Poblacion become a destination?", a: "Z Hostel was the pioneer. Before Z opened on Don Pedro Street in 2015, Poblacion was overlooked. Z brought travelers and locals together on its Roof Deck, each crowd drawing the other, and in 2017 it closed the street for Z Street. The bars and kitchens that fill Poblacion today followed." },
   { q: "Who started Poblacion’s street parties?", a: "Z Hostel. It launched Z Street in 2017 by closing Don Pedro and Alfonso Streets for St. Patrick’s Day, Cinco de Mayo, Independence Day and Halloween parties, co-organized with PLUD. More than 300,000 people have partied on Z Street since." },
   { q: "When did Z Hostel open?", a: "In early 2015, at 5660 Don Pedro Street, Poblacion, Makati." },
   { q: "Who founded Z Hostel?", a: "Rommel Marasigan, a backpacker himself, who wanted to show the world the hospitality of the Filipinos." },
