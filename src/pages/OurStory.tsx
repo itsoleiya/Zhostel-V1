@@ -5,6 +5,7 @@ import { heroes, pageMeta } from "../data/pages";
 import { assetUrl } from "../utils/assets";
 import { usePageMeta } from "../utils/meta";
 import { Link } from "react-router-dom";
+import { NewYears, Pic, VibeNow } from "../components/Vibes";
 
 const today = [
   { src: "/z/drone-decks-flag-1600.webp", alt: "The Z rooftop decks from the air, with the Philippine flag", caption: "The Sundeck and Roof Deck, July 2026", wide: true },
@@ -47,9 +48,18 @@ export default function OurStory() {
                   <figcaption>{c.image.caption}</figcaption>
                 </figure>
               </div>
+              {c.photos && (
+                <ul className="z-chapter__photos">
+                  {c.photos.map((p) => <li key={p.src}><Pic shot={p} sizes="(max-width: 860px) 100vw, 380px" /><span>{p.caption}</span></li>)}
+                </ul>
+              )}
             </div>
           </section>
         ))}
+
+        <VibeNow link={false} />
+
+        <NewYears />
 
         <section className="section on-dark z-teaser" style={{ background: "#000", color: "#fff" }}>
           <div className="container">

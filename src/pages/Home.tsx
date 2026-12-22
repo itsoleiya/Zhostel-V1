@@ -8,20 +8,21 @@ import { assetUrl } from "../utils/assets";
 import { usePageMeta } from "../utils/meta";
 import Upcoming from "../components/Upcoming";
 import { Link } from "react-router-dom";
-import { StatBand, StoryTeaser, UpdatesFeed, VenueStrip } from "../components/Story";
+import { StatBand, UpdatesFeed, VenueStrip } from "../components/Story";
+import { VibeIntro, VibeNow, VibeYears } from "../components/Vibes";
 
 export default function Home() {
-  usePageMeta({ title: pageMeta.home.title, path: "/" });
+  usePageMeta({ title: pageMeta.home.title, description: pageMeta.home.metaDescription, path: "/" });
   return (
     <>
       <Hero data={heroes.home} />
       <main id="content">
+        <VibeIntro />
         <Upcoming />
-        <StatBand />
         <VenueStrip />
         <section className="section section--grey" id="con_zexplore">
           <div className="container text-center">
-            <SectionTitle>Explore Z</SectionTitle>
+            <SectionTitle>Come for a bed. Stay for the vibe.</SectionTitle>
             {exploreZ.map((f, i) => (
               <SplitRow key={f.id} images={f.images} imageSide={i % 2 === 0 ? "left" : "right"} label={`${f.subheading} photos`}>
                 <BookHeading>{f.heading}</BookHeading>
@@ -41,7 +42,11 @@ export default function Home() {
           </div>
         </section>
 
-        <StoryTeaser />
+        <VibeNow />
+
+        <VibeYears />
+
+        <StatBand />
 
         <UpdatesFeed limit={3} />
 

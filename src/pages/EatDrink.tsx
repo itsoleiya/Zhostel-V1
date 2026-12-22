@@ -18,7 +18,7 @@ export default function EatDrink() {
           <img src={b("1600")} srcSet={`${b("800")} 800w, ${b("1600")} 1600w`} sizes="100vw" alt="Illustration of the Z Hostel building at night, with Salakot glowing on the ground floor" />
         </picture>
         <div className="ed-hero__text">
-          <p className="z-kicker">Eat & drink at Z</p>
+          <p className="z-kicker">Good food, good company, good vibes only</p>
           <h1>Three floors.<br />One building.<br /><span>All Z.</span></h1>
           <p>Salakot on the street. The Roof Deck where it all began. The Sundeck above it all.</p>
         </div>

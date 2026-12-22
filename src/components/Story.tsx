@@ -132,12 +132,12 @@ export function Faq() {
 /** Short story teaser used on Home and About. */
 export function StoryTeaser() {
   return (
-    <section className="section section--photo on-dark z-teaser" style={{ backgroundImage: `url(${assetUrl("/story/street-aerial-1600.webp")})` }}>
+    <section className="section section--photo on-dark z-teaser" style={{ backgroundImage: `url(${assetUrl("/vibes/repoblacion-street-2019-1600.webp")})` }}>
       <div className="overlay" style={{ opacity: 0.6 }} />
       <div className="container">
         <p className="z-kicker">Since 2015 on Don Pedro Street</p>
-        <h2 className="z-teaser__title">We gave Poblacion its street.</h2>
-        <p className="z-teaser__text">Before Z, Poblacion was overlooked. A backpacker opened a hostel on Don Pedro Street in 2015, travelers and locals found each other on the roof, and in 2017 we closed the street. Z is the OG, and Poblacion became a destination.</p>
+        <h2 className="z-teaser__title">The vibe came first.</h2>
+        <p className="z-teaser__text">Before the hostel there was a Sunday: friends, music, and strangers who became friends. We brought it to Don Pedro Street in 2015, it filled the roof, and in 2017 we had to close the street.</p>
         <Link className="btn-outline" to="/our-story/"><span>Read the Z story</span></Link>
         <Link className="btn-outline" to="/z-street/"><span>Discover Z Street</span></Link>
       </div>

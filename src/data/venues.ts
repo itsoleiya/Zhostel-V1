@@ -27,6 +27,7 @@ export const venues: Venue[] = [
     ],
     facts: ["DJ nights on weekends", "Private events for up to 50 guests", "Limited guests on New Year's Eve"],
     images: [
+      { src: "/vibes/sundeck-dusk-2026-1600.webp", alt: "The nipa-roofed Sundeck bar at dusk with the Makati towers lit up behind" },
       { src: "/z/drone-decks-flag-1600.webp", alt: "The Z Sundeck from above: green turf, a nipa-roofed bar, the Z logo and the Philippine flag over Poblacion" },
       { src: "/z/sundeck-skyline-day-1600.webp", alt: "The Sundeck rail with the Makati skyline and the Philippine flag behind it" },
       { src: `${V}/sundeck-skyline-800.webp`, alt: "Guests on the Z Sundeck at night with the Makati skyline lit up behind them" },
@@ -45,6 +46,7 @@ export const venues: Venue[] = [
     ],
     facts: ["Sunset Sessions daily from 6PM", "Happy Hour Mon–Thu, 5–8PM", "Private events for 40 guests, or 80 with both decks"],
     images: [
+      { src: "/vibes/roofdeck-night-1600.webp", alt: "The Roof Deck at night: string lights, the Z booth and the skyline" },
       { src: "/z/drone-shades-1600.webp", alt: "The top of the Z building from the air: the Roof Deck under its white shade sails and the Sundeck above" },
       { src: `${V}/roofdeck-bar-800.webp`, alt: "The Z Roof Deck bar at night under white shades, with the Makati skyline behind" },
       { src: `${V}/roofdeck-crowd-800.webp`, alt: "A crowd on the Z Roof Deck at night" },

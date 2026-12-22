@@ -4,13 +4,13 @@ import { site } from "./site";
 const U = "/wp-content/uploads";
 
 export const pageMeta: Record<string, PageMeta> = {
-  home: { slug: "/", title: "Z Hostel", metaDescription: null, navigationLabel: "Home", sourceUrl: "https://zhostel.com/" },
+  home: { slug: "/", title: "Z Hostel | Good Vibes Only in Poblacion, Makati since 2015", metaDescription: "Good Vibes Only: the social hostel, roof deck and street parties where travelers and Filipinos meet in Poblacion, Makati. Beds, Salakot resto-bar, Roof Deck, Sundeck and Z Street.", navigationLabel: "Home", sourceUrl: "https://zhostel.com/" },
   about: { slug: "/about-z/", title: "About Z | Z Hostel", metaDescription: null, navigationLabel: "About Z", sourceUrl: "https://zhostel.com/about-z/" },
   rooms: { slug: "/rooms-and-services/", title: "Rooms and Services | Z Hostel", metaDescription: null, navigationLabel: "Rooms & Services", sourceUrl: "https://zhostel.com/rooms-and-services/" },
   events: { slug: "/events-and-activities/", title: "Events and Activities | Z Hostel", metaDescription: null, navigationLabel: "Events & Activities", sourceUrl: "https://zhostel.com/events-and-activities/" },
   gallery: { slug: "/gallery/", title: "Gallery | Z Hostel", metaDescription: null, navigationLabel: "Gallery", sourceUrl: "https://zhostel.com/gallery/" },
   contact: { slug: "/contact-us/", title: "Contact Us | Z Hostel", metaDescription: null, navigationLabel: null, sourceUrl: "https://zhostel.com/contact-us/" },
-  story: { slug: "/our-story/", title: "The Z Story: How Z Hostel Gave Poblacion Its Street | Z Hostel", metaDescription: "Founded in 2015 by backpacker Rommel Marasigan, Z Hostel is the pioneer that turned overlooked Poblacion, Makati into a destination: where travelers and locals meet, and home of Z Street since 2017.", navigationLabel: "Our Story", sourceUrl: "https://zhostel.com/our-story/" },
+  story: { slug: "/our-story/", title: "The Z Story: How Z Hostel Gave Poblacion Its Street | Z Hostel", metaDescription: "Good Vibes Only, since day one. Founded in 2015 by backpacker Rommel Marasigan, Z Hostel is the pioneer that turned overlooked Poblacion, Makati into a destination: where travelers and locals meet, and home of Z Street since 2017.", navigationLabel: "Our Story", sourceUrl: "https://zhostel.com/our-story/" },
   zstreet: { slug: "/z-street/", title: "Z Street: Poblacion's Street Party Since 2017 | Z Hostel", metaDescription: "Poblacion's street parties on Don Pedro and Alfonso Streets, Makati, since 2017: Summer Kick Off, Rev Up, Repoblacion and Halloween, with a new world every October.", navigationLabel: "Z Street", sourceUrl: "https://zhostel.com/z-street/" },
   whatsOn: { slug: "/whats-on/", title: "What's On at Z Hostel, Poblacion | Events and Updates", metaDescription: "What's happening at Z Hostel and on Z Street right now: upcoming parties, the Roofdeck, and the latest news from Poblacion, Makati.", navigationLabel: "What's On", sourceUrl: "https://zhostel.com/whats-on/" },
   eatDrink: { slug: "/eat-and-drink/", title: "Eat & Drink at Z Hostel: Salakot, Roof Deck and Sundeck | Poblacion, Makati", metaDescription: "Three venues in one building on Don Pedro Street, Poblacion: Salakot streetside resto-bar on the ground floor, the original Z Roof Deck, and the Sundeck above it.", navigationLabel: "Eat & Drink", sourceUrl: "https://zhostel.com/eat-and-drink/" },
@@ -19,18 +19,18 @@ export const pageMeta: Record<string, PageMeta> = {
 
 export const heroes: Record<string, Hero> = {
   home: { image: `${U}/2018/08/Home-1400x933.jpg`, logo: `${U}/2019/03/Black-w-BG-Logo-300x300.png`, title: "Good Vibes Only", subtitle: null, copyright: null },
-  about: { image: `${U}/2019/03/Z-Hostel-Rooms-1400x932.jpg`, logo: `${U}/2019/03/White-W-BG-Logo-300x300.png`, title: "The Z Story", subtitle: "what about us", copyright: "@ ZHostel 2018" },
-  rooms: { image: `${U}/2018/08/ras_cover-1400x933.jpg`, logo: `${U}/2019/03/White-W-BG-Logo-1-300x300.png`, title: "Take a Tour", subtitle: "(rooms & services)", copyright: "@ ZHostel 2018" },
-  events: { image: `${U}/2018/08/a6-1400x933.jpg`, logo: `${U}/2019/03/Yellow-_-Black-Logo-300x300.png`, title: "DO MORE. BE MORE.", subtitle: "(events & activities)", copyright: "@ ZHostel 2020" },
-  gallery: { image: `${U}/2018/09/gallery-1400x749.jpg`, logo: `${U}/2019/03/Black-_-Yellow-Logo-300x300.png`, title: "Gallery", subtitle: null, copyright: null },
+  about: { image: `${U}/2019/03/Z-Hostel-Rooms-1400x932.jpg`, logo: `${U}/2019/03/White-W-BG-Logo-300x300.png`, title: "Good Company Only", subtitle: "(about Z)", copyright: null },
+  rooms: { image: `${U}/2018/08/ras_cover-1400x933.jpg`, logo: `${U}/2019/03/White-W-BG-Logo-1-300x300.png`, title: "Good Beds Only", subtitle: "(rooms & services)", copyright: null },
+  events: { image: `${U}/2018/08/a6-1400x933.jpg`, logo: `${U}/2019/03/Yellow-_-Black-Logo-300x300.png`, title: "Good Days Only", subtitle: "(events & activities)", copyright: null },
+  gallery: { image: `${U}/2018/09/gallery-1400x749.jpg`, logo: `${U}/2019/03/Black-_-Yellow-Logo-300x300.png`, title: "Good Memories Only", subtitle: "(2015 to today)", copyright: null },
   // Careers (new page): black & yellow logo on a plain dark background, no cover video.
   careers: { image: null, logo: `${U}/2019/03/Black-_-Yellow-Logo-300x300.png`, title: "Careers", subtitle: "(join the Z team)", copyright: null, noVideo: true },
   // Event Packages (new page): photo from the 2026 event packages deck behind the logo, no video.
   eventPackages: { image: "/events/packages/hero.webp", logo: `${U}/2019/03/Black-_-Yellow-Logo-300x300.png`, title: "Event Packages", subtitle: "(no venue fee)", copyright: null, noVideo: true },
   // New story pages: Z's own street photos, no cover video.
-  story: { image: "/story/street-aerial-1600.webp", logo: `${U}/2019/03/Yellow-_-Black-Logo-300x300.png`, title: "We gave Poblacion its street", subtitle: "(the Z story, since 2015)", copyright: null, noVideo: true },
-  zstreet: { image: "/story/street-crowd-1600.webp", logo: `${U}/2019/03/Yellow-_-Black-Logo-300x300.png`, title: "Z Street", subtitle: "(Poblacion's street party since 2017)", copyright: null, noVideo: true },
-  whatsOn: { image: "/z/skyline-night-1600.webp", logo: `${U}/2019/03/Black-_-Yellow-Logo-300x300.png`, title: "What's On", subtitle: "(events & updates)", copyright: null, noVideo: true },
+  story: { image: "/vibes/world-cup-2018-1600.webp", logo: `${U}/2019/03/Yellow-_-Black-Logo-300x300.png`, title: "The vibe came first", subtitle: "(the Z story, since 2015)", copyright: null, noVideo: true },
+  zstreet: { image: "/story/street-crowd-1600.webp", logo: `${U}/2019/03/Yellow-_-Black-Logo-300x300.png`, title: "Z Street", subtitle: "(good nights only, since 2017)", copyright: null, noVideo: true },
+  whatsOn: { image: "/z/skyline-night-1600.webp", logo: `${U}/2019/03/Black-_-Yellow-Logo-300x300.png`, title: "Good Times Only", subtitle: "(what's on at Z)", copyright: null, noVideo: true },
   // The original Contact, Blog and post pages set no hero photo or title, so only the cover video shows.
   plain: { image: null, logo: null, title: null, subtitle: null, copyright: null },
 };
@@ -40,10 +40,10 @@ export const heroes: Record<string, Hero> = {
 export const exploreZ: Feature[] = [
   {
     id: "rooms",
-    heading: "Feel-good and Comfy",
+    heading: "Sleep it off",
     subheading: "Rooms",
     body: [
-      "Spacious accommodation with customized big beds, each with its own electric socket and reading lamp. Our rooms offer air-conditioning, counters with kitchen sink, and en-suite bathrooms perfect for any traveler. Regular sanitation protocols are ensured for your safety. Enjoy a modern and minimal environment throughout your stay.",
+      "A good night starts with a good bed. Ours are big and custom-built, each with its own electric socket and reading lamp. Rooms are air-conditioned, from private rooms to 4, 6 and 8-bed dorms. Z is a social hostel, so expect to know your dorm mates by breakfast.",
     ],
     images: [
       { src: `${U}/2019/03/ZHostel-Interiors-2-A-1000x665.jpg`, alt: "Private room at Z Hostel" },
@@ -60,7 +60,7 @@ export const exploreZ: Feature[] = [
     heading: "Taste the Flavor",
     subheading: "Cafe",
     body: [
-      "Hostel vibe with restaurant-quality offers and service. The Z Cafe houses the Original Z blend coffee, a buffet breakfast, and sumptuous bestsellers such as Adobo Flakes, Sisig, Beef Sinigang. New menu additions such as Yakitori and Street Ramen take your hostel dining to a whole new level. Alcoholic beverages and refreshments are always available during cafe hours.",
+      "Pull up a chair, someone will talk to you. The Z Cafe houses the Original Z blend coffee, a buffet breakfast, and sumptuous bestsellers such as Adobo Flakes, Sisig, Beef Sinigang. New menu additions such as Yakitori and Street Ramen take your hostel dining to a whole new level. Alcoholic beverages and refreshments are always available during cafe hours.",
     ],
     images: [
       { src: "/z/food-pancit-1600.webp", alt: "A bowl of pancit topped with a fried egg, crispy garlic and red onion", caption: "Taste the Flavor" },
@@ -74,17 +74,17 @@ export const exploreZ: Feature[] = [
   },
   {
     id: "roofdeck",
-    heading: "Party All Night!",
+    heading: "Where strangers become friends",
     subheading: "Sunset Sessions and Roof Deck",
     body: [
-      "Now world-renowned, the Z Roofdeck has definitely put the hostel on a sweet, top spot in the traveling industry. It features a fantastic view of the Manila skyline from every angle, a bar serving cold beers, fresh cocktails, and cracking munchies, and a DJ deck which has become home to local and international artists. Happy Hour Monday-Thursday 5-8pm. It's packed with great crowd on a weekday, on weekends it's a rooftop party.",
+      "This is where it started: Sunday sessions, a guitar, a grill and the skyline. Come up for sunset, stay for whoever you meet. Cold beer, cocktails, and a DJ booth that has hosted local and international artists. Happy Hour runs Monday to Thursday, 5 to 8pm, and on weekends it's a rooftop party.",
     ],
     images: [
-      { src: `${U}/2022/04/e0912722-e838-4082-8307-f632e5031205-1000x666.jpg`, alt: "DJ at the Z Roofdeck", caption: "Hit the best Hits" },
-      { src: `${U}/2018/08/rd2-1000x667.jpg`, alt: "Roofdeck party", caption: "Party! Party!" },
-      { src: `${U}/2018/08/rd4-1000x1000.jpg`, alt: "Guests on the roofdeck", caption: "Oh yeahhh!" },
-      { src: `${U}/2018/08/rd5-1000x1000.jpg`, alt: "Friends at the roofdeck", caption: "Girl Friend" },
-      { src: `${U}/2018/08/rd8-1000x1000.jpg`, alt: "Live acoustic band", caption: "Live Acoustic Bands" },
+      { src: "/vibes/roofdeck-friends-2017-1600.webp", alt: "Travelers and locals laughing on the Roof Deck", caption: "A Wednesday, 2017" },
+      { src: "/vibes/nye-2024-1600.webp", alt: "Friends in party crowns with the Rockwell skyline behind", caption: "New Year's Eve" },
+      { src: "/vibes/roofdeck-night-1600.webp", alt: "The Roof Deck at night with the Z booth and string lights", caption: "Before the doors open" },
+      { src: "/vibes/nye-roofdeck-2025-1600.webp", alt: "A full Roof Deck on New Year's Eve", caption: "And after" },
+      { src: "/vibes/sundeck-dusk-2026-1600.webp", alt: "The Sundeck bar at dusk", caption: "Upstairs, the Sundeck" },
     ],
     link: null,
     showBookNow: true,
@@ -94,7 +94,7 @@ export const exploreZ: Feature[] = [
     heading: "Explore the hood",
     subheading: "Right smack in the center of a business and cultural district",
     body: [
-      "Dotted with hole-in-the-wall restaurants, quaint coffee shops, and art spaces, Z Hostel’s neighborhood is a throbbing heartbeat in the middle of a bustling city. Join our Sunset Sessions from 6PM at the Roofdeck where one free cocktail awaits all in-house guests. Get walking and sample local and international food from many establishments around.",
+      "Poblacion was a quiet side of Makati when we arrived. Now it is full of hole-in-the-wall restaurants, coffee shops and art spaces, and it is all at your door. Join our Sunset Sessions from 6PM at the Roofdeck where one free cocktail awaits all in-house guests. Get walking and sample local and international food from many establishments around.",
     ],
     images: [
       { src: "/z/hood-alamat-scratch-1600.webp", alt: "Scratch and Alamat lit up at night on the Z Street block, Poblacion", caption: "Your neighbors on Z Street" },
@@ -144,12 +144,12 @@ export const homeReviews: Review[] = [
 export const about = {
   hey: "HEY!",
   video: { image: `${U}/2019/04/video-1000x667.jpg`, url: "https://www.youtube.com/watch?v=omIWP2YsxCo", embed: "https://www.youtube.com/embed/omIWP2YsxCo?autoplay=1", lines: ["Watch", "Z in", "1 Minute"] },
-  basicTitle: "THE BASIC",
+  basicTitle: "THE VIBE",
   heading: "About Z",
   body: [
-    "Z Hostel is part of a new breed of hostels that combines a higher standard of accommodation with a fun, social atmosphere. Every detail that you find in each room was well thought of to best suit the guest. The Café gives you a taste of authentic Filipino cuisine, while the Z Roof Deck Bar offers great entertainment nightly by live artists and DJs, both local and international. It makes one wonder, how did this all come together?",
-    "The managing owners at Z Hostel are a passionate group of friends who took their time to conceptualize and build the hostel from an inspiration. This inspiration began from their Sunday Slowdown sessions at a beach resort called La Luz. There was a certain vibe that was born from music, being around like minded individuals, strangers becoming lifelong friends, and having sophisticated conversations. This was where the foundation of Z Hostel was created.",
-    "And it is this same foundation that kept Z going and open throughout the challenging times of the pandemic. We’re going back to full-swing — stronger than ever and with the same brand of good vibes and top-notch service.",
+    "It started with a Sunday. The founders of Z, a group of friends led by backpacker Rommel Marasigan, used to spend their Sunday Slowdown sessions at a beach resort called La Luz: live music, like-minded people, long conversations, and strangers becoming lifelong friends. That was the foundation of Z Hostel.",
+    "In 2015 they brought it to Don Pedro Street in Poblacion. A hostel with a higher standard of bed and a social heart. A café serving Filipino food. A roof where local and international artists play, and where you will not stay a stranger for long.",
+    "Good Vibes Only has been on the wall since the early days. It got us through the pandemic with the doors open, and it is still the first rule of the house.",
   ],
   rfid: {
     title: "RFID",

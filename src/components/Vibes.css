@@ -1,0 +1,48 @@
+/* Good Vibes Only: Home and story sections. Z brand: yellow, black, Raleway 800/900. */
+.vb-intro { background: #000; color: #fff; padding: 96px 0 84px; }
+.vb-intro__grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 56px; align-items: center; }
+.vb-intro figure, .vb-now figure { margin: 0; }
+.vb-intro figure img { width: 100%; aspect-ratio: 3 / 2; object-fit: cover; }
+.vb-intro figcaption { font-size: 13px; color: #bdbdbd; margin-top: 10px; }
+.vb-intro h2, .vb-years h2 { font: 900 clamp(38px, 5.4vw, 68px)/1 var(--font-display); margin: 0 0 20px; letter-spacing: -.015em; text-wrap: balance; }
+.vb-intro p, .vb-now p { font-size: 17px; line-height: 1.65; max-width: 34em; }
+.vb-intro .z-kicker { font-size: 13px; line-height: 1.2; }
+.vb-intro .vb-lead, .vb-now .vb-lead { font: 700 21px/1.45 var(--font-body); margin-bottom: 16px; }
+
+.vb-words { list-style: none; margin: 84px 0 0; padding: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 32px; }
+.vb-words img { width: 100%; aspect-ratio: 4 / 3; object-fit: cover; display: block; }
+.vb-words h3 { font: 900 clamp(64px, 8vw, 104px)/.8 var(--font-display); color: var(--yellow); margin: -.42em 0 20px -4px; position: relative; letter-spacing: -.04em; }
+.vb-words p { font-size: 16px; }
+.vb-words small { font-size: 13px; color: #bdbdbd; }
+
+.vb-now { background: var(--yellow); color: #000; padding: 92px 0; }
+.vb-now__grid { display: grid; grid-template-columns: minmax(0, 6fr) minmax(0, 5fr); gap: 56px; align-items: center; }
+.vb-now h2 { font: 900 clamp(48px, 7.4vw, 100px)/.92 var(--font-display); margin: 0 0 22px; letter-spacing: -.03em; }
+.vb-now figure img { width: 100%; aspect-ratio: 4 / 5; object-fit: cover; }
+.vb-now figcaption { font-size: 13px; margin-top: 10px; }
+.vb-btn { display: inline-block; background: #000; color: #fff; padding: 14px 22px; font: 800 15px/1.2 var(--font-display); margin-top: 10px; }
+.vb-btn:hover { text-decoration: none; background: #fff; color: #000; }
+
+.vb-years { background: #000; color: #fff; padding: 88px 0; }
+.vb-years__text { font-size: 17px; line-height: 1.65; max-width: 38em; }
+.vb-years .btn-outline { margin: 28px 0 0; }
+.vb-strip { list-style: none; margin: 28px 0 0; padding: 0 max(15px, calc((100vw - var(--container)) / 2 + 15px)) 14px; display: flex; gap: 18px; overflow-x: auto; scroll-snap-type: x proximity; scrollbar-color: var(--yellow) #222; }
+.vb-strip li { flex: 0 0 min(340px, 78vw); scroll-snap-align: center; }
+.vb-strip img { width: 100%; aspect-ratio: 3 / 2; object-fit: cover; display: block; }
+.vb-strip b { display: block; font: 900 44px/1 var(--font-display); color: var(--yellow); margin: 12px 0 4px; }
+.vb-strip span { font-size: 15px; }
+
+/* Photo strip under a story chapter */
+.z-chapter__photos { list-style: none; margin: 44px 0 0; padding: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 18px; }
+.z-chapter .z-chapter__photos img { width: 100%; aspect-ratio: 3 / 2; object-fit: cover; border: 0; box-shadow: none; display: block; }
+.z-chapter__photos span { display: block; font-size: 13px; line-height: 1.4; color: #595959; margin-top: 8px; }
+.on-dark .z-chapter__photos span { color: #bdbdbd; }
+
+@media (max-width: 860px) {
+  .vb-intro { padding: 60px 0; } .vb-now { padding: 60px 0; } .vb-years { padding: 60px 0; }
+  .vb-intro__grid, .vb-now__grid { grid-template-columns: minmax(0, 1fr); gap: 32px; }
+  .vb-words { grid-template-columns: minmax(0, 1fr); gap: 48px; margin-top: 56px; }
+  .vb-now figure img { aspect-ratio: 4 / 3; }
+  .z-chapter__photos { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+  .z-chapter__photos li:first-child { grid-column: 1 / -1; }
+}

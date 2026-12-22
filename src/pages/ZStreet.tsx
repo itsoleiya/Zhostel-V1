@@ -17,8 +17,8 @@ export default function ZStreet() {
         <StatBand />
         <section className="section section--white" id="about-z-street">
           <div className="container text-center">
-            <SectionTitle>Poblacion’s street party</SectionTitle>
-            <p className="z-chapter__lead" style={{ maxWidth: 760, margin: "0 auto 20px" }}>Since 2017 Z Hostel and PLUD have closed Don Pedro and Alfonso Streets for Poblacion’s biggest parties and turned them into one open-air party. More than 300,000 people have partied on Z Street since.</p>
+            <SectionTitle>Good vibes, no walls</SectionTitle>
+            <p className="z-chapter__lead" style={{ maxWidth: 760, margin: "0 auto 20px" }}>When the Roof Deck got too small for the vibe, we took it to the street. Since 2017 Z Hostel and PLUD have closed Don Pedro and Alfonso Streets for Poblacion’s biggest parties and turned them into one open-air party. More than 300,000 people have partied on Z Street since.</p>
             <p style={{ maxWidth: 760, margin: "0 auto" }}>Neighboring bars and restaurants open onto the street, DJs and bands play several stages, and the costume contest at Halloween has become a Poblacion tradition.</p>
           </div>
         </section>

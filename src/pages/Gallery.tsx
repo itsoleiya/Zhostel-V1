@@ -2,11 +2,18 @@ import Hero from "../components/Hero";
 import Carousel from "../components/Carousel";
 import { SectionTitle } from "../components/Media";
 import { ContactLines, MapEmbed } from "../components/Sections";
-import { gallery } from "../data/gallery";
+import { gallery as original } from "../data/gallery";
+import { galleryArchive } from "../data/galleryArchive";
 import { heroes, locationBlock, pageMeta } from "../data/pages";
 import { assetUrl } from "../utils/assets";
 import { usePageMeta } from "../utils/meta";
 import "./pages.css";
+import "../components/Story.css";
+
+/** Z's albums from 2015 to today, newest first; the original gallery albums stay in their years. */
+const gallery = [...new Set([...galleryArchive, ...original].map((y) => y.year))]
+  .sort((a, b) => b.localeCompare(a))
+  .map((year) => ({ year, albums: [...original, ...galleryArchive].filter((y) => y.year === year).flatMap((y) => y.albums) }));
 
 export function LocationSection() {
   return (
@@ -28,6 +35,9 @@ export default function Gallery() {
     <>
       <Hero data={heroes.gallery} />
       <main id="content">
+        <nav className="z-archive__years" aria-label="Jump to year" style={{ justifyContent: "center", marginBottom: 0 }}>
+          {gallery.map((y) => <a key={y.year} href={`#${y.year}`}>{y.year}</a>)}
+        </nav>
         {gallery.map((y) => (
           <section className="section section--white" id={y.year} key={y.year}>
             <div className="container text-center">

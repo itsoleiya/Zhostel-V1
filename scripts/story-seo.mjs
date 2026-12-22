@@ -46,8 +46,8 @@ export async function storySeo(route, site) {
 
   let body, graph;
   if (route === "/our-story/") {
-    body = `<h1>We gave Poblacion its street: the Z Hostel story</h1>${stats}${d.chapters.map((c) => `<section><h2>${esc(c.years)}: ${esc(c.title)}</h2><p>${esc(c.lead)}</p>${c.quote ? `<blockquote>${esc(c.quote.text)} (${esc(c.quote.cite)})</blockquote>` : ""}${c.body.map((p) => `<p>${esc(p)}</p>`).join("")}</section>`).join("")}${faqHtml}`;
-    graph = [hostel, series, faqLd, { "@type": "Article", headline: "We gave Poblacion its street: the Z Hostel story", about: { "@id": `${site}/#hostel` }, publisher: { "@id": `${site}/#hostel` }, image: `${site}/story/street-aerial-1600.webp`, datePublished: "2026-12-18", url: `${site}/our-story/` }];
+    body = `<h1>Good Vibes Only: the Z Hostel story</h1>${stats}${d.chapters.map((c) => `<section><h2>${esc(c.years)}: ${esc(c.title)}</h2><p>${esc(c.lead)}</p>${c.quote ? `<blockquote>${esc(c.quote.text)} (${esc(c.quote.cite)})</blockquote>` : ""}${c.body.map((p) => `<p>${esc(p)}</p>`).join("")}</section>`).join("")}${faqHtml}`;
+    graph = [hostel, series, faqLd, { "@type": "Article", headline: "Good Vibes Only: the Z Hostel story", about: { "@id": `${site}/#hostel` }, publisher: { "@id": `${site}/#hostel` }, image: `${site}/vibes/world-cup-2018-1600.webp`, datePublished: "2026-12-18", url: `${site}/our-story/` }];
   } else if (route === "/z-street/") {
     body = `<h1>Z Street: Poblacion's street party since 2017</h1>${stats}<p>Since 2017 Z Hostel and PLUD have closed Don Pedro and Alfonso Streets in Poblacion, Makati for its biggest parties. More than 300,000 people have partied on Z Street since.</p>${cal}${hall}<h2>Permitted and endorsed</h2><ul>${d.proof.map((p) => `<li><b>${esc(p.big)}</b>: ${esc(p.text)}</li>`).join("")}</ul><h2>Press</h2><ul>${d.press.map((p) => `<li><a href="${esc(p.url)}">${esc(p.name)}</a></li>`).join("")}</ul>`;
     graph = [hostel, series];
