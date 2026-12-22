@@ -17,22 +17,24 @@ export const pageMeta: Record<string, PageMeta> = {
   blog: { slug: "/blog/", title: "Blog | Z Hostel", metaDescription: null, navigationLabel: "Blog", sourceUrl: "https://zhostel.com/blog/" },
 };
 
+const slides = (...k: string[]) => k.map((x) => (x.startsWith("/") ? x : `/vibes/${x}-1600.webp`));
+
 export const heroes: Record<string, Hero> = {
   home: { image: `${U}/2018/08/Home-1400x933.jpg`, logo: `${U}/2019/03/Black-w-BG-Logo-300x300.png`, title: "Good Vibes Only", subtitle: null, copyright: null },
-  about: { image: `${U}/2019/03/Z-Hostel-Rooms-1400x932.jpg`, logo: `${U}/2019/03/White-W-BG-Logo-300x300.png`, title: "Good Company Only", subtitle: "(about Z)", copyright: null },
-  rooms: { image: `${U}/2018/08/ras_cover-1400x933.jpg`, logo: `${U}/2019/03/White-W-BG-Logo-1-300x300.png`, title: "Good Beds Only", subtitle: "(rooms & services)", copyright: null },
-  events: { image: `${U}/2018/08/a6-1400x933.jpg`, logo: `${U}/2019/03/Yellow-_-Black-Logo-300x300.png`, title: "Good Days Only", subtitle: "(events & activities)", copyright: null },
-  gallery: { image: `${U}/2018/09/gallery-1400x749.jpg`, logo: `${U}/2019/03/Black-_-Yellow-Logo-300x300.png`, title: "Good Memories Only", subtitle: "(2015 to today)", copyright: null },
+  about: { slides: slides("roofdeck-friends-2017", "jarana-2019", "sundeck-friends-2026", "salakot-2026"), image: `${U}/2019/03/Z-Hostel-Rooms-1400x932.jpg`, logo: `${U}/2019/03/White-W-BG-Logo-300x300.png`, title: "Good Company Only", subtitle: "(about Z)", copyright: null },
+  rooms: { slides: slides("/z/room-lounge-1600.webp", "/z/lobby-cafe-1600.webp", "/z/room-private-1600.webp", "steps"), image: `${U}/2018/08/ras_cover-1400x933.jpg`, logo: `${U}/2019/03/White-W-BG-Logo-1-300x300.png`, title: "Good Beds Only", subtitle: "(rooms & services)", copyright: null },
+  events: { slides: slides("cinco-2017", "tinikling-2019", "mariachi-2024", "fourth-july-2019"), image: `${U}/2018/08/a6-1400x933.jpg`, logo: `${U}/2019/03/Yellow-_-Black-Logo-300x300.png`, title: "Good Days Only", subtitle: "(events & activities)", copyright: null },
+  gallery: { slides: slides("repoblacion-friends-2025", "halloween-dj-2025", "sundeck-selfie-2026", "world-cup-2018"), image: `${U}/2018/09/gallery-1400x749.jpg`, logo: `${U}/2019/03/Black-_-Yellow-Logo-300x300.png`, title: "Good Memories Only", subtitle: "(2015 to today)", copyright: null },
   // Careers (new page): black & yellow logo on a plain dark background, no cover video.
   careers: { image: null, logo: `${U}/2019/03/Black-_-Yellow-Logo-300x300.png`, title: "Careers", subtitle: "(join the Z team)", copyright: null, noVideo: true },
   // Event Packages (new page): photo from the 2026 event packages deck behind the logo, no video.
   eventPackages: { image: "/events/packages/hero.webp", logo: `${U}/2019/03/Black-_-Yellow-Logo-300x300.png`, title: "Event Packages", subtitle: "(no venue fee)", copyright: null, noVideo: true },
   // New story pages: Z's own street photos, no cover video.
-  story: { image: "/vibes/world-cup-2018-1600.webp", logo: `${U}/2019/03/Yellow-_-Black-Logo-300x300.png`, title: "The vibe came first", subtitle: "(the Z story, since 2015)", copyright: null, noVideo: true },
-  zstreet: { image: "/story/street-crowd-1600.webp", logo: `${U}/2019/03/Yellow-_-Black-Logo-300x300.png`, title: "Z Street", subtitle: "(good nights only, since 2017)", copyright: null, noVideo: true },
-  whatsOn: { image: "/z/skyline-night-1600.webp", logo: `${U}/2019/03/Black-_-Yellow-Logo-300x300.png`, title: "Good Times Only", subtitle: "(what's on at Z)", copyright: null, noVideo: true },
+  story: { slides: slides("world-cup-2018", "repoblacion-friends-2025", "return-2022", "sundeck-friends-2026"), image: "/vibes/world-cup-2018-1600.webp", logo: `${U}/2019/03/Yellow-_-Black-Logo-300x300.png`, title: "The vibe came first", subtitle: "(the Z story, since 2015)", copyright: null, noVideo: true },
+  zstreet: { slides: slides("st-patricks-2024", "repoblacion-street-2019", "poblacinco-2025", "cinco-crowd-2017"), image: "/story/street-crowd-1600.webp", logo: `${U}/2019/03/Yellow-_-Black-Logo-300x300.png`, title: "Z Street", subtitle: "(good nights only, since 2017)", copyright: null, noVideo: true },
+  whatsOn: { slides: slides("sundeck-party-2026", "lost-bandidos-2017", "halloween-dj-2025", "nye-roofdeck-2025"), image: "/z/skyline-night-1600.webp", logo: `${U}/2019/03/Black-_-Yellow-Logo-300x300.png`, title: "Good Times Only", subtitle: "(what's on at Z)", copyright: null, noVideo: true },
   // The original Contact, Blog and post pages set no hero photo or title, so only the cover video shows.
-  plain: { image: null, logo: null, title: null, subtitle: null, copyright: null },
+  plain: { slides: slides("steps", "entrance-night", "repoblacion-street-2019"), image: null, logo: null, title: null, subtitle: null, copyright: null },
 };
 
 /* ───────────────────────────── Home ───────────────────────────── */

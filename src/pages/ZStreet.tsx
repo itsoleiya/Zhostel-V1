@@ -1,3 +1,4 @@
+import { PhotoRiver, PhotoWall } from "../components/Alive";
 import Hero from "../components/Hero";
 import { SectionTitle } from "../components/Media";
 import { PhotoCta } from "../components/Sections";
@@ -22,6 +23,8 @@ export default function ZStreet() {
             <p style={{ maxWidth: 760, margin: "0 auto" }}>Neighboring bars and restaurants open onto the street, DJs and bands play several stages, and the costume contest at Halloween has become a Poblacion tradition.</p>
           </div>
         </section>
+
+        <PhotoRiver set="street" title="Every party, every year" text="St. Patrick’s, Cinco de Mayo, Repoblacion and Halloween since 2017. Tap a photo to see which night it was." />
 
         <section className="section section--grey">
           <div className="container text-center">
@@ -50,6 +53,8 @@ export default function ZStreet() {
             <TheBlock />
           </div>
         </section>
+
+        <PhotoWall set="party" title="You, on this street" />
 
         <PhotoCta title="Bring your brand to Z Street" image="/story/street-crowd-1600.webp" button="Partner with us" url="/#contact-us">
           <p style={{ maxWidth: 640, margin: "10px auto 0" }}>Partnership packages for every Z Street party. Ask us for the 2027 calendar.</p>

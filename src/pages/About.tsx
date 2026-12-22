@@ -1,3 +1,4 @@
+import { PhotoRiver, PhotoWall } from "../components/Alive";
 import { useState } from "react";
 import Hero from "../components/Hero";
 import Carousel from "../components/Carousel";
@@ -39,6 +40,8 @@ export default function About() {
           </div>
         </section>
 
+        <PhotoRiver set="crew" rows={1} title="The people who run on good vibes" text="The crew, on the clock and off it." />
+
         <StoryTeaser />
 
         <section className="section section--photo section--fixed on-dark" id="con_rfid" style={{ backgroundImage: `url(${assetUrl(about.rfid.background)})` }}>
@@ -62,6 +65,7 @@ export default function About() {
             />
           </div>
         </section>
+        <PhotoWall set="best" start={13} title="And the people who came through" />
       </main>
     </>
   );

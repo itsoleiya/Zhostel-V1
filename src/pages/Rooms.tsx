@@ -1,3 +1,4 @@
+import { PhotoRiver } from "../components/Alive";
 import Hero from "../components/Hero";
 import { SectionTitle } from "../components/Media";
 import { BookHeading, SplitRow } from "../components/Split";
@@ -55,6 +56,8 @@ export default function Rooms() {
             ))}
           </div>
         </section>
+
+        <PhotoRiver set="rooms" title="Beyond the bed" text="A game room, a theater room, a café, and robes with our name on them." />
 
         <section className="section section--white" id="services">
           <div className="container text-center">

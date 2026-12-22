@@ -1,3 +1,4 @@
+import { PhotoRiver, PhotoWall } from "../components/Alive";
 import Hero from "../components/Hero";
 import { SectionTitle } from "../components/Media";
 import { FlipGrid } from "../components/Sections";
@@ -36,6 +37,8 @@ export default function Events() {
           </div>
         </section>
 
+        <PhotoWall set="days" title="Out of the city, into the sea" text="Beach festivals, bamboo bikes, food crawls and farm days. We never could keep the good vibes in the building." />
+
         <section className="section section--grey" id="z-street">
           <div className="container text-center">
             <SectionTitle>Z Street</SectionTitle>
@@ -52,6 +55,7 @@ export default function Events() {
             <FlipGrid items={tours} variant="photo" />
           </div>
         </section>
+        <PhotoRiver set="street" start={29} title="Nights on Z Street" />
       </main>
     </>
   );

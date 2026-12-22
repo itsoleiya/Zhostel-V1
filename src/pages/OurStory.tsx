@@ -1,3 +1,4 @@
+import { PhotoRiver } from "../components/Alive";
 import Hero from "../components/Hero";
 import { Faq, SmartLink, StatBand } from "../components/Story";
 import { chapters, storySources } from "../data/story";
@@ -56,6 +57,8 @@ export default function OurStory() {
             </div>
           </section>
         ))}
+
+        <PhotoRiver set="best" start={9} title="Everybody in these photos arrived a stranger" />
 
         <VibeNow link={false} />
 

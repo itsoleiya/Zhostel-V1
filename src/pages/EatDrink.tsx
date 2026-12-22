@@ -1,3 +1,4 @@
+import { PhotoRiver, PhotoWall } from "../components/Alive";
 import { Link } from "react-router-dom";
 import { venues } from "../data/venues";
 import { pageMeta } from "../data/pages";
@@ -9,13 +10,12 @@ import "./EatDrink.css";
 export default function EatDrink() {
   const m = pageMeta.eatDrink;
   usePageMeta({ title: m.title, description: m.metaDescription, path: m.slug });
-  const b = (w: string) => assetUrl(`/venues/building-${w}.webp`);
   return (
     <main id="content" className="ed">
       <section className="ed-hero">
         <picture>
-          <source media="(max-width: 767px)" srcSet={assetUrl("/venues/building-mobile-800.webp")} />
-          <img src={b("1600")} srcSet={`${b("800")} 800w, ${b("1600")} 1600w`} sizes="100vw" alt="Illustration of the Z Hostel building at night, with Salakot glowing on the ground floor" />
+          <source media="(max-width: 767px)" srcSet={assetUrl("/art/building-night-800.webp")} />
+          <img src={assetUrl("/art/banner-1600.webp")} srcSet={`${assetUrl("/art/banner-800.webp")} 1024w, ${assetUrl("/art/banner-1600.webp")} 2048w`} sizes="100vw" alt="Painting of the Z Hostel building at night above a street party, with the Sundeck, Roof Deck and Salakot glowing" />
         </picture>
         <div className="ed-hero__text">
           <p className="z-kicker">Good food, good company, good vibes only</p>
@@ -49,6 +49,9 @@ export default function EatDrink() {
           </div>
         </section>
       ))}
+
+      <PhotoRiver set="food" rows={1} title="On the table" />
+      <PhotoWall set="roof" title="Up on the roof" text="Same view, different friends, every night since 2015." />
 
       <section className="ed-cta">
         <div className="container">

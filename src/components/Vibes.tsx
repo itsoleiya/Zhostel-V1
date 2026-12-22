@@ -1,6 +1,7 @@
 import { Link } from "react-router-dom";
-import { newYears, vibeIntro, vibeNow, vibeWords, vibeYears, type Shot } from "../data/vibes";
+import { vibeIntro, vibeNow, vibeWords, vibeYears, type Shot } from "../data/vibes";
 import { assetUrl } from "../utils/assets";
+import { Flick, PhotoWall } from "./Alive";
 import "./Vibes.css";
 
 export function Pic({ shot, sizes = "(max-width: 860px) 100vw, 560px", className }: { shot: Pick<Shot, "src" | "alt">; sizes?: string; className?: string }) {
@@ -24,12 +25,11 @@ export function VibeIntro() {
           </div>
         </div>
         <ul className="vb-words">
-          {vibeWords.map((w) => (
+          {vibeWords.map((w, i) => (
             <li key={w.word}>
-              <Pic shot={w.image} sizes="(max-width: 860px) 100vw, 380px" />
+              <Flick ids={w.photos} every={4200} delay={i * 1400} />
               <h3>{w.word}</h3>
               <p>{w.text}</p>
-              <small>{w.image.caption}</small>
             </li>
           ))}
         </ul>
@@ -49,9 +49,8 @@ export function VibeNow({ link = true }: { link?: boolean }) {
           {vibeNow.body.map((p) => <p key={p}>{p}</p>)}
           {link && <p><Link className="vb-btn" to="/our-story/">Read the Z story</Link></p>}
         </div>
-        <figure>
-          <Pic shot={vibeNow.image} />
-          <figcaption>{vibeNow.image.caption}</figcaption>
+        <figure className="vb-now__photos">
+          <Flick ids={vibeNow.photos} every={2600} />
         </figure>
       </div>
     </section>
@@ -86,16 +85,13 @@ export function VibeYears() {
   );
 }
 
-/** New Year's Eve at Z, from the first White Party to the next one. */
+/** New Year's Eve at Z: the people, the booth and the dance floor, year after year. */
 export function NewYears() {
   return (
-    <section className="vb-years" id="new-years" aria-labelledby="new-years-title">
-      <div className="container">
-        <h2 id="new-years-title">It always comes back to New Year’s Eve</h2>
-        <p className="vb-years__text">Z began with a White Party on New Year’s Eve, and for years the countdown doubled as our anniversary. The tower lights, the fireworks and the roof haven’t changed.</p>
-      </div>
-      <Strip items={newYears} label="New Year’s Eve at Z by year" />
-      <div className="container"><Link className="btn-outline" to="/events/new-years-eve/"><span>New Year’s Eve at Z</span></Link></div>
-    </section>
+    <div id="new-years">
+      <PhotoWall set="nye" title="It always comes back to New Year’s Eve" text="Z began with a White Party, and for years the countdown doubled as our anniversary. Party hats, white shirts, a new face in the booth, and a roof full of people who met that night.">
+        <Link className="btn-outline" to="/events/new-years-eve/"><span>New Year’s Eve at Z</span></Link>
+      </PhotoWall>
+    </div>
   );
 }

@@ -1,3 +1,4 @@
+import { PhotoRiver } from "../components/Alive";
 import { useCallback, useEffect, useRef, useState } from "react";
 import {
   ADDITIONAL_GUEST_RATE, bannerText, banners, eventTypes, xmasBanner, exclusions, inclusions, isChristmasSeason, menuNote, menuSets,
@@ -157,6 +158,7 @@ export default function EventPackages() {
             <InquiryWizard preset={preset} image={BANNER_IMG_SMALL} />
           </div>
         </section>
+        <PhotoRiver set="party" rows={1} title="Parties we’ve hosted" />
       </main>
     </>
   );

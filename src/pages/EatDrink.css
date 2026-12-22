@@ -1,16 +1,18 @@
 .ed { background: #0b0b0b; color: #fff; }
-.ed-hero { position: relative; min-height: min(100svh, 900px); display: flex; align-items: center; overflow: hidden; background: #1a0a08; }
-.ed-hero img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 70% 100%; }
-.ed-hero::after { content: ""; position: absolute; inset: 0; background: linear-gradient(90deg, rgba(0,0,0,.78) 0%, rgba(0,0,0,.35) 45%, rgba(0,0,0,0) 70%); }
+.ed-hero { position: relative; min-height: max(calc(56.25vw + 74px), 560px); display: flex; align-items: flex-start; overflow: hidden; background: #0b0b0c; }
+.ed-hero img { position: absolute; left: 0; top: 74px; width: 100%; height: calc(100% - 74px); object-fit: cover; object-position: 100% 100%; }
+.ed-hero::after { content: ""; position: absolute; inset: 0; background: linear-gradient(90deg, rgba(0,0,0,.45) 0%, rgba(0,0,0,0) 45%); }
 .ed-hero__text { position: relative; z-index: 1; padding: 120px clamp(20px, 5vw, 80px) 60px; max-width: 640px; }
-.ed-hero h1 { font: 900 clamp(46px, 7vw, 92px)/.98 var(--font-display); margin: 0 0 20px; letter-spacing: -.02em; }
+.ed-hero h1 { font: 900 clamp(44px, 5.4vw, 84px)/.98 var(--font-display); margin: 0 0 20px; letter-spacing: -.02em; }
 .ed-hero h1 span { color: var(--yellow); }
 .ed-hero p:last-child { font-size: 19px; line-height: 1.5; max-width: 460px; }
 @media (max-width: 767px) {
-  .ed-hero { align-items: flex-start; min-height: 120svh; }
+  .ed-hero { align-items: flex-start; min-height: 0; aspect-ratio: auto; padding-bottom: 125vw; background: #0c0d10; }
+  .ed-hero picture { position: absolute; left: 0; right: 0; bottom: 0; height: 125vw; }
+  .ed-hero img { top: 0; height: 100%; }
   .ed-hero img { object-position: 50% 100%; }
-  .ed-hero::after { background: linear-gradient(180deg, rgba(0,0,0,.88) 0%, rgba(0,0,0,.6) 40%, rgba(0,0,0,0) 62%); }
-  .ed-hero__text { padding-top: 96px; }
+  .ed-hero::after { display: none; }
+  .ed-hero__text { padding: 96px 20px 24px; }
 }
 
 .ed-floors { position: sticky; top: 64px; z-index: 5; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); background: var(--yellow); }

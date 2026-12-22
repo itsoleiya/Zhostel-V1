@@ -1,3 +1,4 @@
+import { PhotoWall } from "../components/Alive";
 import Hero from "../components/Hero";
 import Carousel from "../components/Carousel";
 import { SectionTitle } from "../components/Media";
@@ -35,6 +36,7 @@ export default function Gallery() {
     <>
       <Hero data={heroes.gallery} />
       <main id="content">
+        <PhotoWall set="best" start={6} title="Watch it change" text="Every photo here is from Z. Tap one to open it, or jump to a year below." />
         <nav className="z-archive__years" aria-label="Jump to year" style={{ justifyContent: "center", marginBottom: 0 }}>
           {gallery.map((y) => <a key={y.year} href={`#${y.year}`}>{y.year}</a>)}
         </nav>

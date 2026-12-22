@@ -1,3 +1,4 @@
+import { PhotoRiver } from "../components/Alive";
 import Hero from "../components/Hero";
 import { gettingThere, heroes, pageMeta } from "../data/pages";
 import { site } from "../data/site";
@@ -28,6 +29,7 @@ export default function Contact() {
           </div>
         </section>
         <LocationSection />
+        <PhotoRiver set="best" start={18} rows={1} title="Who you’ll find when you get here" />
       </main>
     </>
   );

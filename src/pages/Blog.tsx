@@ -1,3 +1,4 @@
+import { PhotoRiver } from "../components/Alive";
 import { Link, useParams } from "react-router-dom";
 import Hero from "../components/Hero";
 import PostBody from "../components/PostBody";
@@ -45,6 +46,7 @@ export default function Blog() {
           </div>
         </div>
       </main>
+      <PhotoRiver set="days" rows={1} title="Meanwhile, out there" />
     </>
   );
 }

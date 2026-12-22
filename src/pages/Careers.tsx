@@ -1,3 +1,4 @@
+import { PhotoRiver } from "../components/Alive";
 import { useRef, useState, type FormEvent } from "react";
 import Hero from "../components/Hero";
 import { heroes } from "../data/pages";
@@ -222,6 +223,7 @@ export default function Careers() {
             )}
           </div>
         </section>
+        <PhotoRiver set="crew" rows={1} title="The crew you’d be joining" />
       </main>
     </>
   );

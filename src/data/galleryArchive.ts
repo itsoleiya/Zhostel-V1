@@ -51,7 +51,6 @@ export const galleryArchive: GalleryYear[] = [
           "/vibes/archive/2025-412.webp",
           "/vibes/archive/2025-413.webp",
           "/vibes/archive/2025-414.webp",
-          "/vibes/archive/2025-415.webp"
         ]
       },
       {
@@ -131,7 +130,6 @@ export const galleryArchive: GalleryYear[] = [
         "title": "New Year’s Eve: Tequila Sunrise",
         "images": [
           "/vibes/archive/2024-393.webp",
-          "/vibes/archive/2024-394.webp",
           "/vibes/archive/2024-395.webp",
           "/vibes/archive/2024-396.webp",
           "/vibes/archive/2024-397.webp"
@@ -244,7 +242,6 @@ export const galleryArchive: GalleryYear[] = [
         "title": "New Year’s Eve",
         "images": [
           "/vibes/archive/2020-298.webp",
-          "/vibes/archive/2020-299.webp",
           "/vibes/archive/2020-301.webp",
           "/vibes/archive/2020-302.webp"
         ]
@@ -446,7 +443,6 @@ export const galleryArchive: GalleryYear[] = [
         "images": [
           "/vibes/archive/2017-124.webp",
           "/vibes/archive/2017-126.webp",
-          "/vibes/archive/2017-127.webp",
           "/vibes/archive/2017-128.webp"
         ]
       },
@@ -510,7 +506,6 @@ export const galleryArchive: GalleryYear[] = [
           "/vibes/archive/2015-49.webp",
           "/vibes/archive/2015-50.webp",
           "/vibes/archive/2015-51.webp",
-          "/vibes/archive/2015-52.webp"
         ]
       },
       {

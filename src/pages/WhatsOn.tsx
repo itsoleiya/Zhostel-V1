@@ -1,3 +1,4 @@
+import { PhotoRiver } from "../components/Alive";
 import Hero from "../components/Hero";
 import Upcoming from "../components/Upcoming";
 import { SectionTitle } from "../components/Media";
@@ -16,6 +17,7 @@ export default function WhatsOn() {
       <main id="content">
         <Upcoming id="whats-on-now" />
         <UpdatesFeed title="Updates" />
+        <PhotoRiver set="music" title="Who’s played here" text="Acoustic Sundays, DJ booths, brass bands and street stages." />
         <section className="section section--grey">
           <div className="container text-center">
             <SectionTitle>Z Street this year</SectionTitle>

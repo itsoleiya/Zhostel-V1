@@ -8,7 +8,8 @@ import { assetUrl } from "../utils/assets";
 import { usePageMeta } from "../utils/meta";
 import Upcoming from "../components/Upcoming";
 import { Link } from "react-router-dom";
-import { StatBand, UpdatesFeed, VenueStrip } from "../components/Story";
+import { StatBand, UpdatesFeed } from "../components/Story";
+import { LivingBuilding, PhotoRiver } from "../components/Alive";
 import { VibeIntro, VibeNow, VibeYears } from "../components/Vibes";
 
 export default function Home() {
@@ -19,7 +20,8 @@ export default function Home() {
       <main id="content">
         <VibeIntro />
         <Upcoming />
-        <VenueStrip />
+        <LivingBuilding />
+        <PhotoRiver set="best" title="This is what it looks like" text="Eleven years of nights at Z. Tap any photo to see where and when." />
         <section className="section section--grey" id="con_zexplore">
           <div className="container text-center">
             <SectionTitle>Come for a bed. Stay for the vibe.</SectionTitle>

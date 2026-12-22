@@ -4,6 +4,25 @@ import { site } from "../data/site";
 import { assetUrl } from "../utils/assets";
 import { Tag } from "./Icons";
 import "./Hero.css";
+import { useMotion } from "./Alive";
+
+/** Photo slideshow behind a page title: one photo loads first, the rest follow. */
+function Slides({ images }: { images: string[] }) {
+  const on = useMotion();
+  const [i, setI] = useState(0);
+  const [ready, setReady] = useState(1);
+  useEffect(() => {
+    if (!on) return;
+    const t = window.setInterval(() => { if (window.scrollY < window.innerHeight) { setReady((n) => Math.min(images.length, n + 1)); setI((n) => (n + 1) % images.length); } }, 4500);
+    const pre = window.setTimeout(() => setReady(2), 1200);
+    return () => { window.clearInterval(t); window.clearTimeout(pre); };
+  }, [on, images.length]);
+  return (
+    <div className={`hero__slides${on ? " is-moving" : ""}`} aria-hidden="true">
+      {images.slice(0, Math.max(ready + 1, 1)).map((src, n) => <img key={src} className={n === i ? "is-on" : undefined} src={assetUrl(src)} srcSet={`${assetUrl(src.replace("-1600", "-800"))} 800w, ${assetUrl(src)} 1600w`} sizes="100vw" alt="" />)}
+    </div>
+  );
+}
 
 /**
  * Full-screen cover: photo (or looping cover video), logo, title, scroll cue and the white "Book Now" strip.
@@ -39,8 +58,9 @@ export default function Hero({ data }: { data: HeroData }) {
   const style = data.image ? { backgroundImage: `url(${assetUrl(data.image)})` } : undefined;
 
   return (
-    <section className={`hero on-dark${bookOpen ? " hero--book-open" : ""}${data.noVideo && !data.image ? " hero--dark" : ""}`} style={style} aria-label={data.title ?? "Z Hostel"}>
-      {!reduced && !data.noVideo && (
+    <section className={`hero on-dark${bookOpen ? " hero--book-open" : ""}${data.noVideo && !data.image ? " hero--dark" : ""}${data.slides ? " hero--slides" : ""}`} style={data.slides ? undefined : style} aria-label={data.title ?? "Z Hostel"}>
+      {data.slides && <Slides images={data.slides} />}
+      {!reduced && !data.noVideo && !data.slides && (
         <video className="hero__video" autoPlay muted loop playsInline preload="metadata"
           poster={data.image ? assetUrl(data.image) : undefined} aria-hidden="true">
           <source src={assetUrl(site.coverVideo)} type="video/mp4" />

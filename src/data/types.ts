@@ -14,6 +14,8 @@ export interface Img {
 }
 
 export interface Hero {
+  /** Photos that crossfade behind the title, instead of the cover video. */
+  slides?: string[];
   /** Background photo. When null the looping cover video plays instead (as on Contact/Blog). */
   image: AssetPath | null;
   logo: AssetPath | null;

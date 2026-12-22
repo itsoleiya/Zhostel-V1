@@ -1,3 +1,4 @@
+import { PhotoRiver } from "../components/Alive";
 import { useEffect, useRef, useState } from "react";
 import { Link } from "react-router-dom";
 import { nye, type NyeVenue } from "../data/nye";
@@ -120,6 +121,8 @@ export default function NewYearsEve() {
           </dl>
         </div>
       </section>
+
+      <PhotoRiver set="nye" title="New Year’s Eve at Z, so far" />
 
       <section className="nye-sec nye-light" id="reserve" ref={formRef} aria-labelledby="nye-res">
         <div className="container">

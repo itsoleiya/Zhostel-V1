@@ -3,6 +3,7 @@ import { Outlet, useLocation } from "react-router-dom";
 import Header from "../components/Header";
 import Announcement from "../components/Announcement";
 import Footer from "../components/Footer";
+import { Lightbox, StreetParty } from "../components/Alive";
 import { BackToTop, BookFloat } from "../components/Chrome";
 
 /** Shared chrome for every page. Handles scroll position on navigation and #hash targets. */
@@ -28,7 +29,9 @@ export default function SiteLayout() {
       <Outlet />
       <BookFloat />
       <BackToTop />
+      <StreetParty />
       <Footer />
+      <Lightbox />
     </>
   );
 }

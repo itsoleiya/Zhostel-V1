@@ -10,15 +10,16 @@
 .vb-intro .vb-lead, .vb-now .vb-lead { font: 700 21px/1.45 var(--font-body); margin-bottom: 16px; }
 
 .vb-words { list-style: none; margin: 84px 0 0; padding: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 32px; }
-.vb-words img { width: 100%; aspect-ratio: 4 / 3; object-fit: cover; display: block; }
-.vb-words h3 { font: 900 clamp(64px, 8vw, 104px)/.8 var(--font-display); color: var(--yellow); margin: -.42em 0 20px -4px; position: relative; letter-spacing: -.04em; }
+.vb-words .al-flick { aspect-ratio: 4 / 3; }
+.vb-words .al-cap { left: auto; right: 0; bottom: auto; top: 0; background: #000; color: #fff; }
+.vb-words h3 { font: 900 clamp(64px, 8vw, 104px)/.8 var(--font-display); color: var(--yellow); margin: -.42em 0 20px -4px; position: relative; z-index: 1; letter-spacing: -.04em; }
 .vb-words p { font-size: 16px; }
 .vb-words small { font-size: 13px; color: #bdbdbd; }
 
 .vb-now { background: var(--yellow); color: #000; padding: 92px 0; }
 .vb-now__grid { display: grid; grid-template-columns: minmax(0, 6fr) minmax(0, 5fr); gap: 56px; align-items: center; }
 .vb-now h2 { font: 900 clamp(48px, 7.4vw, 100px)/.92 var(--font-display); margin: 0 0 22px; letter-spacing: -.03em; }
-.vb-now figure img { width: 100%; aspect-ratio: 4 / 5; object-fit: cover; }
+.vb-now__photos .al-flick { aspect-ratio: 4 / 5; }
 .vb-now figcaption { font-size: 13px; margin-top: 10px; }
 .vb-btn { display: inline-block; background: #000; color: #fff; padding: 14px 22px; font: 800 15px/1.2 var(--font-display); margin-top: 10px; }
 .vb-btn:hover { text-decoration: none; background: #fff; color: #000; }
@@ -42,7 +43,7 @@
   .vb-intro { padding: 60px 0; } .vb-now { padding: 60px 0; } .vb-years { padding: 60px 0; }
   .vb-intro__grid, .vb-now__grid { grid-template-columns: minmax(0, 1fr); gap: 32px; }
   .vb-words { grid-template-columns: minmax(0, 1fr); gap: 48px; margin-top: 56px; }
-  .vb-now figure img { aspect-ratio: 4 / 3; }
+  .vb-now__photos .al-flick { aspect-ratio: 4 / 3; }
   .z-chapter__photos { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
   .z-chapter__photos li:first-child { grid-column: 1 / -1; }
 }
