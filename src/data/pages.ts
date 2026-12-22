@@ -10,6 +10,10 @@ export const pageMeta: Record<string, PageMeta> = {
   events: { slug: "/events-and-activities/", title: "Events and Activities | Z Hostel", metaDescription: null, navigationLabel: "Events & Activities", sourceUrl: "https://zhostel.com/events-and-activities/" },
   gallery: { slug: "/gallery/", title: "Gallery | Z Hostel", metaDescription: null, navigationLabel: "Gallery", sourceUrl: "https://zhostel.com/gallery/" },
   contact: { slug: "/contact-us/", title: "Contact Us | Z Hostel", metaDescription: null, navigationLabel: null, sourceUrl: "https://zhostel.com/contact-us/" },
+  story: { slug: "/our-story/", title: "The Z Story: How Z Hostel Gave Poblacion Its Street | Z Hostel", metaDescription: "Founded in 2015 by backpacker Rommel Marasigan, Z Hostel is the pioneer that turned overlooked Poblacion, Makati into a destination: where travelers and locals meet, and home of Z Street since 2017.", navigationLabel: "Our Story", sourceUrl: "https://zhostel.com/our-story/" },
+  zstreet: { slug: "/z-street/", title: "Z Street: Poblacion's Street Party Since 2017 | Z Hostel", metaDescription: "Poblacion's street parties on Don Pedro and Alfonso Streets, Makati, since 2017: Summer Kick Off, Rev Up, Repoblacion and Halloween, with a new world every October.", navigationLabel: "Z Street", sourceUrl: "https://zhostel.com/z-street/" },
+  whatsOn: { slug: "/whats-on/", title: "What's On at Z Hostel, Poblacion | Events and Updates", metaDescription: "What's happening at Z Hostel and on Z Street right now: upcoming parties, the Roofdeck, and the latest news from Poblacion, Makati.", navigationLabel: "What's On", sourceUrl: "https://zhostel.com/whats-on/" },
+  eatDrink: { slug: "/eat-and-drink/", title: "Eat & Drink at Z Hostel: Salakot, Roof Deck and Sundeck | Poblacion, Makati", metaDescription: "Three venues in one building on Don Pedro Street, Poblacion: Salakot streetside resto-bar on the ground floor, the original Z Roof Deck, and the Sundeck above it.", navigationLabel: "Eat & Drink", sourceUrl: "https://zhostel.com/eat-and-drink/" },
   blog: { slug: "/blog/", title: "Blog | Z Hostel", metaDescription: null, navigationLabel: "Blog", sourceUrl: "https://zhostel.com/blog/" },
 };
 
@@ -23,6 +27,10 @@ export const heroes: Record<string, Hero> = {
   careers: { image: null, logo: `${U}/2019/03/Black-_-Yellow-Logo-300x300.png`, title: "Careers", subtitle: "(join the Z team)", copyright: null, noVideo: true },
   // Event Packages (new page): photo from the 2026 event packages deck behind the logo, no video.
   eventPackages: { image: "/events/packages/hero.webp", logo: `${U}/2019/03/Black-_-Yellow-Logo-300x300.png`, title: "Event Packages", subtitle: "(no venue fee)", copyright: null, noVideo: true },
+  // New story pages: Z's own street photos, no cover video.
+  story: { image: "/story/street-aerial-1600.webp", logo: `${U}/2019/03/Yellow-_-Black-Logo-300x300.png`, title: "We gave Poblacion its street", subtitle: "(the Z story, since 2015)", copyright: null, noVideo: true },
+  zstreet: { image: "/story/street-crowd-1600.webp", logo: `${U}/2019/03/Yellow-_-Black-Logo-300x300.png`, title: "Z Street", subtitle: "(Poblacion's street party since 2017)", copyright: null, noVideo: true },
+  whatsOn: { image: "/z/skyline-night-1600.webp", logo: `${U}/2019/03/Black-_-Yellow-Logo-300x300.png`, title: "What's On", subtitle: "(events & updates)", copyright: null, noVideo: true },
   // The original Contact, Blog and post pages set no hero photo or title, so only the cover video shows.
   plain: { image: null, logo: null, title: null, subtitle: null, copyright: null },
 };
@@ -55,10 +63,10 @@ export const exploreZ: Feature[] = [
       "Hostel vibe with restaurant-quality offers and service. The Z Cafe houses the Original Z blend coffee, a buffet breakfast, and sumptuous bestsellers such as Adobo Flakes, Sisig, Beef Sinigang. New menu additions such as Yakitori and Street Ramen take your hostel dining to a whole new level. Alcoholic beverages and refreshments are always available during cafe hours.",
     ],
     images: [
+      { src: "/z/food-pancit-1600.webp", alt: "A bowl of pancit topped with a fried egg, crispy garlic and red onion", caption: "Taste the Flavor" },
       { src: `${U}/2018/08/c4-1000x667.jpg`, alt: "Self-service foods", caption: "Self-service Foods" },
       { src: `${U}/2018/08/c5-1000x667.jpg`, alt: "Guests at the Z Cafe", caption: "Good People is a Plus" },
       { src: `${U}/2018/08/c1-1000x666.jpg`, alt: "Z Cafe", caption: "Only in Z" },
-      { src: `${U}/2022/04/IMG_6713-1000x1333.jpg`, alt: "Dish from the Z Cafe", caption: "Taste the Flavor" },
       { src: `${U}/2018/08/c7-1000x666.jpg`, alt: "Z Cafe chef", caption: "The Master Chef" },
     ],
     link: { label: "Download Menu PDF", url: site.menuPdf, external: true },
@@ -89,8 +97,10 @@ export const exploreZ: Feature[] = [
       "Dotted with hole-in-the-wall restaurants, quaint coffee shops, and art spaces, Z Hostel’s neighborhood is a throbbing heartbeat in the middle of a bustling city. Join our Sunset Sessions from 6PM at the Roofdeck where one free cocktail awaits all in-house guests. Get walking and sample local and international food from many establishments around.",
     ],
     images: [
-      { src: `${U}/2019/03/WhatsApp-Image-2019-03-21-at-9.08.43-PM1-1000x666.jpeg`, alt: "Walking around Poblacion" },
-      { src: `${U}/2019/03/WhatsApp-Image-2019-03-21-at-9.08.42-PM-1000x1501.jpeg`, alt: "Poblacion street" },
+      { src: "/z/hood-alamat-scratch-1600.webp", alt: "Scratch and Alamat lit up at night on the Z Street block, Poblacion", caption: "Your neighbors on Z Street" },
+      { src: "/z/hood-night-aerial-1600.webp", alt: "Poblacion at night from above: traffic, neon and towers around Z Hostel", caption: "Poblacion after dark" },
+      { src: "/z/hood-street-bbq-1600.webp", alt: "Street barbecue skewers on the grill with cold iced tea", caption: "Street food around the corner" },
+      { src: "/z/hood-old-house-1600.webp", alt: "An old wooden Poblacion house with capiz-style windows", caption: "Old Poblacion, still standing" },
     ],
     link: null,
     showBookNow: true,

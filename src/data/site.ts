@@ -10,7 +10,7 @@ export const site = {
   groupEmail: "sales@zhostelph.com",
   address: "5660 Don Pedro St. Brgy. Poblacion, Makati City, Philippines 1210",
   addressShort: "5660 Don Pedro St. Brgy. Poblacion, Makati City, Philippines, 1210",
-  copyright: "© 2024 Flashpacker Inc.",
+  copyright: `© ${new Date().getFullYear()} Flashpacker Inc.`,
   footerTitle: "Makati - Philippines",
   helpLine: "Need Help. (632) 8856 0851 | (63) 917 889 8531",
   helpText: "If you want to talk to a human being, then you can ring us on the following number.",
@@ -37,9 +37,13 @@ export const site = {
   ],
 } as const;
 
-/** Main menu, in the original order. "Contact Us" points at the homepage section, as on the live site. */
+/** Main menu: the original order, with What's On, Our Story and Z Street added after Home. "Contact Us" points at the homepage section, as on the live site. */
 export const navigation = [
   { label: "Home", to: "/" },
+  { label: "What's On", to: "/whats-on/" },
+  { label: "Our Story", to: "/our-story/" },
+  { label: "Z Street", to: "/z-street/" },
+  { label: "Eat & Drink", to: "/eat-and-drink/" },
   { label: "About Z", to: "/about-z/" },
   { label: "Rooms & Services", to: "/rooms-and-services/", long: true },
   { label: "Events & Activities", to: "/events-and-activities/", long: true },
@@ -49,3 +53,40 @@ export const navigation = [
   { label: "Careers", to: "/careers/" },
   { label: "Contact Us", to: "/#contact-us" },
 ] as const;
+
+/** Links shown directly in the top bar (wide screens). */
+export const navPrimary = [
+  { label: "Stay", to: "/rooms-and-services/" },
+  { label: "Eat & Drink", to: "/eat-and-drink/" },
+  { label: "Z Street", to: "/z-street/" },
+  { label: "What's On", to: "/whats-on/" },
+  { label: "Our Story", to: "/our-story/" },
+];
+
+/** The full menu, grouped. Every page of the site is here. */
+export const navGroups = [
+  { title: "Stay", links: [
+    { label: "Rooms & Services", to: "/rooms-and-services/" },
+    { label: "Book a bed", to: "https://hotels.cloudbeds.com/reservation/oL7RdR" },
+    { label: "Gallery", to: "/gallery/" },
+  ] },
+  { title: "Eat & Drink", links: [
+    { label: "Salakot · ground floor", to: "/eat-and-drink/#salakot" },
+    { label: "Roof Deck", to: "/eat-and-drink/#roof-deck" },
+    { label: "Sundeck", to: "/eat-and-drink/#sundeck" },
+    { label: "Private events & packages", to: "/event-packages/" },
+  ] },
+  { title: "Party", links: [
+    { label: "What's On", to: "/whats-on/" },
+    { label: "Z Street", to: "/z-street/" },
+    { label: "New Year's Eve", to: "/events/new-years-eve/" },
+    { label: "Events & Activities", to: "/events-and-activities/" },
+  ] },
+  { title: "Z", links: [
+    { label: "Our Story", to: "/our-story/" },
+    { label: "About Z", to: "/about-z/" },
+    { label: "Blog", to: "/blog/" },
+    { label: "Careers", to: "/careers/" },
+    { label: "Contact Us", to: "/#contact-us" },
+  ] },
+];
