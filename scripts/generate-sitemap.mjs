@@ -7,12 +7,19 @@ import { storySeo } from "./story-seo.mjs";
 const env = loadEnv();
 const site = (env.VITE_SITE_URL || "https://zhostel.com").replace(/\/$/, "");
 const posts = JSON.parse(readFileSync("src/data/posts.json", "utf8"));
-const perPage = 10;
+const perPage = 7; // keep in step with POSTS_PER_PAGE in src/data/posts.ts
+const topicOf = JSON.parse(readFileSync("src/data/post-topics.json", "utf8"));
+const topicNames = { "z-life": "Life at Z", "eat-and-drink": "Eat & drink", manila: "Manila", philippines: "Around the Philippines", "travel-tips": "Travel tips" };
+const topicPages = Object.entries(topicNames).flatMap(([id, name]) => {
+  const total = Math.ceil(posts.filter((p) => (topicOf[p.slug] ?? "travel-tips") === id).length / perPage);
+  return Array.from({ length: total }, (_, i) => i === 0 ? [`/blog/topic/${id}/`, `${name} | Blog | Z Hostel`] : [`/blog/topic/${id}/page/${i + 1}/`, `${name} | Blog | Page ${i + 1} of ${total} | Z Hostel`]);
+});
 
 const urls = [
   ["/", null], ["/about-z/", null], ["/rooms-and-services/", null], ["/events-and-activities/", null],
   ["/gallery/", null], ["/contact-us/", null], ["/careers/", null], ["/event-packages/", null], ["/events/new-years-eve/", null], ["/our-story/", null], ["/z-street/", null], ["/whats-on/", null], ["/eat-and-drink/", null], ["/blog/", posts[0]?.modified],
   ...Array.from({ length: Math.ceil(posts.length / perPage) - 1 }, (_, i) => [`/blog/page/${i + 2}/`, null]),
+  ...topicPages.map(([u]) => [u, null]),
   ...posts.map((p) => [`/${p.slug}/`, p.modified]),
 ];
 
@@ -41,12 +48,13 @@ const pageTitles = {
   "/events/new-years-eve/": ["New Year's Eve White Party at Z Hostel | Sundeck & Roofdeck", "Thursday, Dec 31, 7PM til late. Sundeck PHP 1,500 or Roofdeck PHP 1,000 per pax, with drinks, a shooter and an open buffet of bar bites. Dress code: white.", "/events/new-years-eve/og-share-1200x630.jpg", [1200, 630]],
   "/our-story/": ["The Z Story: How Z Hostel Gave Poblacion Its Street | Z Hostel", "Z Hostel opened on Don Pedro Street, Poblacion, Makati in 2015. Since 2017 it has run Z Street, Poblacion's biggest recurring street party, for more than 300,000 people.", "/story/street-aerial-1600.webp"],
   "/z-street/": ["Z Street: Poblacion's Street Party Since 2017 | Z Hostel", "Poblacion's street parties on Don Pedro and Alfonso Streets, Makati, since 2017: Summer Kick Off, Rev Up, Repoblacion and Halloween, with a new world every October.", "/story/street-crowd-1600.webp"],
-  "/eat-and-drink/": ["Eat & Drink at Z Hostel: Salakot, Roof Deck and Sundeck | Poblacion, Makati", "Three venues in one building on Don Pedro Street, Poblacion: Salakot streetside resto-bar on the ground floor, the original Z Roof Deck, and the Sundeck above it.", "/venues/building-1600.webp"],
+  "/eat-and-drink/": ["Eat & Drink at Z Hostel: Salakot, Roof Deck and Sundeck | Poblacion, Makati", "Three venues in one building on Don Pedro Street, Poblacion: Salakot streetside resto-bar on the ground floor, the original Z Roof Deck, and the Sundeck above it.", "/art/banner-1600.webp"],
   "/whats-on/": ["What's On at Z Hostel, Poblacion | Events and Updates", "What's happening at Z Hostel and on Z Street right now: upcoming parties, the Roofdeck, and the latest news from Poblacion, Makati.", "/story/roofdeck-night-1600.webp"],
   "/careers/": ["Careers | Z Hostel", "Join the Z Hostel team in Poblacion, Makati. See our open positions and apply online."], "/blog/": ["Blog | Z Hostel", null],
 };
 const totalPages = Math.ceil(posts.length / perPage);
 for (let i = 2; i <= totalPages; i++) pageTitles[`/blog/page/${i}/`] = [`Blog | Page ${i} of ${totalPages} | Z Hostel`, null];
+for (const [u, t] of topicPages) pageTitles[u] = [t, null];
 for (const p of posts) pageTitles[`/${p.slug}/`] = [`${p.title} | Z Hostel`, (p.excerpt || "").slice(0, 160), p.featuredImage?.src];
 let written = 0;
 for (const [route, [title, desc, image, imageSize]] of Object.entries(pageTitles)) {

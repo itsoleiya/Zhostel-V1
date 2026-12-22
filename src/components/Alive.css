@@ -77,11 +77,12 @@
 @media (max-width: 860px) { .al-build { padding: 48px 0; } .al-build__grid { grid-template-columns: minmax(0, 1fr); gap: 26px; } .al-build__art { max-width: none; } }
 
 /* Street party band */
-.al-street { background: #0b0b0c; height: calc(125vw * 472 / 2048); overflow: hidden; }
-.al-street div { height: 100%; width: 125vw; background-size: 100% 100%; animation: al-walk 40s ease-in-out infinite alternate; animation-play-state: paused; }
+.al-street { background: #0b0b0c; height: calc(130vw * 910 / 3840); overflow: hidden; position: relative; }
+.al-street::after { content: ""; position: absolute; inset: auto 0 0; height: 150px; background: linear-gradient(transparent, #0b0b0c 52%); pointer-events: none; }
+.al-street div { height: 100%; width: 130vw; background-size: 100% 100%; animation: al-walk 50s ease-in-out infinite alternate; animation-play-state: paused; }
 .al-street.is-moving div { animation-play-state: running; }
-@keyframes al-walk { to { transform: translateX(-25vw); } }
-@media (max-width: 760px) { .al-street { height: calc(260vw * 472 / 2048); } .al-street div { width: 260vw; animation-name: al-walk-m; } @keyframes al-walk-m { to { transform: translateX(-160vw); } } }
+@keyframes al-walk { to { transform: translateX(-30vw); } }
+@media (max-width: 760px) { .al-street { height: calc(320vw * 910 / 3840); } .al-street::after { height: 26px; background: linear-gradient(transparent, #0b0b0c); } .al-street div { width: 320vw; animation-name: al-walk-m; } @keyframes al-walk-m { to { transform: translateX(-220vw); } } }
 
 @media (min-width: 761px) { .al-street { box-sizing: content-box; padding-bottom: 74px; } }
 

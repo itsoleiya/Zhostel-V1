@@ -22,7 +22,7 @@ const slides = (...k: string[]) => k.map((x) => (x.startsWith("/") ? x : `/vibes
 export const heroes: Record<string, Hero> = {
   home: { image: `${U}/2018/08/Home-1400x933.jpg`, logo: `${U}/2019/03/Black-w-BG-Logo-300x300.png`, title: "Good Vibes Only", subtitle: null, copyright: null },
   about: { slides: slides("roofdeck-friends-2017", "jarana-2019", "sundeck-friends-2026", "salakot-2026"), image: `${U}/2019/03/Z-Hostel-Rooms-1400x932.jpg`, logo: `${U}/2019/03/White-W-BG-Logo-300x300.png`, title: "Good Company Only", subtitle: "(about Z)", copyright: null },
-  rooms: { slides: slides("/z/room-lounge-1600.webp", "/z/lobby-cafe-1600.webp", "/z/room-private-1600.webp", "steps"), image: `${U}/2018/08/ras_cover-1400x933.jpg`, logo: `${U}/2019/03/White-W-BG-Logo-1-300x300.png`, title: "Good Beds Only", subtitle: "(rooms & services)", copyright: null },
+  rooms: { slides: slides(`${U}/2019/02/Z-Hostel-Rooms-Q1-2019-10-1000x665.jpg`, `${U}/2019/02/Copy-of-Z-Hostel-Rooms-Q1-2019-23-1000x665.jpg`, "/z/room-lounge-1600.webp", "/z/room-private-1600.webp"), image: `${U}/2018/08/ras_cover-1400x933.jpg`, logo: `${U}/2019/03/White-W-BG-Logo-1-300x300.png`, title: "Good Beds Only", subtitle: "(rooms & services)", copyright: null },
   events: { slides: slides("cinco-2017", "tinikling-2019", "mariachi-2024", "fourth-july-2019"), image: `${U}/2018/08/a6-1400x933.jpg`, logo: `${U}/2019/03/Yellow-_-Black-Logo-300x300.png`, title: "Good Days Only", subtitle: "(events & activities)", copyright: null },
   gallery: { slides: slides("repoblacion-friends-2025", "halloween-dj-2025", "sundeck-selfie-2026", "world-cup-2018"), image: `${U}/2018/09/gallery-1400x749.jpg`, logo: `${U}/2019/03/Black-_-Yellow-Logo-300x300.png`, title: "Good Memories Only", subtitle: "(2015 to today)", copyright: null },
   // Careers (new page): black & yellow logo on a plain dark background, no cover video.
@@ -65,11 +65,11 @@ export const exploreZ: Feature[] = [
       "Pull up a chair, someone will talk to you. The Z Cafe houses the Original Z blend coffee, a buffet breakfast, and sumptuous bestsellers such as Adobo Flakes, Sisig, Beef Sinigang. New menu additions such as Yakitori and Street Ramen take your hostel dining to a whole new level. Alcoholic beverages and refreshments are always available during cafe hours.",
     ],
     images: [
-      { src: "/z/food-pancit-1600.webp", alt: "A bowl of pancit topped with a fried egg, crispy garlic and red onion", caption: "Taste the Flavor" },
-      { src: `${U}/2018/08/c4-1000x667.jpg`, alt: "Self-service foods", caption: "Self-service Foods" },
-      { src: `${U}/2018/08/c5-1000x667.jpg`, alt: "Guests at the Z Cafe", caption: "Good People is a Plus" },
-      { src: `${U}/2018/08/c1-1000x666.jpg`, alt: "Z Cafe", caption: "Only in Z" },
-      { src: `${U}/2018/08/c7-1000x666.jpg`, alt: "Z Cafe chef", caption: "The Master Chef" },
+      { src: "/z/food-food-finds-1600.webp", alt: "A table at Z with a burger and fries, Caesar salad, nachos, yakitori, pizza and drinks", caption: "Food finds at Z" },
+      { src: "/z/food-z-burger-1600.webp", alt: "The Z Burger with bacon, mushrooms, cheese and fries", caption: "Z Burger" },
+      { src: "/z/food-yakitori-1600.webp", alt: "Yakitori chicken skewers on lettuce", caption: "Yakitori" },
+      { src: "/z/food-veggie-pizza-1600.webp", alt: "The Z Veggie Pizza with zucchini and peppers", caption: "Z Veggie Pizza" },
+      { src: "/z/food-caesar-salad-1600.webp", alt: "Caesar salad with croutons and bacon", caption: "Caesar salad" },
     ],
     link: { label: "Download Menu PDF", url: site.menuPdf, external: true },
     showBookNow: true,

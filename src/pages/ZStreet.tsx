@@ -54,7 +54,7 @@ export default function ZStreet() {
           </div>
         </section>
 
-        <PhotoWall set="party" title="You, on this street" />
+        <PhotoWall set="streetPeople" title="You, on this street" />
 
         <PhotoCta title="Bring your brand to Z Street" image="/story/street-crowd-1600.webp" button="Partner with us" url="/#contact-us">
           <p style={{ maxWidth: 640, margin: "10px auto 0" }}>Partnership packages for every Z Street party. Ask us for the 2027 calendar.</p>

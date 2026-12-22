@@ -57,7 +57,8 @@ export default function Rooms() {
           </div>
         </section>
 
-        <PhotoRiver set="rooms" title="Beyond the bed" text="A game room, a theater room, a café, and robes with our name on them." />
+        <PhotoRiver set="beds" rows={1} title="Inside the rooms" />
+        <PhotoRiver set="rooms" rows={1} title="Beyond the bed" text="A game room, a theater room, a lobby café, and robes with our name on them." />
 
         <section className="section section--white" id="services">
           <div className="container text-center">

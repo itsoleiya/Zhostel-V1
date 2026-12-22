@@ -162,10 +162,10 @@ export function PhotoWall({ set, title, text, children, light, start = 0 }: { se
 /* ── The living building: Miguel's artwork, from morning to midnight, floor by floor ── */
 const floors = [
   { id: "sundeck", name: "Sundeck", line: "The highest seat in Poblacion.", text: "Coffee and quiet in the morning. DJs, the flags of the world and the whole skyline at night.", to: "/eat-and-drink/#sundeck", link: "Go up to the Sundeck", ids: [501, 505, 504, 502], shape: ["225,190 420,20 760,15 1010,75 1095,75 1095,385 835,445 560,325 225,300"] },
-  { id: "roof-deck", name: "Roof Deck", line: "Where strangers become friends.", text: "The original hangout, under the white shades since 2015. Sunset Sessions start at 6PM every day.", to: "/eat-and-drink/#roof-deck", link: "See the Roof Deck", ids: [107, 414, 312, 507], shape: ["355,460 560,325 830,450 830,665 655,715 385,605", "1075,330 1325,440 1240,590 1075,625"] },
-  { id: "rooms", name: "Rooms", line: "Good beds only.", text: "Five floors of dorms and private rooms. Musicians, dancers, sleepers, yogis, and one well-read carabao.", to: "/rooms-and-services/", link: "Find your bed", ids: [13, 46, 65, 28], shape: ["485,630 655,715 1262,590 1262,1395 655,1535 485,1480"] },
-  { id: "salakot", name: "Salakot", line: "New on the ground floor.", text: "A streetside resto-bar with good food, a full bar and Philippine folklore on the walls.", to: "/eat-and-drink/#salakot", link: "Pull up a chair", ids: [503, 510, 61, 63], shape: ["975,1455 1250,1392 1310,1500 1310,1650 1060,1750 975,1660"] },
-  { id: "street", name: "The street", line: "When the roof got full, we closed it.", text: "Drummers, barbecue, costumes, and the whole world held up by the crowd. That’s Z Street.", to: "/z-street/", link: "Walk down Z Street", ids: [158, 422, 508, 169], shape: ["0,1560 240,1590 520,1690 640,1800 850,1700 1060,1755 1310,1640 1664,1530 1664,2080 0,2080"] },
+  { id: "roof-deck", name: "Roof Deck", line: "Where strangers become friends.", text: "The original hangout, under the white shades since 2015. Sunset Sessions start at 6PM every day.", to: "/eat-and-drink/#roof-deck", link: "See the Roof Deck", ids: [507, 107, 86, 132], shape: ["355,460 560,325 830,450 830,665 655,715 385,605", "1075,330 1325,440 1240,590 1075,625"] },
+  { id: "rooms", name: "Rooms", line: "Good beds only.", text: "Five floors of dorms and private rooms. Musicians, dancers, sleepers, yogis, and one well-read carabao.", to: "/rooms-and-services/", link: "Find your bed", ids: [511, 516, 512, 514], shape: ["485,630 655,715 1262,590 1262,1395 655,1535 485,1480"] },
+  { id: "salakot", name: "Salakot", line: "New on the ground floor.", text: "A streetside resto-bar with good food, a full bar and Philippine folklore on the walls.", to: "/eat-and-drink/#salakot", link: "Pull up a chair", ids: [520, 521, 503, 510], shape: ["975,1455 1250,1392 1310,1500 1310,1650 1060,1750 975,1660"] },
+  { id: "street", name: "The street", line: "When the roof got full, we closed it.", text: "Drummers, barbecue, costumes, and the whole world held up by the crowd. That’s Z Street.", to: "/z-street/", link: "Walk down Z Street", ids: [158, 422, 385, 160], shape: ["0,1560 240,1590 520,1690 640,1800 850,1700 1060,1755 1310,1640 1664,1530 1664,2080 0,2080"] },
 ];
 
 export function LivingBuilding() {
@@ -251,8 +251,8 @@ export function StreetParty() {
   const on = useMotion();
   const [ref, seen] = useOnScreen<HTMLDivElement>();
   return (
-    <div ref={ref} className={`al-street${on && seen ? " is-moving" : ""}`} aria-hidden="true">
-      {seen && <div style={{ backgroundImage: `url(${assetUrl("/art/street-party.webp")})` }} />}
+    <div ref={ref} className={`al-street${on && seen ? " is-moving" : ""}`} role="img" aria-label="Painting of Don Pedro Street, Poblacion, at night: the Z Hostel steps and terrace, food spots with a leafy terrace upstairs, and the Don Pedro street sign on the corner">
+      {seen && <div style={{ backgroundImage: `url(${assetUrl("/art/don-pedro-street.webp")})` }} />}
     </div>
   );
 }

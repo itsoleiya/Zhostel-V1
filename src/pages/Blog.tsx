@@ -1,52 +1,62 @@
-import { PhotoRiver } from "../components/Alive";
 import { Link, useParams } from "react-router-dom";
-import Hero from "../components/Hero";
-import PostBody from "../components/PostBody";
-import { heroes, pageMeta } from "../data/pages";
-import { POSTS_PER_PAGE, posts } from "../data/posts";
+import PostCard from "../components/PostCard";
+import { pageMeta } from "../data/pages";
+import { POSTS_PER_PAGE, postsIn, topics } from "../data/posts";
 import { usePageMeta } from "../utils/meta";
 import NotFound from "./NotFound";
-import "./pages.css";
+import "./Blog.css";
 
-/** Blog index. Like the original, each entry shows the full post, 10 per page, with Older/Newer links. */
+/** Blog index: one large post and six cards per page, with topics and numbered pages. */
 export default function Blog() {
-  const { page } = useParams();
+  const { page, topic } = useParams();
+  const current = topics.find((t) => t.id === topic);
+  const list = postsIn(topic);
   const n = page ? Number(page) : 1;
-  const pages = Math.ceil(posts.length / POSTS_PER_PAGE);
-  const path = n === 1 ? "/blog/" : `/blog/page/${n}/`;
-  const valid = Number.isInteger(n) && n >= 1 && n <= pages;
-  usePageMeta({ title: !valid ? "Page not found | Z Hostel" : n === 1 ? pageMeta.blog.title : `Blog | Page ${n} of ${pages} | Z Hostel`, path });
+  const pages = Math.ceil(list.length / POSTS_PER_PAGE);
+  const base = topic ? `/blog/topic/${topic}/` : "/blog/";
+  const url = (i: number) => (i === 1 ? base : `${base}page/${i}/`);
+  const valid = (!topic || !!current) && Number.isInteger(n) && n >= 1 && n <= pages;
+  const name = current ? `${current.name} | Blog` : "Blog";
+  usePageMeta({
+    title: !valid ? "Page not found | Z Hostel" : n > 1 ? `${name} | Page ${n} of ${pages} | Z Hostel` : current ? `${name} | Z Hostel` : pageMeta.blog.title,
+    path: url(n),
+  });
 
   if (!valid) return <NotFound />;
-  const slice = posts.slice((n - 1) * POSTS_PER_PAGE, n * POSTS_PER_PAGE);
+  const [lead, ...rest] = list.slice((n - 1) * POSTS_PER_PAGE, n * POSTS_PER_PAGE);
+  // First, last, and the pages around this one; gaps become "…".
+  const shown = Array.from({ length: pages }, (_, i) => i + 1).filter((i) => i === 1 || i === pages || Math.abs(i - n) <= 1);
 
   return (
-    <>
-      <Hero data={heroes.plain} />
-      <main id="content" className="section section--white">
+    <div className="bl">
+      <header className="bl-top">
         <div className="container">
-          <div className="post-column">
-            <h1 className="title-bar">Blog</h1>
-            {slice.map((p) => (
-              <article key={p.id} className="post-entry">
-                <header>
-                  <h2 className="post-entry__title"><Link to={`/${p.slug}/`}>{p.title}</Link></h2>
-                  <p className="post-entry__date">
-                    <time dateTime={p.date}>{new Date(p.date).toLocaleDateString("en-US", { year: "numeric", month: "long", day: "numeric" })}</time>
-                  </p>
-                </header>
-                <PostBody post={p} />
-              </article>
-            ))}
-            <nav className="post-nav" aria-label="Posts">
-              <div>{n < pages && <Link to={`/blog/page/${n + 1}/`}>Older posts</Link>}</div>
-              <div className="post-nav__count">Page {n} of {pages}</div>
-              <div>{n > 1 && <Link to={n === 2 ? "/blog/" : `/blog/page/${n - 1}/`}>Newer posts</Link>}</div>
-            </nav>
-          </div>
+          <h1>{current ? current.name : "The Z blog"}</h1>
+          <p>Where to eat, where to go and what happened last night, from the people at Z.</p>
         </div>
+      </header>
+      <nav className="bl-topics" aria-label="Blog topics">
+        <div className="container">
+          <Link to="/blog/" aria-current={!topic ? "page" : undefined}>All posts</Link>
+          {topics.map((t) => <Link key={t.id} to={`/blog/topic/${t.id}/`} aria-current={t.id === topic ? "page" : undefined}>{t.name}</Link>)}
+        </div>
+      </nav>
+      <main id="content" className="container bl-list">
+        <PostCard post={lead} lead />
+        {rest.length > 0 && <div className="bl-grid">{rest.map((p) => <PostCard key={p.id} post={p} />)}</div>}
+        {pages > 1 && (
+          <nav className="bl-pages" aria-label="Blog pages">
+            {n > 1 && <Link to={url(n - 1)} rel="prev">Previous</Link>}
+            {shown.map((i, k) => (
+              <span key={i}>
+                {k > 0 && i - shown[k - 1] > 1 && <i aria-hidden="true">…</i>}
+                <Link to={url(i)} aria-label={`Page ${i}`} aria-current={i === n ? "page" : undefined}>{i}</Link>
+              </span>
+            ))}
+            {n < pages && <Link to={url(n + 1)} rel="next">Next</Link>}
+          </nav>
+        )}
       </main>
-      <PhotoRiver set="days" rows={1} title="Meanwhile, out there" />
-    </>
+    </div>
   );
 }

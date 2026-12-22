@@ -50,7 +50,7 @@ export default function EatDrink() {
         </section>
       ))}
 
-      <PhotoRiver set="food" rows={1} title="On the table" />
+      <PhotoRiver set="food" rows={1} title="Food finds at Z" text="The Z Burger, yakitori, the Z Veggie Pizza and a proper Caesar salad." />
       <PhotoWall set="roof" title="Up on the roof" text="Same view, different friends, every night since 2015." />
 
       <section className="ed-cta">

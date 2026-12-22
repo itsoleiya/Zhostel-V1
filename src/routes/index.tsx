@@ -57,6 +57,8 @@ export const router = createBrowserRouter([
       { path: "/events/new-years-eve", element: wrap(<NewYearsEve />) },
       { path: "/blog", element: wrap(<Blog />) },
       { path: "/blog/page/:page", element: wrap(<Blog />) },
+      { path: "/blog/topic/:topic", element: wrap(<Blog />) },
+      { path: "/blog/topic/:topic/page/:page", element: wrap(<Blog />) },
       { path: "/:slug", element: wrap(<Post />) },
       { path: "*", element: <NotFound /> },
         ],
