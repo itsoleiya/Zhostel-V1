@@ -1,3 +1,4 @@
+import { Link } from "react-router-dom";
 import { PhotoRiver, PhotoWall } from "../components/Alive";
 import Hero from "../components/Hero";
 import { SectionTitle } from "../components/Media";
@@ -33,6 +34,10 @@ export default function ZStreet() {
             <HalloweenThemes />
           </div>
         </section>
+
+        <PhotoWall set="patricks" title="St. Patrick’s turned the street green" text="Don Pedro Street lit green from end to end, live sets indoors and out, and a crowd too big to photograph from the ground.">
+          <Link className="btn-outline" to="/green-light-district-st-patricks-day-celebration-at-poblacion-makati/"><span>Read the St. Patrick’s story</span></Link>
+        </PhotoWall>
 
         <section className="section section--white" id="proof">
           <div className="container text-center">

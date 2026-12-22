@@ -1,4 +1,4 @@
-import { PhotoRiver, PhotoWall } from "../components/Alive";
+import { PhotoRiver, PhotoWall, zoom } from "../components/Alive";
 import { Link } from "react-router-dom";
 import { venues } from "../data/venues";
 import { pageMeta } from "../data/pages";
@@ -43,7 +43,7 @@ export default function EatDrink() {
             </div>
             <div className={`ed-venue__photos n${v.images.length}`}>
               {v.images.map((img, j) => (
-                <img key={img.src} src={assetUrl(img.src)} srcSet={img.src.includes("-1600") ? `${assetUrl(img.src.replace("-1600", "-800"))} 800w, ${assetUrl(img.src)} 1600w` : undefined} sizes="(max-width: 860px) 100vw, 640px" alt={img.alt} loading={i === 0 && j === 0 ? "eager" : "lazy"} decoding="async" />
+                <span key={img.src} className="zoomable"><img {...zoom} src={assetUrl(img.src)} srcSet={img.src.includes("-1600") ? `${assetUrl(img.src.replace("-1600", "-800"))} 800w, ${assetUrl(img.src)} 1600w` : undefined} sizes="(max-width: 860px) 100vw, 640px" alt={img.alt} loading={i === 0 && j === 0 ? "eager" : "lazy"} decoding="async" /></span>
               ))}
             </div>
           </div>

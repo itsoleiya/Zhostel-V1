@@ -1,11 +1,11 @@
 import { Link } from "react-router-dom";
 import { vibeIntro, vibeNow, vibeWords, vibeYears, type Shot } from "../data/vibes";
 import { assetUrl } from "../utils/assets";
-import { Flick, PhotoWall } from "./Alive";
+import { Flick, PhotoWall, zoom } from "./Alive";
 import "./Vibes.css";
 
 export function Pic({ shot, sizes = "(max-width: 860px) 100vw, 560px", className }: { shot: Pick<Shot, "src" | "alt">; sizes?: string; className?: string }) {
-  return <img className={className} src={assetUrl(shot.src)} srcSet={`${assetUrl(shot.src.replace("-1600", "-800"))} 800w, ${assetUrl(shot.src)} 1600w`} sizes={sizes} alt={shot.alt} loading="lazy" decoding="async" />;
+  return <img className={className} src={assetUrl(shot.src)} srcSet={`${assetUrl(shot.src.replace("-1600", "-800"))} 800w, ${assetUrl(shot.src)} 1600w`} sizes={sizes} alt={shot.alt} loading="lazy" decoding="async" {...zoom} />;
 }
 
 /** The sign on the wall, then the line taken word by word. */

@@ -47,3 +47,5 @@
   .z-chapter__photos { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
   .z-chapter__photos li:first-child { grid-column: 1 / -1; }
 }
+
+.vb-words .al-flick::after { right: auto; left: 10px; } /* the caption sits top right here */

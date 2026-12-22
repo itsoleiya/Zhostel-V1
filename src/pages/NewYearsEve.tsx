@@ -70,8 +70,8 @@ export default function NewYearsEve() {
           <div className="nye-hero__posters">
             {nye.venues.map((v) => (
               <a key={v.id} className={`nye-hero__poster nye-hero__poster--${v.id}`} href={v.posterFull} target="_blank" rel="noopener noreferrer">
-                <img src={v.poster} width={720} height={900} alt={v.alt} fetchPriority="high" />
-                <span className="sr-only"> (opens the full poster)</span>
+                <img data-zoom={v.posterFull} src={v.poster} width={720} height={900} alt={v.alt} fetchPriority="high" />
+                <span className="sr-only"> (view the full poster)</span>
               </a>
             ))}
           </div>
@@ -87,8 +87,8 @@ export default function NewYearsEve() {
             {nye.venues.map((v) => (
               <article key={v.id} className="nye-venue">
                 <a className="nye-venue__img" href={v.posterFull} target="_blank" rel="noopener noreferrer">
-                  <img src={v.poster} width={720} height={900} alt={v.alt} loading="lazy" />
-                  <span className="sr-only"> (opens the full poster)</span>
+                  <img data-zoom={v.posterFull} src={v.poster} width={720} height={900} alt={v.alt} loading="lazy" />
+                  <span className="sr-only"> (view the full poster)</span>
                 </a>
                 <div className="nye-venue__body">
                   <h3>{v.name}</h3>

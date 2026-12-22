@@ -1,4 +1,4 @@
-import { PhotoRiver } from "../components/Alive";
+import { PhotoRiver, zoom } from "../components/Alive";
 import { useCallback, useEffect, useRef, useState } from "react";
 import {
   ADDITIONAL_GUEST_RATE, bannerText, banners, eventTypes, xmasBanner, exclusions, inclusions, isChristmasSeason, menuNote, menuSets,
@@ -92,8 +92,8 @@ export default function EventPackages() {
               {spaces.map((s) => (
                 <li key={s.id} className="ep-space">
                   {s.id === "salakot" && xmas
-                    ? <img src={xmasBanner.cardImage} alt={xmasBanner.cardAlt} loading="lazy" width={1024} height={768} style={{ objectPosition: "50% 40%" }} />
-                    : <img src={s.image} alt={`${s.name} at Z Hostel`} loading="lazy" width={800} height={533} />}
+                    ? <img {...zoom} src={xmasBanner.cardImage} alt={xmasBanner.cardAlt} loading="lazy" width={1024} height={768} style={{ objectPosition: "50% 40%" }} />
+                    : <img {...zoom} src={s.image} alt={`${s.name} at Z Hostel`} loading="lazy" width={800} height={533} />}
                   <div className="ep-space__body">
                     {s.tag && <span className="ep-tag">{s.tag}</span>}
                     <h3>{s.name}</h3>

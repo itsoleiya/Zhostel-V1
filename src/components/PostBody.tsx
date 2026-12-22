@@ -1,3 +1,4 @@
+import { zoom } from "./Alive";
 import { useMemo } from "react";
 import { useNavigate } from "react-router-dom";
 import type { Post } from "../data/types";
@@ -11,6 +12,8 @@ export default function PostBody({ post }: { post: Post }) {
     // Old posts mark subheads with a lone bold or italic line: make them real headings.
     h = h.replace(/<p[^>]*>\s*<(strong|b)>([^<]{3,90})<\/\1>\s*<\/p>/g, "<h2>$2</h2>").replace(/<p[^>]*>\s*<(em|i)>([^<]{3,80}[^<.!”"])<\/\1>\s*<\/p>/g, "<h3>$2</h3>");
     h = h.replace(/<img(?![^>]*\bloading=)/g, '<img loading="lazy" decoding="async"');
+    // Pictures open full size, except the ones that link to another page.
+    h = h.replace(/(<a\b[^>]*href="([^"]*)"[^>]*>\s*)?<img\b/g, (all, _a, href) => (href && !/\.(jpe?g|png|webp|gif)(\?|$)/i.test(href) ? all : `${all} data-zoom="${href ?? ""}" tabindex="${href ? -1 : 0}"${href ? "" : ' role="button" aria-label="Open photo"'}`));
     h = h.replace(/<iframe(?![^>]*\bloading=)/g, '<iframe loading="lazy"');
     // Internal links in posts are root-relative ("/slug/"); prefix the deploy base (e.g. /Zhostel-V1/).
     const base = import.meta.env.BASE_URL.replace(/\/$/, "");
@@ -32,6 +35,7 @@ export default function PostBody({ post }: { post: Post }) {
             width={post.featuredImage.width ?? undefined}
             height={post.featuredImage.height ?? undefined}
             loading="lazy"
+            {...zoom}
           />
         </div>
       )}

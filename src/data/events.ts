@@ -4,7 +4,7 @@ const U = "/wp-content/uploads";
 
 export const activities = {
   cards: [
-    { title: "Sunset Sessions", detail: "From 6:00 PM to 7:00 PM everyday!", image: `${U}/2019/03/sunset-390x400.jpg` },
+    { title: "Sunset Sessions", detail: "From 6:00 PM to 7:00 PM everyday!", image: `${U}/2019/03/sunset-390x400.jpg`, full: "/vibes/archive/2019-641.webp" },
     { title: "PoblaZion Walking Tour", detail: "Coming Soon", image: `${U}/2019/03/walking-390x400.jpg` },
     { title: "Traditional Dinner", detail: "Coming Soon", image: `${U}/2019/03/dinner-390x400.jpg` },
   ],

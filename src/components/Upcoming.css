@@ -58,12 +58,23 @@
 .upc-btn--ghost:hover { border-color: var(--upc-cream); color: var(--upc-cream); }
 .upc a:focus-visible { outline: 3px solid var(--upc-orange); outline-offset: 3px; }
 
+/* One event with posters: details on the left, the posters whole on the right */
+.upc--feature { padding: 64px 0 72px; }
+.upc-feature { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.08fr); gap: 56px; align-items: center; }
+.upc-feature .upc-kicker { margin-bottom: 12px; }
+.upc-feature .upc-desc { font-size: 18px; margin-top: 18px; max-width: 32em; }
+.upc-posters { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+.upc-posters__hint { grid-column: 1 / -1; font-size: 15px; color: rgba(246, 241, 234, .7); }
+.upc-posters img { display: block; width: 100%; height: auto; }
+@media (max-width: 991px) { .upc-feature { grid-template-columns: minmax(0, 1fr); gap: 32px; } }
+
 @media (max-width: 991px) {
   .upc-grid, .upc--single .upc-grid { grid-template-columns: 1fr; }
   .upc-card { min-height: 0; }
 }
 @media (max-width: 575px) {
-  .upc { padding: 56px 0 64px; }
+  .upc { padding: 48px 0 56px; }
+  .upc-posters { gap: 10px; }
   .upc-title { margin-bottom: 32px; }
   .upc-card__body { padding: 64px 22px 26px; }
   .upc-count li { width: calc((100% - 36px) / 4); }

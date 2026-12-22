@@ -1,4 +1,4 @@
-import { PhotoRiver } from "../components/Alive";
+import { PhotoRiver, zoom } from "../components/Alive";
 import Hero from "../components/Hero";
 import { Faq, SmartLink, StatBand } from "../components/Story";
 import { chapters, storySources } from "../data/story";
@@ -45,7 +45,7 @@ export default function OurStory() {
                   {c.id === "z-street" && <p><Link className="btn-outline" to="/z-street/" style={{ marginLeft: 0, color: "#000", borderColor: "#000" }}><span>Discover Z Street</span></Link></p>}
                 </div>
                 <figure className="z-chapter__media">
-                  <img src={assetUrl(c.image.src)} srcSet={`${assetUrl(c.image.src.replace("-1600", "-800"))} 800w, ${assetUrl(c.image.src)} 1600w`} sizes="(max-width: 860px) 100vw, 560px" alt={c.image.alt} loading={i === 0 ? "eager" : "lazy"} decoding="async" />
+                  <img {...zoom} src={assetUrl(c.image.src)} srcSet={`${assetUrl(c.image.src.replace("-1600", "-800"))} 800w, ${assetUrl(c.image.src)} 1600w`} sizes="(max-width: 860px) 100vw, 560px" alt={c.image.alt} loading={i === 0 ? "eager" : "lazy"} decoding="async" />
                   <figcaption>{c.image.caption}</figcaption>
                 </figure>
               </div>
@@ -81,7 +81,7 @@ export default function OurStory() {
             <ul className="z-today__grid">
               {today.map((t) => (
                 <li key={t.src} className={t.wide ? "is-wide" : undefined}>
-                  <img src={assetUrl(t.src)} srcSet={`${assetUrl(t.src.replace("-1600", "-800"))} 800w, ${assetUrl(t.src)} 1600w`} sizes="(max-width: 860px) 100vw, 50vw" alt={t.alt} loading="lazy" decoding="async" />
+                  <img {...zoom} src={assetUrl(t.src)} srcSet={`${assetUrl(t.src.replace("-1600", "-800"))} 800w, ${assetUrl(t.src)} 1600w`} sizes="(max-width: 860px) 100vw, 50vw" alt={t.alt} loading="lazy" decoding="async" />
                   <span>{t.caption}</span>
                 </li>
               ))}

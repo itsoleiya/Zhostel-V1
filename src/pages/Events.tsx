@@ -1,4 +1,4 @@
-import { PhotoRiver, PhotoWall } from "../components/Alive";
+import { PhotoRiver, PhotoWall, zoom } from "../components/Alive";
 import Hero from "../components/Hero";
 import { SectionTitle } from "../components/Media";
 import { FlipGrid } from "../components/Sections";
@@ -24,7 +24,7 @@ export default function Events() {
             <ul className="activity-cards">
               {activities.cards.map((c) => (
                 <li key={c.title} className="activity-card">
-                  <div className="activity-card__photo"><img src={assetUrl(c.image)} alt="" width={390} height={400} loading="lazy" /></div>
+                  <div className="activity-card__photo"><img {...zoom} data-zoom={c.full ? assetUrl(c.full) : ""} src={assetUrl(c.image)} alt={c.title} width={390} height={400} loading="lazy" /></div>
                   <h3><b>{c.title}</b> {c.detail}</h3>
                 </li>
               ))}

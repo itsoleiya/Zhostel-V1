@@ -1,3 +1,4 @@
+import { zoom } from "./Alive";
 import { Link } from "react-router-dom";
 import { faq, franchises, halloweenThemes, storyStats, updates, type Franchise } from "../data/story";
 import { assetUrl } from "../utils/assets";
@@ -212,7 +213,7 @@ export function NewsArchive() {
             <h3 className="z-archive__yearno">{y}</h3>
             {archive.filter((a) => a.date.startsWith(y)).sort((a, b) => b.date.localeCompare(a.date)).map((a) => (
               <article key={a.id} id={a.id} className={`z-archive__post${a.image ? "" : " z-archive__post--text"}`}>
-                {a.image && <img src={assetUrl(a.image.src)} alt={a.image.alt} loading="lazy" decoding="async" />}
+                {a.image && <img {...zoom} src={assetUrl(a.image.src)} alt={a.image.alt} loading="lazy" decoding="async" />}
                 <div>
                   <p className="z-updates__meta"><span>{a.tag}</span> · <time dateTime={a.date}>{fmt(a.date, { month: "long", day: "numeric", year: "numeric" })}</time></p>
                   <h4>{a.title}</h4>

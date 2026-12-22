@@ -38,6 +38,10 @@ export const upcomingEvents: UpcomingEvent[] = [
       "Dress in white and count down to 2027 with drinks, a shooter and an open buffet of bar bites. Sundeck PHP 1,500 per pax (with a premium view of the fireworks) or Roofdeck PHP 1,000 per pax.",
     image: "events/new-years-eve/card.webp", // local copy in public/
     imageAlt: "New Year's Eve White Party at Z Hostel, fireworks behind silver lettering",
+    posters: [
+      { src: "/events/new-years-eve/poster-sundeck-720.webp", full: "/events/new-years-eve/nye-white-party-sundeck.jpg", alt: "New Year's Eve White Party at the Sundeck, PHP 1,500 per pax" },
+      { src: "/events/new-years-eve/poster-roofdeck-720.webp", full: "/events/new-years-eve/nye-white-party-roofdeck.jpg", alt: "New Year's Eve White Party at the Roofdeck, PHP 1,000 per pax" },
+    ],
     primary: { label: "Reserve your slot", url: "events/new-years-eve/" }, // page inside this site
     secondary: { label: "Stay for the party", url: site.bookingUrl },
   },

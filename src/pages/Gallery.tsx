@@ -1,4 +1,4 @@
-import { PhotoWall } from "../components/Alive";
+import { PhotoWall, zoom } from "../components/Alive";
 import Hero from "../components/Hero";
 import Carousel from "../components/Carousel";
 import { SectionTitle } from "../components/Media";
@@ -36,7 +36,7 @@ export default function Gallery() {
     <>
       <Hero data={heroes.gallery} />
       <main id="content">
-        <PhotoWall set="best" start={6} title="Watch it change" text="Every photo here is from Z. Tap one to open it, or jump to a year below." />
+        <PhotoWall set="best" start={6} title="Watch it change" text="Every photo here is from Z. Tap any picture on this page to open it, or jump to a year below." />
         <nav className="z-archive__years" aria-label="Jump to year" style={{ justifyContent: "center", marginBottom: 0 }}>
           {gallery.map((y) => <a key={y.year} href={`#${y.year}`}>{y.year}</a>)}
         </nav>
@@ -51,7 +51,7 @@ export default function Gallery() {
                       items={a.images}
                       label={`${a.title} photos`}
                       render={(src, i) => (
-                        <img src={assetUrl(src)} alt={`${a.title}, photo ${i + 1} of ${a.images.length}`} loading="lazy" decoding="async" />
+                        <img {...zoom} src={assetUrl(src)} alt={`${a.title}, photo ${i + 1} of ${a.images.length}`} loading="lazy" decoding="async" />
                       )}
                     />
                     <div className="gallery-album__title on-dark" aria-hidden="true"><h3>{a.title}</h3></div>

@@ -14,9 +14,9 @@ export const vibeIntro = {
 };
 
 export const vibeWords = [
-  { word: "Good", text: "Good is how you treat people. A cold drink, a straight answer, someone who remembers your name. Looking after a guest isn’t a service in the Philippines. It’s how we were raised.", photos: [107, 146, 502, 87, 249, 426] },
-  { word: "Vibes", text: "Vibes are what happens between strangers. A guitar on the roof. A World Cup final. A street full of costumes. You can’t book it or fake it. You just have to show up.", photos: [169, 37, 158, 312, 271, 243] },
-  { word: "Only", text: "Only is the rule. Leave the ego, the fights and the judgment outside. Local or traveler, first night or fiftieth, everybody gets the same welcome.", photos: [504, 422, 286, 366, 207, 291] },
+  { word: "Good", text: "Good is how you treat people. A cold drink, a straight answer, someone who remembers your name. Looking after a guest isn’t a service in the Philippines. It’s how we were raised.", photos: [107, 610, 146, 502, 87, 249, 426] },
+  { word: "Vibes", text: "Vibes are what happens between strangers. A guitar on the roof. A World Cup final. A street full of costumes. You can’t book it or fake it. You just have to show up.", photos: [169, 601, 37, 158, 312, 271, 243] },
+  { word: "Only", text: "Only is the rule. Leave the ego, the fights and the judgment outside. Local or traveler, first night or fiftieth, everybody gets the same welcome.", photos: [504, 609, 422, 286, 366, 207, 291] },
 ];
 
 export const vibeNow = {
@@ -27,7 +27,7 @@ export const vibeNow = {
     "We need that more now than when the sign went up. The world got louder. There’s always something to argue about and always a reason to stay in with a screen. Good vibes only doesn’t mean pretending everything is fine. It means that for one night you put the phone face down and say hello to the person on the next stool.",
     "They came from somewhere else too. That’s the whole idea of Z.",
   ],
-  photos: [414, 508, 249, 505, 395, 167, 282, 421],
+  photos: [414, 601, 508, 614, 249, 505, 395, 167, 282, 421],
 };
 
 /** One photo a year, for the Home timeline. */

@@ -1,6 +1,8 @@
 import { useEffect, useState } from "react";
 import { upcomingEvents, upcomingSection } from "../data/upcoming";
 import type { UpcomingEvent } from "../data/types";
+import { assetUrl } from "../utils/assets";
+import { zoom } from "./Alive";
 import "./Upcoming.css";
 
 const pad = (n: number) => String(n).padStart(2, "0");
@@ -58,6 +60,34 @@ export default function Upcoming({ id = "coming-up" }: { id?: string }) {
   const now = useNow();
   const live = upcomingEvents.filter((e) => now < Date.parse(e.endsAt));
   if (live.length === 0) return null;
+  const [only] = live;
+
+  if (live.length === 1 && only.posters) {
+    return (
+      <section className="upc upc--feature" id={id} aria-labelledby={`${id}-title`}>
+        <div className="container upc-feature">
+          <div>
+            <p className="upc-kicker">{upcomingSection.kicker}</p>
+            <h2 className="upc-card__title" id={`${id}-title`}>{only.title}</h2>
+            <p className="upc-date">{only.dateText}</p>
+            <p className="upc-venue">{only.venue}</p>
+            <Countdown event={only} now={now} />
+            <p className="upc-desc">{only.description}</p>
+            <div className="upc-actions">
+              <Btn href={only.primary.url} kind="primary">{only.primary.label}</Btn>
+              <Btn href={only.secondary.url} kind="ghost">{only.secondary.label}</Btn>
+            </div>
+          </div>
+          <ul className="upc-posters">
+            {only.posters.map((p) => (
+              <li key={p.src}><img {...zoom} data-zoom={assetUrl(p.full)} src={assetUrl(p.src)} width={720} height={900} alt={p.alt} decoding="async" /></li>
+            ))}
+            <li className="upc-posters__hint">Tap a poster to see it in full.</li>
+          </ul>
+        </div>
+      </section>
+    );
+  }
 
   return (
     <section className={`upc${live.length === 1 ? " upc--single" : ""}`} id={id} aria-labelledby={`${id}-title`}>

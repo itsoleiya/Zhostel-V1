@@ -110,6 +110,8 @@ export interface UpcomingEvent {
   description: string;
   image: string;               // full URL of the source picture
   imageAlt: string;
+  /** With posters, an event that is the only one coming up gets the wide layout: details beside the posters. */
+  posters?: { src: string; full: string; alt: string }[];
   primary: { label: string; url: string };
   secondary: { label: string; url: string };
 }

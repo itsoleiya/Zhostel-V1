@@ -9,7 +9,7 @@ import { usePageMeta } from "../utils/meta";
 import Upcoming from "../components/Upcoming";
 import { Link } from "react-router-dom";
 import { StatBand, UpdatesFeed } from "../components/Story";
-import { LivingBuilding, PhotoRiver } from "../components/Alive";
+import { LivingBuilding, PhotoRiver, PhotoWall } from "../components/Alive";
 import { VibeIntro, VibeNow, VibeYears } from "../components/Vibes";
 
 export default function Home() {
@@ -18,9 +18,10 @@ export default function Home() {
     <>
       <Hero data={heroes.home} />
       <main id="content">
+        {/* The next event comes first; the block removes itself when nothing is coming up. */}
+        <Upcoming />
         <LivingBuilding />
         <VibeIntro />
-        <Upcoming />
         <PhotoRiver set="best" title="This is what it looks like" text="Eleven years of nights at Z. Tap any photo to see where and when." />
         <section className="section section--grey" id="con_zexplore">
           <div className="container text-center">
@@ -45,6 +46,10 @@ export default function Home() {
         </section>
 
         <VibeNow />
+
+        <PhotoWall set="crowds" title="The more, the merrier" text="St. Patrick’s in green, Halloween in full costume, Repoblacion under the banderitas, and one Dutchman making pancakes for everybody.">
+          <Link className="btn-outline" to="/blog/"><span>Read the stories behind them</span></Link>
+        </PhotoWall>
 
         <VibeYears />
 

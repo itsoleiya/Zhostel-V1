@@ -27,24 +27,63 @@ function useOnScreen<T extends Element>(margin = "200px") {
   return [ref, on] as const;
 }
 
-/* ── Lightbox ── */
-let openPhoto: (ids: number[], id: number) => void = () => {};
+/* ── Lightbox: one viewer for the whole site ── */
+type Slide = { src: string; text: string };
+let openSlides: (items: Slide[], i: number) => void = () => {};
+const openPhoto = (ids: number[], id: number) =>
+  openSlides(ids.map((n) => ({ src: assetUrl(large(n)), text: caption(n) })), Math.max(0, ids.indexOf(id)));
+
+/** Spread on any <img> to make it open full size. Pictures in the same section can then be browsed with Previous and Next. */
+export const zoom = { "data-zoom": "", tabIndex: 0, role: "button", "aria-haspopup": "dialog" } as const;
+
+/** The biggest copy the page knows about: an explicit one, the widest in srcset, or the picture itself. */
+function biggest(p: HTMLImageElement) {
+  const set = (p.getAttribute("srcset") ?? "").split(/,\s+/).map((x) => x.trim().split(/\s+/)).filter((x) => x[1]?.endsWith("w"));
+  const top = set.sort((a, b) => parseInt(b[1]) - parseInt(a[1]))[0];
+  return p.dataset.zoom || top?.[0] || (p.getAttribute("src") ?? "").replace(/-800\.webp$/, "-1600.webp");
+}
+
+/** Clicks, taps and Enter on a zoomable picture. Blog posts mark theirs the same way (see PostBody). */
+function openFrom(img: HTMLImageElement) {
+  const group = img.closest(".carousel, .entry-content, ul, ol, section") ?? img.parentElement!;
+  const items: Slide[] = [];
+  group.querySelectorAll<HTMLImageElement>("img[data-zoom]").forEach((p) => {
+    const src = biggest(p);
+    if (!items.some((x) => x.src === src)) items.push({ src, text: p.alt || document.querySelector("h1")?.textContent || "" });
+  });
+  const mine = biggest(img);
+  openSlides(items, Math.max(0, items.findIndex((x) => x.src === mine)));
+}
+
 export function Lightbox() {
   const ref = useRef<HTMLDialogElement>(null);
-  const [state, setState] = useState<{ ids: number[]; i: number } | null>(null);
-  useEffect(() => { openPhoto = (ids, id) => { setState({ ids, i: ids.indexOf(id) }); ref.current?.showModal(); }; }, []);
-  const step = (d: number) => setState((s) => s && { ...s, i: (s.i + d + s.ids.length) % s.ids.length });
-  const id = state?.ids[state.i];
+  const [state, setState] = useState<{ items: Slide[]; i: number } | null>(null);
+  const [big, setBig] = useState(false);
+  useEffect(() => {
+    openSlides = (items, i) => { setBig(false); setState({ items, i }); if (!ref.current?.open) ref.current?.showModal(); };
+    const hit = (e: Event) => (e.target instanceof HTMLImageElement && e.target.matches("[data-zoom]") ? e.target : null);
+    const click = (e: MouseEvent) => { const img = hit(e); if (img && !e.metaKey && !e.ctrlKey) { e.preventDefault(); openFrom(img); } };
+    const key = (e: KeyboardEvent) => { const img = hit(e); if (img && (e.key === "Enter" || e.key === " ")) { e.preventDefault(); openFrom(img); } };
+    document.addEventListener("click", click);
+    document.addEventListener("keydown", key);
+    return () => { document.removeEventListener("click", click); document.removeEventListener("keydown", key); };
+  }, []);
+  const step = (d: number) => { setBig(false); setState((s) => s && { ...s, i: (s.i + d + s.items.length) % s.items.length }); };
+  const cur = state?.items[state.i];
+  const many = (state?.items.length ?? 0) > 1;
   return (
-    <dialog ref={ref} className="al-box" aria-label="Photo" onClick={(e) => { if (e.target === ref.current) ref.current?.close(); }}
-      onKeyDown={(e) => { if (e.key === "ArrowRight") step(1); if (e.key === "ArrowLeft") step(-1); }}>
-      {id !== undefined && (
+    <dialog ref={ref} className="al-box" aria-label="Photo" onClick={(e) => { if (e.target === ref.current) ref.current?.close(); }} onClose={() => setState(null)}
+      onKeyDown={(e) => { if (many && e.key === "ArrowRight") step(1); if (many && e.key === "ArrowLeft") step(-1); }}>
+      {cur && state && (
         <figure>
-          <img src={assetUrl(large(id))} alt={caption(id)} />
+          <div className={big ? "al-box__pic is-big" : "al-box__pic"}>
+            <img key={cur.src} src={cur.src} alt={cur.text} onClick={() => setBig(!big)} />
+          </div>
           <figcaption>
-            <span aria-live="polite">{caption(id)}</span>
-            <button type="button" onClick={() => step(-1)}>Previous</button>
-            <button type="button" onClick={() => step(1)}>Next</button>
+            <span aria-live="polite">{cur.text}</span>
+            <button type="button" className="al-box__zoom" aria-pressed={big} onClick={() => setBig(!big)}>{big ? "Fit" : "Zoom in"}</button>
+            {many && <button type="button" onClick={() => step(-1)}>Previous</button>}
+            {many && <button type="button" onClick={() => step(1)}>Next</button>}
             <button type="button" onClick={() => ref.current?.close()}>Close</button>
           </figcaption>
         </figure>
@@ -112,7 +151,7 @@ function Frame({ id, sharp, onPick }: { id: number; sharp?: boolean; onPick?: bo
 /** `whole`: 4:5 frame for the poster-style photos, so nothing is cropped. */
 export function Flick({ ids, every = 3200, delay = 0, whole }: { ids: number[]; every?: number; delay?: number; whole?: boolean }) {
   const on = useMotion();
-  const [ref, seen] = useOnScreen<HTMLSpanElement>("0px");
+  const [ref, seen] = useOnScreen<HTMLButtonElement>("0px");
   const [i, setI] = useState(0);
   useEffect(() => {
     if (!on || !seen) return;
@@ -121,7 +160,7 @@ export function Flick({ ids, every = 3200, delay = 0, whole }: { ids: number[]; 
     return () => { window.clearTimeout(t); window.clearInterval(iv); };
   }, [on, seen, every, delay]);
   const id = ids[i % ids.length];
-  return <span ref={ref} className={whole ? "al-flick al-flick--whole" : "al-flick"}><Frame id={id} sharp /></span>;
+  return <button ref={ref} type="button" className={whole ? "al-flick al-flick--whole" : "al-flick"} aria-haspopup="dialog" onClick={() => openPhoto(ids, id)}><Frame id={id} sharp /></button>;
 }
 
 /* ── Wall: a mosaic where one photo at a time turns into another ── */
