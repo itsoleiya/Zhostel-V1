@@ -3,6 +3,12 @@
 .split-row--img-right .split-row__media { order: 2; }
 .split-row__media { position: relative; min-height: 360px; }
 .split-row__media .carousel { position: absolute; inset: 0; }
+/* Rows with poster-style photos: a full 4:5 frame, with the slide controls under it instead of on it. */
+.split-row--whole .split-row__media { background: #111; }
+.split-row--whole .split-row__media::before { content: ""; display: block; padding-top: calc(125% + 74px); }
+.split-row--whole .carousel__viewport { height: calc(100% - 74px); }
+.split-row--whole .carousel__controls { height: 74px; flex-direction: row; justify-content: center; gap: 24px; }
+.split-row--whole .photo-slide { background: #111; }
 .split-row__text { background: #fff; padding: 60px; position: relative; z-index: 1; }
 .split-row__text h4 { font-size: 18px; margin: 0 0 20px; }
 .split-row__text p { line-height: 25px; margin: 0 0 20px; }
@@ -33,3 +39,4 @@
   .split-row__text { padding: 56px 15px 46px; }
   .dark-slide__panel { padding: 40px 20px; }
 }
+@media (min-width: 992px) { .split-row--whole .split-row__text { display: flex; flex-direction: column; justify-content: center; align-items: flex-start; } }

@@ -18,9 +18,9 @@ export default function Home() {
     <>
       <Hero data={heroes.home} />
       <main id="content">
+        <LivingBuilding />
         <VibeIntro />
         <Upcoming />
-        <LivingBuilding />
         <PhotoRiver set="best" title="This is what it looks like" text="Eleven years of nights at Z. Tap any photo to see where and when." />
         <section className="section section--grey" id="con_zexplore">
           <div className="container text-center">

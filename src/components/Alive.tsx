@@ -66,7 +66,7 @@ export function PhotoRiver({ set, rows = 2, title, text, start = 0 }: { set: Set
     <section ref={ref} className={`al-river${on && seen ? " is-moving" : ""}`} aria-label={title ?? "Photos from Z"}>
       {title && <div className="container al-river__head"><h2>{title}</h2>{text && <p>{text}</p>}</div>}
       {lanes.map((lane, r) => (
-        <div key={r} className={`al-lane${r % 2 ? " al-lane--back" : ""}`}>
+        <div key={r} className={`al-lane${set === "beds" || set === "food" ? " al-lane--tall" : ""}${r % 2 ? " al-lane--back" : ""}`}>
           <div className="al-lane__track" style={{ animationDuration: `${lane.length * 6}s` }}>
             {[0, 1].map((copy) => (
               <ul key={copy} aria-hidden={copy === 1 || undefined}>
@@ -109,7 +109,8 @@ function Frame({ id, sharp, onPick }: { id: number; sharp?: boolean; onPick?: bo
   );
 }
 
-export function Flick({ ids, every = 3200, delay = 0 }: { ids: number[]; every?: number; delay?: number }) {
+/** `whole`: 4:5 frame for the poster-style photos, so nothing is cropped. */
+export function Flick({ ids, every = 3200, delay = 0, whole }: { ids: number[]; every?: number; delay?: number; whole?: boolean }) {
   const on = useMotion();
   const [ref, seen] = useOnScreen<HTMLSpanElement>("0px");
   const [i, setI] = useState(0);
@@ -120,7 +121,7 @@ export function Flick({ ids, every = 3200, delay = 0 }: { ids: number[]; every?:
     return () => { window.clearTimeout(t); window.clearInterval(iv); };
   }, [on, seen, every, delay]);
   const id = ids[i % ids.length];
-  return <span ref={ref} className="al-flick"><Frame id={id} sharp /></span>;
+  return <span ref={ref} className={whole ? "al-flick al-flick--whole" : "al-flick"}><Frame id={id} sharp /></span>;
 }
 
 /* ── Wall: a mosaic where one photo at a time turns into another ── */
@@ -163,7 +164,7 @@ export function PhotoWall({ set, title, text, children, light, start = 0 }: { se
 const floors = [
   { id: "sundeck", name: "Sundeck", line: "The highest seat in Poblacion.", text: "Coffee and quiet in the morning. DJs, the flags of the world and the whole skyline at night.", to: "/eat-and-drink/#sundeck", link: "Go up to the Sundeck", ids: [501, 505, 504, 502], shape: ["225,190 420,20 760,15 1010,75 1095,75 1095,385 835,445 560,325 225,300"] },
   { id: "roof-deck", name: "Roof Deck", line: "Where strangers become friends.", text: "The original hangout, under the white shades since 2015. Sunset Sessions start at 6PM every day.", to: "/eat-and-drink/#roof-deck", link: "See the Roof Deck", ids: [507, 107, 86, 132], shape: ["355,460 560,325 830,450 830,665 655,715 385,605", "1075,330 1325,440 1240,590 1075,625"] },
-  { id: "rooms", name: "Rooms", line: "Good beds only.", text: "Five floors of dorms and private rooms. Musicians, dancers, sleepers, yogis, and one well-read carabao.", to: "/rooms-and-services/", link: "Find your bed", ids: [540, 544, 512, 543, 542], shape: ["485,630 655,715 1262,590 1262,1395 655,1535 485,1480"] },
+  { id: "rooms", name: "Rooms", line: "Good beds only.", text: "Five floors of dorms and private rooms. Musicians, dancers, sleepers, yogis, and one well-read carabao.", to: "/rooms-and-services/", link: "Find your bed", ids: [540, 543, 542], pair: [544, 541], shape: ["485,630 655,715 1262,590 1262,1395 655,1535 485,1480"] },
   { id: "salakot", name: "Salakot", line: "New on the ground floor.", text: "A streetside resto-bar with good food, a full bar and Philippine folklore on the walls.", to: "/eat-and-drink/#salakot", link: "Pull up a chair", ids: [520, 521, 503, 510], shape: ["975,1455 1250,1392 1310,1500 1310,1650 1060,1750 975,1660"] },
   { id: "street", name: "The street", line: "When the roof got full, we closed it.", text: "Drummers, barbecue, costumes, and the whole world held up by the crowd. That’s Z Street.", to: "/z-street/", link: "Walk down Z Street", ids: [158, 422, 385, 160], shape: ["0,1560 240,1590 520,1690 640,1800 850,1700 1060,1755 1310,1640 1664,1530 1664,2080 0,2080"] },
 ];
@@ -237,7 +238,7 @@ export function LivingBuilding() {
           <div className="al-floor" key={f.id}>
             <h3>{f.line}</h3>
             <p>{f.text}</p>
-            <Flick ids={f.ids} every={2400} />
+            {"pair" in f && f.pair ? <div className="al-pair"><Flick ids={f.ids} every={3600} whole /><Flick ids={f.pair} every={3600} delay={1800} whole /></div> : <Flick ids={f.ids} every={2400} />}
             <Link className="vb-btn al-floor__link" to={f.to}>{f.link}</Link>
           </div>
         </div>

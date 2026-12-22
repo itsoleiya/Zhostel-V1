@@ -11,7 +11,7 @@ export function SplitRow({
   images, imageSide = "left", label, children, tall = false,
 }: { images: Img[]; imageSide?: "left" | "right"; label: string; children: ReactNode; tall?: boolean }) {
   return (
-    <div className={`split-row split-row--img-${imageSide}${tall ? " split-row--tall" : ""}`}>
+    <div className={`split-row split-row--img-${imageSide}${tall ? " split-row--tall" : ""}${images.some((i) => i.whole) ? " split-row--whole" : ""}`}>
       <div className="split-row__media">
         <Carousel items={images} label={label} render={(img, i) => <PhotoSlide img={img} eager={i === 0 && false} />} />
       </div>

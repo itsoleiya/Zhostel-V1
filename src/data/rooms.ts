@@ -23,7 +23,7 @@ export const mixedDorms: Room[] = [
     publishedPrice: ["PHP 1350", "/ bed with breakfast"],
     priceNote: "*Price may vary",
     images: [
-      { src: "/z/room-4-bed-1600.webp", alt: "4-bed dorm with grey-green bunks, reading lamps and a chalkboard that asks what is on your mind" },
+      { src: "/z/room-4-bed-full.webp", alt: "4-bed dorm with grey-green bunks, reading lamps and a chalkboard that asks what is on your mind", whole: true },
       img("2019/02/Z-Hostel-Rooms-Q1-2019-35-1000x666.jpg", "4-bed mixed dorm"),
       img("2019/03/Z-Hostel-Rooms-Q1-2019-36-1000x665.jpg", "4-bed dorm bunks"),
       img("2019/02/Copy-of-Z-Hostel-Rooms-Q1-2019-39-1000x665.jpg", "4-bed dorm detail"),
@@ -39,7 +39,7 @@ export const mixedDorms: Room[] = [
     publishedPrice: ["PHP 1300 /", "bed with breakfast"],
     priceNote: "*Price may vary",
     images: [
-      { src: "/z/room-6-bed-1600.webp", alt: "6-bed dorm with black bunks and an Express Yourself chalkboard" },
+      { src: "/z/room-6-bed-full.webp", alt: "6-bed dorm with black bunks and an Express Yourself chalkboard", whole: true },
       img("2019/02/Z-Hostel-Rooms-Q1-2019-25-1000x665.jpg", "6-bed mixed dorm"),
       img("2019/02/Z-Hostel-Rooms-Q1-2019-27-1000x665.jpg", "6-bed dorm bunks"),
       img("2019/02/Z-Hostel-Rooms-Q1-2019-28-1000x665.jpg", "6-bed dorm view"),
@@ -59,7 +59,7 @@ export const mixedDorms: Room[] = [
     publishedPrice: ["PHP 1250", "/ bed with breakfast"],
     priceNote: "*Price may vary",
     images: [
-      { src: "/z/room-8-bed-1600.webp", alt: "8-bed dorm with black bunks, wooden ladders and reading lamps" },
+      { src: "/z/room-8-bed-full.webp", alt: "8-bed dorm with black bunks, wooden ladders and reading lamps", whole: true },
       img("2019/02/Z-Hostel-Rooms-Q1-2019-55-1000x666.jpg", "8-bed mixed dorm"),
       img("2019/02/Z-Hostel-Rooms-Q1-2019-52-1000x665.jpg", "8-bed dorm bunks"),
       img("2019/02/Z-Hostel-Rooms-Q1-2019-57-1000x665.jpg", "8-bed dorm view"),
@@ -99,7 +99,7 @@ export const privateRooms: Room[] = [
     publishedPrice: ["PHP 3000"],
     priceNote: "*Price may vary",
     images: [
-      { src: "/z/room-private-queen-1600.webp", alt: "Private room with a queen bed, reading lamps and a wide window" },
+      { src: "/z/room-private-queen-full.webp", alt: "Private room with a queen bed, reading lamps and a wide window", whole: true },
       img("2019/02/ZHostel-Interiors-24-A-1000x665.jpg", "Private room queen bed"),
       img("2019/02/ZHostel-Interiors-23-1000x691.jpg", "Private room"),
       img("2019/02/ZHostel-Interiors-22-1000x1502.jpg", "Private room bathroom"),
@@ -120,7 +120,7 @@ export const privateRooms: Room[] = [
     publishedPrice: ["PHP 3000"],
     priceNote: "*Price may vary",
     images: [
-      { src: "/z/room-private-bunk-1600.webp", alt: "Private room with a bunk bed and reading lamps" },
+      { src: "/z/room-private-bunk-full.webp", alt: "Private room with a bunk bed and reading lamps", whole: true },
       img("2019/02/ZHostel-Interiors-4-A-1000x665.jpg", "Private bunk bed room"),
       img("2019/02/ZHostel-Interiors-3-1000x665.jpg", "Private bunk room interior"),
       img("2019/03/ZHostel-Interiors-2-A-1000x665.jpg", "Private bunk room"),

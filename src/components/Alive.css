@@ -54,6 +54,11 @@
 .al-build { background: #0c0d10; color: #fff; padding: 44px 0; }
 .al-build h2 { font-size: clamp(32px, 3.7vw, 50px); }
 .al-build .al-flick { aspect-ratio: 16 / 9; }
+.al-pair { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+.al-build .al-flick--whole { aspect-ratio: 4 / 5; }
+.al-flick--whole img { object-fit: contain; }
+.al-flick--whole .al-cap { display: none; } /* these photos carry their own titles */
+.al-lane--tall img { height: clamp(340px, 34vw, 480px); }
 .al-build__grid { display: grid; grid-template-columns: minmax(0, 11fr) minmax(0, 9fr); gap: 56px; align-items: center; }
 .al-build__art { max-width: calc((100vh - 210px) * .8); justify-self: center; width: 100%; }
 .al-build svg { display: block; width: 100%; height: auto; }

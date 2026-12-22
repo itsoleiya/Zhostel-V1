@@ -10,7 +10,7 @@ export function PhotoSlide({ img, eager = false }: { img: Img; eager?: boolean }
         alt={img.alt}
         loading={eager ? "eager" : "lazy"}
         decoding="async"
-        style={{ width: "100%", height: "100%", objectFit: "cover", display: "block" }}
+        style={{ width: "100%", height: "100%", objectFit: img.whole ? "contain" : "cover", display: "block" }}
       />
       {img.caption && <div className="photo-slide__caption" aria-hidden="true">{img.caption}</div>}
     </div>

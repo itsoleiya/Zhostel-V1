@@ -7,6 +7,8 @@
 export type AssetPath = string;
 
 export interface Img {
+  /** Poster-style photo: always shown in full, never cropped. */
+  whole?: boolean;
   src: AssetPath;
   alt: string;
   /** Vertical caption shown on carousel slides, as on the original. */
