@@ -10,7 +10,7 @@ export const mixedDormsIntro = {
 };
 
 const sinkNote =
-  "*The 6-bed and 8-bed dorm rooms also have a built-in sink inside the room for a quick fix-up without having to wait forever for the shower room.";
+  "*There is a built-in sink inside the room for a quick fix-up without having to wait forever for the shower room.";
 
 /** Prices are the published "from" rates on zhostel.com; the site marks them "*Price may vary". */
 export const mixedDorms: Room[] = [
@@ -19,7 +19,7 @@ export const mixedDorms: Room[] = [
     name: "4 Bed",
     tagline: "Stylish 4 bed dorms!",
     description: ["Perfect for those who want a good mix of privacy and sociability"],
-    notes: ["*Room Size: 15 sqm."],
+    notes: [sinkNote, "*Room Size: 15 sqm."],
     publishedPrice: ["PHP 1350", "/ bed with breakfast"],
     priceNote: "*Price may vary",
     images: [
