@@ -13,7 +13,7 @@ import "./InquiryWizard.css";
 const BANNER_IMG = "/events/packages/salakot-banner.webp";
 const BANNER_IMG_SMALL = "/events/packages/salakot-banner-960.webp";
 // December banner (Salakot Web Assets): building on the right, text on the left as real HTML text.
-// Images (xmas-hero-1920/2880/mobile.webp) are set in EventPackages.css (.ep-xmas__art).
+// Images (xmas-art-2048/mobile.webp) are set in EventPackages.css (.ep-xmas__art).
 
 export default function EventPackages() {
   // Christmas title + link preview (README). Year-round values return in the January publish:
@@ -22,7 +22,7 @@ export default function EventPackages() {
     title: "Christmas Party Venue in Poblacion, Makati | Salakot at Z Hostel",
     path: "/event-packages/",
     description: "New streetside resto-bar at Z Hostel. Private parties for 30–60 guests from ₱30,000, fully consumable. No venue fee.",
-    image: "https://zhostel.com/events/packages/og-share-1200x630.jpg",
+    image: "https://zhostel.com/events/packages/og-christmas-art-1200x630.jpg",
   });
 
   const formRef = useRef<HTMLElement>(null);
@@ -92,7 +92,7 @@ export default function EventPackages() {
               {spaces.map((s) => (
                 <li key={s.id} className="ep-space">
                   {s.id === "salakot" && xmas
-                    ? <img src={xmasBanner.cardImage} alt={xmasBanner.cardAlt} loading="lazy" width={960} height={720} style={{ objectPosition: "50% 15%" }} />
+                    ? <img src={xmasBanner.cardImage} alt={xmasBanner.cardAlt} loading="lazy" width={1024} height={768} style={{ objectPosition: "50% 40%" }} />
                     : <img src={s.image} alt={`${s.name} at Z Hostel`} loading="lazy" width={800} height={533} />}
                   <div className="ep-space__body">
                     {s.tag && <span className="ep-tag">{s.tag}</span>}

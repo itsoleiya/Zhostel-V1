@@ -106,12 +106,13 @@
 @font-face { font-family: "Maragsa Display"; font-weight: 400; font-display: swap; src: url(/events/packages/fonts/maragsa-display.woff2) format("woff2"); }
 @font-face { font-family: "Poster DIN"; font-weight: 400; font-display: swap; src: url(/events/packages/fonts/D-DINExp.woff2) format("woff2"); }
 /* December banner (Salakot Web Assets / README for IT). Copy is real HTML text over a "notext" image. */
-.ep-xmas { position: relative; background: #12050a; color: #fff; overflow: hidden; isolation: isolate;
+.ep-xmas { position: relative; background: #0b0b0c; color: #fff; overflow: hidden; isolation: isolate;
   height: min(56.25vw, 100vh); min-height: 600px; display: flex; align-items: center; }
-.ep-xmas__art { position: absolute; inset: 0; z-index: -1; background-color: #12050a;
-  background-image: linear-gradient(90deg, rgba(18,5,10,.55) 0%, rgba(18,5,10,0) 48%), url(/events/packages/xmas-hero-1920.webp);
-  background-image: linear-gradient(90deg, rgba(18,5,10,.55) 0%, rgba(18,5,10,0) 48%), image-set(url(/events/packages/xmas-hero-1920.webp) 1x, url(/events/packages/xmas-hero-2880.webp) 2x);
-  background-size: cover; background-position: 70% 100%; background-repeat: no-repeat; }
+/* Painted art sits below the menu bar, at full height on the right, and fades into black on its left and top edges. */
+.ep-xmas__art { position: absolute; inset: 74px 0 0; z-index: -1; background-color: #0b0b0c;
+  background-image: linear-gradient(90deg, #0b0b0c 0%, rgba(11,11,12,.8) 26%, rgba(11,11,12,0) 44%), linear-gradient(180deg, #0b0b0c 0%, rgba(11,11,12,0) 5%), url(/events/packages/xmas-art-2048.webp);
+  background-size: auto 100%, auto 100%, auto 100%; background-size: calc((min(56.25vw, max(100vh, 600px)) - 74px) * 16 / 9) 100%;
+  background-position: 100% 100%; background-repeat: no-repeat; }
 .ep-xmas__inner { position: relative; width: 100%; max-width: none; padding: 90px 30px 40px 150px; }
 .ep-xmas__top, .ep-xmas__more { max-width: min(600px, 36vw); }
 .ep-xmas h1 { font: 400 clamp(40px, 4.6vw, 76px)/.98 "Maragsa Display", var(--font-display); letter-spacing: 0; text-transform: uppercase; color: #fff; margin: 0; }
@@ -129,8 +130,8 @@
   .ep-xmas { height: auto; min-height: 0; display: flex; flex-direction: column; align-items: stretch; }
   .ep-xmas__inner { display: contents; }
   .ep-xmas__top { order: 1; position: relative; z-index: 1; max-width: none; padding: 104px 16px 0; }
-  .ep-xmas__art { order: 2; position: relative; inset: auto; z-index: 0; width: 100%; aspect-ratio: 1080 / 1350; margin-top: -25vw;
-    background-image: url(/events/packages/xmas-hero-mobile.webp); background-position: 50% 100%; }
+  .ep-xmas__art { order: 2; position: relative; inset: auto; z-index: 0; width: 100%; aspect-ratio: 1080 / 1350; margin-top: -6vw;
+    background-image: linear-gradient(180deg, #0b0b0c 0%, rgba(11,11,12,0) 7%), url(/events/packages/xmas-art-mobile.webp); background-size: cover; background-position: 50% 100%; }
   .ep-xmas__more { order: 3; max-width: none; margin: 0; padding: 4px 16px 40px; }
   .ep-xmas h1 { font-size: 38px; }
   .ep-xmas__sub { font-size: 21px; }
@@ -142,5 +143,5 @@
   .ep-xmas__top { order: 1; max-width: 640px; padding: 120px 40px 0 150px; }
   .ep-xmas__more { order: 2; max-width: 640px; margin: 0; padding: 24px 40px 8px 150px; }
   .ep-xmas__art { order: 3; position: relative; inset: auto; z-index: 0; width: 100%; aspect-ratio: 16 / 9;
-    background-image: url(/events/packages/xmas-hero-1920.webp); background-position: 70% 100%; }
+    background-image: linear-gradient(180deg, #0b0b0c 0%, rgba(11,11,12,0) 6%), url(/events/packages/xmas-art-2048.webp); background-size: cover; background-position: 70% 100%; }
 }

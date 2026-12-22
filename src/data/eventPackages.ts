@@ -140,9 +140,9 @@ export const xmasBanner = {
   offer: (from: number) => `Parties from ${peso(from)}, fully consumable`,
   details: "30–60 guests. 4 hours. No venue fee.",
   button: "Book your date",
-  alt: "Illustration of Z Hostel in Poblacion at night, decorated for Christmas, with the new Salakot resto-bar glowing on the ground floor",
-  cardImage: "/events/packages/salakot-card-xmas.webp",
-  cardAlt: "Salakot, the streetside resto-bar on the ground floor of Z Hostel, decorated for Christmas",
+  alt: "Painting of Z Hostel in Poblacion on Christmas night: a giant lit parol behind the roof deck, carollers and friends on the street, and Salakot glowing on the ground floor",
+  cardImage: "/events/packages/salakot-card-xmas-art.webp",
+  cardAlt: "Painting of friends toasting at Salakot, the streetside resto-bar on the ground floor of Z Hostel, decorated for Christmas",
 };
 
 export const bannerText = (from: number) =>
