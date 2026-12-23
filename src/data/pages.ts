@@ -131,7 +131,7 @@ export const roomServices: Amenity[] = homeAmenities.filter(
 
 export const homeCtas = {
   manila: { title: "Don't Skip Manila", image: `${U}/2019/07/35479224_10212084324679774_5359697771806851072_n-1400x934.jpg`, button: "Click Here", url: "/events-and-activities/" },
-  gettingThere: { title: "Getting There", image: `${U}/2018/09/facade2-1400x933.png`, button: "Print PDF", url: site.directionsPdf },
+  gettingThere: { title: "Getting There", image: "/vibes/archive/2022-509.webp", focus: "62% 9%", button: "Print PDF", url: site.directionsPdf },
   instagram: { title: "@zhostelph", image: `${U}/2018/08/hey_resize-1400x934.jpg` },
 };
 

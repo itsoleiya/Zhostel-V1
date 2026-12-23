@@ -11,12 +11,12 @@ import { DarkPanelSlide } from "./Split";
 import "./Sections.css";
 
 /** Full-width photo band with title and a yellow outline button (#cta_manila, #cta_getting_there). */
-export function PhotoCta({ title, image, button, url, external, dots = true, fixed = true, children }: {
-  title: string; image: string; button?: string; url?: string; external?: boolean; dots?: boolean; fixed?: boolean; children?: React.ReactNode;
+export function PhotoCta({ title, image, button, url, external, dots = true, fixed = true, focus, children }: {
+  title: string; image: string; button?: string; url?: string; external?: boolean; dots?: boolean; fixed?: boolean; /** background-position; also darkens the photo a little so the title reads */ focus?: string; children?: React.ReactNode;
 }) {
   const isFile = url?.endsWith(".pdf");
   return (
-    <section className={`section section--photo${fixed ? " section--fixed" : ""} on-dark`} style={{ backgroundImage: `url(${assetUrl(image)})` }}>
+    <section className={`section section--photo${fixed ? " section--fixed" : ""} on-dark`} style={{ backgroundImage: `${focus ? "linear-gradient(rgba(0,0,0,.42), rgba(0,0,0,.42)), " : ""}url(${assetUrl(image)})`, backgroundPosition: focus }}>
       {dots && <div className="overlay overlay--dots" style={{ opacity: 0.5 }} />}
       <div className="container text-center">
         <SectionTitle tight>{title}</SectionTitle>
