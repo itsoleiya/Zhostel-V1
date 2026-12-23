@@ -153,3 +153,6 @@ on conflict (email) do nothing;
 
 -- 2026-12-18: Front office added (to check website bookings).
 insert into public.reservation_admins (email) values ('fo@zhostel.com') on conflict (email) do nothing;
+
+-- 2026-12-23: Accounting added.
+insert into public.reservation_admins (email) values ('accounting.manager@zhostel.com'), ('accounting.supervisor@virginbeachresort.com') on conflict (email) do nothing;
