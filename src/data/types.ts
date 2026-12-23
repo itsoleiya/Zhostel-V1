@@ -110,8 +110,10 @@ export interface UpcomingEvent {
   description: string;
   image: string;               // full URL of the source picture
   imageAlt: string;
-  /** With posters, an event that is the only one coming up gets the wide layout: details beside the posters. */
-  posters?: { src: string; full: string; alt: string }[];
+  /** With ticket options, an event that is the only one coming up gets the wide layout: shared details once, then one photo panel per option. */
+  options?: { name: string; price: string; line: string; photo: string; alt: string; url: string }[];
+  /** What every ticket includes. */
+  included?: string[];
   primary: { label: string; url: string };
   secondary: { label: string; url: string };
 }

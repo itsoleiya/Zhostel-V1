@@ -1,4 +1,4 @@
-import { PhotoRiver } from "../components/Alive";
+import { PhotoRiver, zoom } from "../components/Alive";
 import { useEffect, useRef, useState } from "react";
 import { Link } from "react-router-dom";
 import { nye, type NyeVenue } from "../data/nye";
@@ -86,10 +86,9 @@ export default function NewYearsEve() {
           <div className="nye-venues">
             {nye.venues.map((v) => (
               <article key={v.id} className="nye-venue">
-                <a className="nye-venue__img" href={v.posterFull} target="_blank" rel="noopener noreferrer">
-                  <img data-zoom={v.posterFull} src={v.poster} width={720} height={900} alt={v.alt} loading="lazy" />
-                  <span className="sr-only"> (view the full poster)</span>
-                </a>
+                <div className="nye-venue__img zoomable">
+                  <img {...zoom} src={v.photo} width={1000} height={667} alt={v.photoAlt} loading="lazy" />
+                </div>
                 <div className="nye-venue__body">
                   <h3>{v.name}</h3>
                   <p className="nye-price"><span>PHP</span> <b>{v.price.toLocaleString("en-PH")}</b> <span>per pax</span></p>

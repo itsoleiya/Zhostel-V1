@@ -62,28 +62,38 @@ export default function Upcoming({ id = "coming-up" }: { id?: string }) {
   if (live.length === 0) return null;
   const [only] = live;
 
-  if (live.length === 1 && only.posters) {
+  if (live.length === 1 && only.options) {
     return (
       <section className="upc upc--feature" id={id} aria-labelledby={`${id}-title`}>
-        <div className="container upc-feature">
-          <div>
-            <p className="upc-kicker">{upcomingSection.kicker}</p>
-            <h2 className="upc-card__title" id={`${id}-title`}>{only.title}</h2>
-            <p className="upc-date">{only.dateText}</p>
-            <p className="upc-venue">{only.venue}</p>
-            <Countdown event={only} now={now} />
-            <p className="upc-desc">{only.description}</p>
-            <div className="upc-actions">
-              <Btn href={only.primary.url} kind="primary">{only.primary.label}</Btn>
-              <Btn href={only.secondary.url} kind="ghost">{only.secondary.label}</Btn>
+        <div className="container">
+          <header className="upc-head">
+            <div>
+              <p className="upc-kicker">{upcomingSection.kicker}</p>
+              <h2 className="upc-card__title" id={`${id}-title`}>{only.title}</h2>
             </div>
-          </div>
-          <ul className="upc-posters">
-            {only.posters.map((p) => (
-              <li key={p.src}><img {...zoom} data-zoom={assetUrl(p.full)} src={assetUrl(p.src)} width={720} height={900} alt={p.alt} decoding="async" /></li>
+            <div className="upc-head__when">
+              <p className="upc-date">{only.dateText}</p>
+              <p className="upc-venue">{only.venue}</p>
+              <Countdown event={only} now={now} />
+            </div>
+          </header>
+          <ul className="upc-options">
+            {only.options.map((o) => (
+              <li key={o.name}>
+                <img {...zoom} src={assetUrl(o.photo)} width={1000} height={667} alt={o.alt} decoding="async" />
+                <div className="upc-option__row">
+                  <h3>{o.name}</h3>
+                  <p className="upc-option__price"><b>{o.price}</b> per person</p>
+                </div>
+                <p className="upc-option__line">{o.line}</p>
+                <Btn href={o.url} kind="primary">Reserve the {o.name}</Btn>
+              </li>
             ))}
-            <li className="upc-posters__hint">Tap a poster to see it in full.</li>
           </ul>
+          <div className="upc-both">
+            <p><b>Included on both decks:</b> {only.included?.join(" · ")}. Dress code: white.</p>
+            <a href={only.secondary.url} target="_blank" rel="noopener noreferrer">{only.secondary.label}<span className="sr-only"> (book a room, opens in a new tab)</span></a>
+          </div>
         </div>
       </section>
     );

@@ -68,7 +68,7 @@
 
 /* Venue cards */
 .nye-venues { display: grid; grid-template-columns: 1fr 1fr; gap: 28px; }
-.nye-venue { display: grid; grid-template-columns: 200px 1fr; gap: 24px; align-items: center; border: 1px solid var(--nye-line); padding: 18px; background: var(--nye-panel); }
+.nye-venue { display: grid; grid-template-columns: 1fr; gap: 20px; align-content: start; border: 1px solid var(--nye-line); padding: 18px; background: var(--nye-panel); }
 .nye-venue__img img { display: block; width: 100%; height: auto; }
 .nye-venue h3 { font-size: 44px; line-height: 1; margin-bottom: 12px; }
 .nye-price { display: inline-flex; align-items: baseline; gap: 8px; border: 2px solid #fff; border-radius: 10px; padding: 4px 14px 6px; margin: 0 0 12px; font-family: var(--nye-serif); }
@@ -174,7 +174,7 @@
 }
 @media (max-width: 560px) {
   .nye-sec > .container { padding-top: 52px; padding-bottom: 52px; }
-  .nye-venue { grid-template-columns: 110px 1fr; gap: 14px; padding: 12px; }
+  .nye-venue { gap: 14px; padding: 12px; }
   .nye-venue h3 { font-size: 34px; }
   .nye-price b { font-size: 32px; }
   .nye-price span { font-size: 14px; }
