@@ -1,16 +1,17 @@
 <!doctype html>
 <html lang="en-US">
   <head>
-    <!-- Google tag (gtag.js) -->
-    <script async src="https://www.googletagmanager.com/gtag/js?id=G-JG8RYR79D1"></script>
+    <meta charset="UTF-8" />
+    <!-- Google tag (gtag.js): loads on the real site only, so previews, local copies and staff dashboards are not counted. -->
     <script>
       window.dataLayer = window.dataLayer || [];
       function gtag(){dataLayer.push(arguments);}
-      gtag('js', new Date());
-
-      gtag('config', 'G-JG8RYR79D1');
+      if (/^(www\.)?zhostel\.com$/.test(location.hostname) && !/\/admin\/?$/.test(location.pathname)) {
+        gtag('js', new Date());
+        gtag('config', 'G-JG8RYR79D1');
+        (function (s) { s.async = true; s.src = 'https://www.googletagmanager.com/gtag/js?id=G-JG8RYR79D1'; document.head.appendChild(s); })(document.createElement('script'));
+      }
     </script>
-    <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1, minimum-scale=1, maximum-scale=5, user-scalable=yes" />
     <title>Z Hostel</title>
     <meta property="og:site_name" content="Z Hostel" />

@@ -5,6 +5,7 @@ import Announcement from "../components/Announcement";
 import Footer from "../components/Footer";
 import { Lightbox, StreetParty } from "../components/Alive";
 import { BackToTop, BookFloat } from "../components/Chrome";
+import { trackLinks } from "../utils/track";
 
 /** Shared chrome for every page. Handles scroll position on navigation and #hash targets. */
 export default function SiteLayout() {
@@ -18,6 +19,11 @@ export default function SiteLayout() {
       window.scrollTo(0, 0);
     }
   }, [pathname, hash]);
+
+  useEffect(() => {
+    document.addEventListener("click", trackLinks);
+    return () => document.removeEventListener("click", trackLinks);
+  }, []);
 
   return (
     <>

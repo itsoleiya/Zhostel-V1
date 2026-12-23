@@ -1,3 +1,4 @@
+import { track } from "../utils/track";
 import { PhotoRiver, zoom } from "../components/Alive";
 import { useEffect, useRef, useState } from "react";
 import { Link } from "react-router-dom";
@@ -190,6 +191,7 @@ function ReserveForm({ venue, setVenue, soldOut }: { venue: string; setVenue: (v
       setError(msg); return;
     }
     sb.functions.invoke("reservation-notify", { body: { id } }).catch(() => {});
+    track("nye_reservation_request", { deck: sel.name, guests, value: sel.price * guests, currency: "PHP" });
     setDone({ v: sel, guests });
   }
 

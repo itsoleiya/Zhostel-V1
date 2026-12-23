@@ -1,3 +1,4 @@
+import { track } from "../utils/track";
 import { useEffect, useRef, useState, type FormEvent } from "react";
 import {
   ADDITIONAL_GUEST_RATE, MENU_MIN_PAX, formEventTypes, formFood, formSpaces, isChristmasSeason,
@@ -82,6 +83,7 @@ export default function InquiryWizard({ preset, image }: { preset: Preset; image
     });
     if (error) { setStatus({ kind: "error", msg: error.message && error.message.length < 160 ? error.message : "Something went wrong. Please try again." }); return; }
     sb.functions.invoke("inquiry-notify", { body: { id } }).catch(() => {});
+    track("event_inquiry", { event_type: f.event, space: spaceLabel, guests: f.guests });
     setStatus({ kind: "sent", msg: f.name.trim().split(/\s+/)[0] });
     setF(EMPTY); setStep(1);
   }

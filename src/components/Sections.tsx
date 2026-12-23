@@ -1,3 +1,4 @@
+import { track } from "../utils/track";
 import { useState, type FormEvent } from "react";
 import { site } from "../data/site";
 import type { Amenity, Review, Venue } from "../data/types";
@@ -171,6 +172,7 @@ export function ContactForm() {
         if (!res.ok) throw new Error(`The server answered ${res.status}.`);
       }
       setState({ status: "sent", via: "endpoint" });
+      track("contact_message", { subject: data.subject });
       form.reset();
     } catch (err) {
       setState({ status: "error", message: err instanceof Error ? err.message : "The message could not be sent." });

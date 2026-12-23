@@ -1,3 +1,4 @@
+import { track } from "../utils/track";
 import { PhotoRiver } from "../components/Alive";
 import { useRef, useState, type FormEvent } from "react";
 import Hero from "../components/Hero";
@@ -79,6 +80,7 @@ export default function Careers() {
       if (error) throw new Error(error.message && error.message.length < 160 ? error.message : "Something went wrong. Please try again.");
       // Email HR in the background; the application is already saved even if this fails.
       sb.functions.invoke("careers-notify", { body: { id } }).catch(() => {});
+      track("job_application", { position: f.position });
       setStatus({ kind: "sent", name: f.name.trim().split(/\s+/)[0] });
       setF({ position: "", name: "", email: "", phone: "", message: "", consent: false });
       setFile(null);
