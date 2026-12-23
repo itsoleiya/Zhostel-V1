@@ -156,3 +156,5 @@ insert into public.reservation_admins (email) values ('fo@zhostel.com') on confl
 
 -- 2026-12-23: Accounting added.
 insert into public.reservation_admins (email) values ('accounting.manager@zhostel.com'), ('accounting.supervisor@virginbeachresort.com') on conflict (email) do nothing;
+
+-- 2026-12-23: email now required on website requests (event_reservation_submit checks a valid email).

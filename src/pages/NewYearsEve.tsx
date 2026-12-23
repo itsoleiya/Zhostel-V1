@@ -176,6 +176,7 @@ function ReserveForm({ venue, setVenue, soldOut }: { venue: string; setVenue: (v
     if (!sel) { setError("Please choose the Sundeck or the Roofdeck."); return; }
     if (name.trim().length < 2) { setError("Please enter your full name."); return; }
     if (mobile.replace(/\D/g, "").length < 10) { setError("Please enter a valid mobile number, e.g. 0917 123 4567."); return; }
+    if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email.trim())) { setError("Please enter a valid email address."); return; }
     setBusy(true);
     const sb = supabase();
     const { data: id, error } = await sb.rpc("event_reservation_submit", {
@@ -236,8 +237,8 @@ function ReserveForm({ venue, setVenue, soldOut }: { venue: string; setVenue: (v
           <input id="nye-mobile" type="tel" autoComplete="tel" inputMode="tel" placeholder="0917 123 4567" value={mobile} onChange={(e) => setMobile(e.target.value)} maxLength={30} required />
         </div>
         <div>
-          <label htmlFor="nye-email">Email <span className="nye-opt">(optional)</span></label>
-          <input id="nye-email" type="email" autoComplete="email" value={email} onChange={(e) => setEmail(e.target.value)} maxLength={200} />
+          <label htmlFor="nye-email">Email</label>
+          <input id="nye-email" type="email" autoComplete="email" value={email} onChange={(e) => setEmail(e.target.value)} maxLength={200} required />
         </div>
       </div>
       <div className="nye-row">
