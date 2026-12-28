@@ -144,9 +144,19 @@ values ('nye-2026', 'New Year''s Eve White Party', '2026-12-31', '2026-12-31 18:
 on conflict (id) do update set title = excluded.title, event_date = excluded.event_date, closes_at = excluded.closes_at;
 insert into public.reservation_venues (event_id, venue_id, label, price, capacity, sort) values
   ('nye-2026', 'sundeck', 'Sundeck', 1500, 60, 1),
-  ('nye-2026', 'roofdeck', 'Roofdeck', 1000, 150, 2)
+  ('nye-2026', 'roofdeck', 'Roofdeck', 1000, 100, 2)
 on conflict (event_id, venue_id) do update set label = excluded.label, price = excluded.price, capacity = excluded.capacity, sort = excluded.sort;
 
 insert into public.reservation_admins (email) values
   ('reservations@zhostel.com'), ('it@virginbeachresort.com'), ('sales.manager@zhostel.com'), ('marketing@virginbeachresort.com')
 on conflict (email) do nothing;
+
+-- 2026-12-18: Front office added (to check website bookings).
+insert into public.reservation_admins (email) values ('fo@zhostel.com') on conflict (email) do nothing;
+
+-- 2026-12-23: Accounting added.
+insert into public.reservation_admins (email) values ('accounting.manager@zhostel.com'), ('accounting.supervisor@virginbeachresort.com') on conflict (email) do nothing;
+
+-- 2026-12-23: email now required on website requests (event_reservation_submit checks a valid email).
+
+-- 2026-12-28: Roofdeck capacity lowered from 150 to 100 (applied to live DB; no reservations changed).
