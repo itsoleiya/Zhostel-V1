@@ -36,8 +36,8 @@ export const nye = {
       alt: "New Year's Eve White Party at the Sundeck poster, PHP 1,500 per pax",
     },
     {
-      id: "roofdeck", name: "Roofdeck", price: 1000, capacity: 150,
-      line: "Roofdeck A and B together, up to 150 guests.",
+      id: "roofdeck", name: "Roofdeck", price: 1000, capacity: 100,
+      line: "Roofdeck A and B together, up to 100 guests.",
       extra: "",
       poster: `${IMG}/poster-roofdeck-720.webp`, posterFull: `${IMG}/nye-white-party-roofdeck.jpg`,
       alt: "New Year's Eve White Party at the Roofdeck poster, PHP 1,000 per pax",
