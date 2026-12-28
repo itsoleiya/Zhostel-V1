@@ -55,10 +55,25 @@ function Btn({ href, kind, children }: { href: string; kind: "primary" | "ghost"
   );
 }
 
+/** Options that are fully paid, from the same live count the reservation page uses. */
+function useSoldOut(eventId?: string) {
+  const [full, setFull] = useState<string[]>([]);
+  useEffect(() => {
+    if (!eventId) return;
+    let on = true;
+    import("../lib/supabase").then(({ supabase }) => supabase().rpc("event_reservation_seats", { p_event_id: eventId })).then(({ data }) => {
+      if (on) setFull(((data as { venue_id: string; capacity: number; paid: number }[] | null) ?? []).filter((r) => r.paid >= r.capacity).map((r) => r.venue_id));
+    }).catch(() => {});
+    return () => { on = false; };
+  }, [eventId]);
+  return full;
+}
+
 /** "Coming up" event cards with live countdowns. One event = one centered card; two or more = two columns. */
 export default function Upcoming({ id = "coming-up" }: { id?: string }) {
   const now = useNow();
   const live = upcomingEvents.filter((e) => now < Date.parse(e.endsAt));
+  const full = useSoldOut(live.length === 1 ? live[0].reservationsId : undefined);
   if (live.length === 0) return null;
   const [only] = live;
 
@@ -86,7 +101,7 @@ export default function Upcoming({ id = "coming-up" }: { id?: string }) {
                   <p className="upc-option__price"><b>{o.price}</b> per person</p>
                 </div>
                 <p className="upc-option__line">{o.line}</p>
-                <Btn href={o.url} kind="primary">Reserve the {o.name}</Btn>
+                {full.includes(o.id) ? <p className="upc-soldout">Sold out</p> : <Btn href={o.url} kind="primary">Reserve the {o.name}</Btn>}
               </li>
             ))}
           </ul>

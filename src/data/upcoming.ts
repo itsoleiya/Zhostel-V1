@@ -39,8 +39,9 @@ export const upcomingEvents: UpcomingEvent[] = [
       "Dress in white and count down to 2027 with drinks, a shooter and an open buffet of bar bites. Sundeck PHP 1,500 per pax (with a premium view of the fireworks) or Roofdeck PHP 1,000 per pax.",
     image: "events/new-years-eve/card.webp", // local copy in public/
     imageAlt: "New Year's Eve White Party at Z Hostel, fireworks behind silver lettering",
+    reservationsId: nye.eventId,
     options: nye.venues.map((v) => ({
-      name: v.name, price: `PHP ${v.price.toLocaleString("en-US")}`, line: v.short, photo: v.photo, alt: v.photoAlt,
+      id: v.id, name: v.name, price: `PHP ${v.price.toLocaleString("en-US")}`, line: v.short, photo: v.photo, alt: v.photoAlt,
       url: `events/new-years-eve/?venue=${v.id}#reserve`,
     })),
     included: ["2 cocktails, 4 local beers or 3 Coronas", "1 shooter", "Open buffet of bar bites"],

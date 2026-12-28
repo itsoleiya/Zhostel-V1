@@ -72,6 +72,7 @@
 .upc-option__price { margin: 0; font: 400 16px/1 var(--upc-sans); color: rgba(246, 241, 234, .75); }
 .upc-option__price b { font: 800 34px/1 var(--upc-display); color: var(--upc-cream); }
 .upc-option__line { margin: 6px 0 18px; font: 400 18px/1.4 var(--upc-sans); color: rgba(246, 241, 234, .9); }
+.upc-soldout { display: inline-block; margin: 0; padding: 13px 26px; border: 1px solid rgba(246, 241, 234, .35); border-radius: 999px; font: 700 16px/1.2 var(--upc-sans); color: rgba(246, 241, 234, .8); }
 .upc-both { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 12px 32px; margin-top: 32px; padding-top: 22px; border-top: 1px solid rgba(246, 241, 234, .2); font: 400 17px/1.5 var(--upc-sans); }
 .upc-both p { margin: 0; }
 .upc-both a { color: var(--upc-cream); font-weight: 700; text-decoration: underline; text-underline-offset: 4px; }

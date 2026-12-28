@@ -111,7 +111,9 @@ export interface UpcomingEvent {
   image: string;               // full URL of the source picture
   imageAlt: string;
   /** With ticket options, an event that is the only one coming up gets the wide layout: shared details once, then one photo panel per option. */
-  options?: { name: string; price: string; line: string; photo: string; alt: string; url: string }[];
+  options?: { id: string; name: string; price: string; line: string; photo: string; alt: string; url: string }[];
+  /** Event id in the reservations system, so options that are full show "Sold out" by themselves. */
+  reservationsId?: string;
   /** What every ticket includes. */
   included?: string[];
   primary: { label: string; url: string };
