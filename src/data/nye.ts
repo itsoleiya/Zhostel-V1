@@ -42,7 +42,7 @@ export const nye = {
       line: "Roofdeck A and B together, up to 100 guests.",
       extra: "",
       photo: "/vibes/archive/2020-302.webp", photoAlt: "New Year's Eve dance floor on the Roofdeck, seen from above",
-      short: "The big dance floor. Up to 150 guests.",
+      short: "The big dance floor. Up to 100 guests.",
       poster: `${IMG}/poster-roofdeck-720.webp`, posterFull: `${IMG}/nye-white-party-roofdeck.jpg`,
       alt: "New Year's Eve White Party at the Roofdeck poster, PHP 1,000 per pax",
     },

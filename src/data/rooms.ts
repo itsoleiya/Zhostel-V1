@@ -82,7 +82,7 @@ export const privateRooms: Room[] = [
     publishedPrice: ["PHP 1300", "/ bed with breakfast"],
     priceNote: "*Price may vary",
     images: [
-      img("2019/03/MG_0434-1-1000x667.jpg", "All-female dorm"),
+      { src: "/z/room-all-female-full.webp", alt: "All-female dorm with grey bunks, a built-in sink and white Z bathrobes on the wall", whole: true },
       img("2019/03/MG_0448-1000x667.jpg", "All-female dorm vanity"),
       img("2019/03/218A1758-1000x667.jpg", "All-female dorm bunks"),
     ],
