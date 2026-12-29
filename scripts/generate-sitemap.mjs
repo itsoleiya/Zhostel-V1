@@ -39,7 +39,7 @@ copyFileSync("dist/index.html", "dist/404.html");
 const shell = readFileSync("dist/index.html", "utf8");
 const esc = (t) => String(t ?? "").replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
 const pageTitles = {
-  "/": ["Z Hostel", null], "/about-z/": ["About Z | Z Hostel", null],
+  "/": ["Z Hostel | Good Vibes Only in Poblacion, Makati since 2015", "Good Vibes Only: the social hostel, roof deck and street parties where travelers and Filipinos meet in Poblacion, Makati. Beds, Salakot resto-bar, Roof Deck, Sundeck and Z Street."], "/about-z/": ["About Z | Z Hostel", null],
   "/rooms-and-services/": ["Rooms and Services | Z Hostel", null], "/events-and-activities/": ["Events and Activities | Z Hostel", null],
   "/gallery/": ["Gallery | Z Hostel", null], "/contact-us/": ["Contact Us | Z Hostel", null],
   // Christmas title + link preview until the January publish. Year-round entry to restore then:
@@ -57,6 +57,10 @@ for (let i = 2; i <= totalPages; i++) pageTitles[`/blog/page/${i}/`] = [`Blog | 
 for (const [u, t] of topicPages) pageTitles[u] = [t, null];
 for (const p of posts) pageTitles[`/${p.slug}/`] = [`${p.title} | Z Hostel`, (p.excerpt || "").slice(0, 160), p.featuredImage?.src];
 let written = 0;
+// Share card used by every page without its own picture.
+const SHARE = "/share/z-hostel-good-vibes-only-1200x630.jpg";
+// On a Netlify preview, link previews must load pictures from the preview itself, not from the public site.
+const imageOrigin = process.env.CONTEXT && process.env.CONTEXT !== "production" && process.env.DEPLOY_PRIME_URL ? process.env.DEPLOY_PRIME_URL : env.VITE_ASSET_ORIGIN || site;
 for (const [route, [title, desc, image, imageSize]] of Object.entries(pageTitles)) {
   const url = site + route;
   let html = shell.replace(/<title>[^<]*<\/title>/, `<title>${esc(title)}</title>`);
@@ -67,10 +71,12 @@ for (const [route, [title, desc, image, imageSize]] of Object.entries(pageTitles
     desc ? `<meta property="og:description" content="${esc(desc)}" />` : "",
   ].filter(Boolean).join("\n    ");
   html = html.replace(/<meta property="og:title" content="[^"]*" \/>/, `<meta property="og:title" content="${esc(title.replace(/ \| Z Hostel$/, ""))}" />`);
-  if (image) html = html.replace(/<meta property="og:image" content="[^"]*" \/>/, `<meta property="og:image" content="${esc(/^https?:/.test(image) ? image : (env.VITE_ASSET_ORIGIN || site) + image)}" />`);
-  if (imageSize) {
-    html = html.replace(/<meta property="og:image:width" content="[^"]*" \/>/, `<meta property="og:image:width" content="${imageSize[0]}" />`);
-    html = html.replace(/<meta property="og:image:height" content="[^"]*" \/>/, `<meta property="og:image:height" content="${imageSize[1]}" />`);
+  const pic = image || SHARE;
+  html = html.replace(/<meta property="og:image" content="[^"]*" \/>/, `<meta property="og:image" content="${esc(/^https?:/.test(pic) ? pic : imageOrigin + pic)}" />`);
+  if (image) {
+    // The shell describes the share card (1200x630): give this page's own size, or none, and drop the card's alt text.
+    html = html.replace(/\s*<meta property="og:image:alt" content="[^"]*" \/>/, "");
+    html = html.replace(/(\s*)<meta property="og:image:width" content="[^"]*" \/>\s*<meta property="og:image:height" content="[^"]*" \/>/, (_, gap) => imageSize ? `${gap}<meta property="og:image:width" content="${imageSize[0]}" />${gap}<meta property="og:image:height" content="${imageSize[1]}" />` : "");
   }
   html = html.replace("</head>", `    ${extra}\n  </head>`);
   // Story pages: structured data in <head> and the full text inside #root, readable without JavaScript.
