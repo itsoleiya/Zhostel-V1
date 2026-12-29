@@ -160,3 +160,6 @@ insert into public.reservation_admins (email) values ('accounting.manager@zhoste
 -- 2026-12-23: email now required on website requests (event_reservation_submit checks a valid email).
 
 -- 2026-12-28: Roofdeck capacity lowered from 150 to 100 (applied to live DB; no reservations changed).
+
+-- 2026-12-29: Operations added.
+insert into public.reservation_admins (email) values ('operations@zhostel.com') on conflict (email) do nothing;
