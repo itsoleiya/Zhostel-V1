@@ -100,6 +100,8 @@ export const exploreZ: Feature[] = [
     ],
     images: [
       { src: "/z/hood-alamat-scratch-1600.webp", alt: "Scratch and Alamat lit up at night on the Z Street block, Poblacion", caption: "Your neighbors on Z Street" },
+      { src: "/z/habhaban-room-1600.webp", alt: "Guests talking to the crew at Hab-Haban sa Poblacion, a poster-covered room with neon lights", caption: "Hab-Haban, up on the 5th floor across the street" },
+      { src: "/z/hood-nolita-alamat-1600.webp", alt: "Neon sign of Nolita Joe's pizza under the hanging plants of Alamat at night", caption: "Pizza below, Filipino pub above" },
       { src: "/z/hood-night-aerial-1600.webp", alt: "Poblacion at night from above: traffic, neon and towers around Z Hostel", caption: "Poblacion after dark" },
       { src: "/z/hood-street-bbq-1600.webp", alt: "Street barbecue skewers on the grill with cold iced tea", caption: "Street food around the corner" },
       { src: "/z/hood-old-house-1600.webp", alt: "An old wooden Poblacion house with capiz-style windows", caption: "Old Poblacion, still standing" },

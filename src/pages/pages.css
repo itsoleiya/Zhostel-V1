@@ -90,3 +90,16 @@
   .about-text { padding: 40px 20px; }
 }
 
+
+/* Hab-Haban, the neighbor on the 5th floor (Z Street page) */
+.z-habhab { background: #111; color: #fff; }
+.z-habhab__grid { display: grid; grid-template-columns: 1fr 1.5fr; gap: 48px; align-items: center; }
+.z-habhab h2 { font: 800 clamp(30px, 3.4vw, 46px)/1.08 var(--font-display); margin: 0 0 20px; color: #fff; }
+.z-habhab p { font-size: 17px; line-height: 1.6; }
+.z-habhab .btn-outline { margin: 10px 0 0; color: #fff; border-color: #fff; }
+.z-habhab .btn-outline:hover, .z-habhab .btn-outline:focus-visible { color: #000; }
+.z-habhab ul { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 10px; }
+.z-habhab li { position: relative; }
+.z-habhab li:first-child { grid-column: 1 / -1; }
+.z-habhab img { display: block; width: 100%; height: auto; }
+@media (max-width: 991px) { .z-habhab__grid { grid-template-columns: 1fr; gap: 28px; } }

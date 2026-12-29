@@ -1,5 +1,5 @@
 import { Link } from "react-router-dom";
-import { PhotoRiver, PhotoWall } from "../components/Alive";
+import { PhotoRiver, PhotoWall, zoom } from "../components/Alive";
 import Hero from "../components/Hero";
 import { SectionTitle } from "../components/Media";
 import { PhotoCta } from "../components/Sections";
@@ -7,7 +7,16 @@ import { HalloweenThemes, StatBand, TheBlock, ZStreetCalendar } from "../compone
 import { press, proof } from "../data/story";
 import { heroes, pageMeta } from "../data/pages";
 import { usePageMeta } from "../utils/meta";
+import { assetUrl } from "../utils/assets";
 import "./pages.css";
+
+// Photos of Hab-Haban sa Poblacion, a neighbor in the Vine Building (not part of Z).
+const habhab = [
+  { src: "/z/habhaban-room-1600.webp", alt: "Guests talking to the crew inside Hab-Haban sa Poblacion" },
+  { src: "/z/habhaban-dish-1600.webp", alt: "Pancit habhab topped with a fried egg, with a strip of banana leaf" },
+  { src: "/z/habhaban-kitchen-1600.webp", alt: "Cooking at the wok in the open kitchen of Hab-Haban" },
+  { src: "/z/habhaban-wall-1600.webp", alt: "Hab-Haban sa Poblacion street food banner on the wall" },
+];
 
 export default function ZStreet() {
   const m = pageMeta.zstreet;
@@ -56,6 +65,20 @@ export default function ZStreet() {
             <SectionTitle>The block</SectionTitle>
             <p style={{ maxWidth: 760, margin: "0 auto 30px" }}>Z Street is a block, not one venue: Z Hostel, the Vine Building across the street, and the bars and kitchens of Don Pedro, Alfonso and Fermina.</p>
             <TheBlock />
+          </div>
+        </section>
+
+        <section className="section z-habhab" aria-labelledby="habhaban">
+          <div className="container z-habhab__grid">
+            <div>
+              <h2 id="habhaban">Lucban noodles, five floors up</h2>
+              <p>Climb the Vine Building, right across from Z, and you end up in a brick room full of posters, flags and guitars. This is Hab-Haban sa Poblacion, where Chef Punk left the band and picked up a wok.</p>
+              <p>Order the pancit habhab, the noodles of Lucban, Quezon. Back home it is eaten straight off a banana leaf, no fork. Up here it comes with an egg on top and good company at the next table.</p>
+              <a className="btn-outline" href="https://www.instagram.com/_chefpunk_/" target="_blank" rel="noopener noreferrer"><span>Check if they're open tonight</span><span className="sr-only"> (opens Instagram)</span></a>
+            </div>
+            <ul>
+              {habhab.map((p) => <li key={p.src} className="zoomable"><img {...zoom} src={assetUrl(p.src)} width={1280} height={720} alt={p.alt} loading="lazy" decoding="async" /></li>)}
+            </ul>
           </div>
         </section>
 
