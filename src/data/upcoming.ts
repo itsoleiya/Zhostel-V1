@@ -40,6 +40,7 @@ export const upcomingEvents: UpcomingEvent[] = [
     image: "events/new-years-eve/card.webp", // local copy in public/
     imageAlt: "New Year's Eve White Party at Z Hostel, fireworks behind silver lettering",
     reservationsId: nye.eventId,
+    closesAt: nye.closesAt,
     options: nye.venues.map((v) => ({
       id: v.id, name: v.name, price: `PHP ${v.price.toLocaleString("en-US")}`, line: v.short, photo: v.photo, alt: v.photoAlt,
       url: `events/new-years-eve/?venue=${v.id}#reserve`,
@@ -55,6 +56,6 @@ export const announcement = {
   label: "",
   links: [
     { eventId: "salakot-sessions-dec-2026", text: "New at Z: Salakot, our ground-floor resto-bar. DJs Wed to Sat", url: "eat-and-drink/#salakot" },
-    { eventId: "nye-2026", text: "New Year's Eve White Party, Dec 31: reserve your slot", url: "events/new-years-eve/" },
+    { eventId: "nye-2026", text: "New Year's Eve White Party, Dec 31: reserve your slot", closedText: "New Year's Eve White Party, tonight from 7PM: call for last-minute slots", url: "events/new-years-eve/" },
   ],
 };

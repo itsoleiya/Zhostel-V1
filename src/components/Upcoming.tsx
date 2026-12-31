@@ -1,4 +1,5 @@
 import { useEffect, useState } from "react";
+import { nye } from "../data/nye";
 import { upcomingEvents, upcomingSection } from "../data/upcoming";
 import type { UpcomingEvent } from "../data/types";
 import { assetUrl } from "../utils/assets";
@@ -76,6 +77,7 @@ export default function Upcoming({ id = "coming-up" }: { id?: string }) {
   const full = useSoldOut(live.length === 1 ? live[0].reservationsId : undefined);
   if (live.length === 0) return null;
   const [only] = live;
+  const closed = Boolean(only.closesAt && now >= Date.parse(only.closesAt));
 
   if (live.length === 1 && only.options) {
     return (
@@ -101,7 +103,7 @@ export default function Upcoming({ id = "coming-up" }: { id?: string }) {
                   <p className="upc-option__price"><b>{o.price}</b> per person</p>
                 </div>
                 <p className="upc-option__line">{o.line}</p>
-                {full.includes(o.id) ? <p className="upc-soldout">Sold out</p> : <Btn href={o.url} kind="primary">Reserve the {o.name}</Btn>}
+                {full.includes(o.id) ? <p className="upc-soldout">Sold out</p> : closed ? <a className="upc-btn upc-btn--primary" href={`tel:${nye.contact.phoneTel}`}>Call for last-minute slots</a> : <Btn href={o.url} kind="primary">Reserve the {o.name}</Btn>}
               </li>
             ))}
           </ul>

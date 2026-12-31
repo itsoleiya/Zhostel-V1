@@ -114,6 +114,8 @@ export interface UpcomingEvent {
   options?: { id: string; name: string; price: string; line: string; photo: string; alt: string; url: string }[];
   /** Event id in the reservations system, so options that are full show "Sold out" by themselves. */
   reservationsId?: string;
+  /** Online requests stop at this time; buttons then point to the phone. */
+  closesAt?: string;
   /** What every ticket includes. */
   included?: string[];
   primary: { label: string; url: string };

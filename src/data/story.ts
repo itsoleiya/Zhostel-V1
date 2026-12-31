@@ -234,7 +234,7 @@ export const franchises: Franchise[] = [
 export const proof = [
   { big: "Permitted", text: "Every Z Street is permitted by the City of Makati and Barangay Poblacion, with medics, CCTV and professional crowd management on the street." },
   { big: "Endorsed", text: "The Makati Tourism Office endorsed the Z Street calendar by name and date in September 2023." },
-  { big: "Original", text: "Hostelworld calls Z “Manila’s original social hostel.”", url: "https://www.hostelworld.com/hostels/p/92045/manila-z-hostel/" },
+  { big: "Original", text: "Z’s Hostelworld listing describes it as a “pioneering social hostel.”", url: "https://www.hostelworld.com/hostels/p/92045/manila-z-hostel/" },
 ];
 
 export const press = [

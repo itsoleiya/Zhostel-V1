@@ -15,6 +15,7 @@ export default function Announcement() {
     return !ev || now < Date.parse(ev.endsAt);
   });
   if (!links.length) return null;
+  const closed = (id: string) => { const c = upcomingEvents.find((e) => e.id === id)?.closesAt; return Boolean(c && now >= Date.parse(c)); };
 
   return (
     <aside className="announce" aria-label="Upcoming events">
@@ -27,7 +28,7 @@ export default function Announcement() {
             <span key={l.eventId}>
               {i > 0 && <span className="announce__sep" aria-hidden="true"> · </span>}
               <a href={href} target={ext ? "_blank" : undefined} rel={ext ? "noopener noreferrer" : undefined}>
-                {l.text}{ext && <span className="sr-only"> (opens in a new tab)</span>}
+                {closed(l.eventId) && "closedText" in l ? l.closedText : l.text}{ext && <span className="sr-only"> (opens in a new tab)</span>}
               </a>
             </span>
           );
