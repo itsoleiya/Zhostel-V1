@@ -16,13 +16,11 @@ const BANNER_IMG_SMALL = "/events/packages/salakot-banner-960.webp";
 // Images (xmas-art-2048/mobile.webp) are set in EventPackages.css (.ep-xmas__art).
 
 export default function EventPackages() {
-  // Christmas title + link preview (README). Year-round values return in the January publish:
-  //   title "Event Packages | Z Hostel", image omitted, and the matching entry in scripts/generate-sitemap.mjs.
+  // Year-round title and link preview (switched back from the Christmas ones in the January 2027 publish).
   usePageMeta({
-    title: "Christmas Party Venue in Poblacion, Makati | Salakot at Z Hostel",
+    title: "Event Packages | Z Hostel",
     path: "/event-packages/",
-    description: "New streetside resto-bar at Z Hostel. Private parties for 30–60 guests from ₱30,000, fully consumable. No venue fee.",
-    image: "https://zhostel.com/events/packages/og-christmas-art-1200x630.jpg",
+    description: "Barkada, birthday, corporate and private events at Z Hostel, Poblacion Makati. No venue fee: fully consumable packages.",
   });
 
   const formRef = useRef<HTMLElement>(null);

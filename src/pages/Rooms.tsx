@@ -39,6 +39,7 @@ export default function Rooms() {
             <SectionTitle>Rooms</SectionTitle>
             <h2 className="rooms-intro-title">{mixedDormsIntro.heading}</h2>
             <p className="rooms-intro">{mixedDormsIntro.body}</p>
+            <p className="rooms-intro"><b>Check-in from 2:00 PM · Check-out by 11:00 AM</b></p>
             {mixedDorms.map((r, i) => (
               <SplitRow key={r.id} images={r.images} imageSide={i % 2 === 0 ? "left" : "right"} label={`${r.name} dorm photos`} tall>
                 <RoomText room={r} />

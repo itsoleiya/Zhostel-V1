@@ -63,7 +63,7 @@ export default function NewYearsEve() {
               <p className="nye-note">This party is over. Thank you for celebrating with us! See what's next on our <Link to="/events-and-activities/">events page</Link>.</p>
             ) : (
               <div className="nye-actions">
-                <a className="nye-btn" href="#reserve" onClick={(e) => { e.preventDefault(); formRef.current?.scrollIntoView({ behavior: "smooth", block: "start" }); }}>Reserve your slot</a>
+                {phase === "open" && <a className="nye-btn" href="#reserve" onClick={(e) => { e.preventDefault(); formRef.current?.scrollIntoView({ behavior: "smooth", block: "start" }); }}>Reserve your slot</a>}
                 <a className="nye-btn nye-btn--ghost" href="#venues">See prices</a>
               </div>
             )}

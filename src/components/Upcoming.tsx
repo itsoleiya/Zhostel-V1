@@ -103,7 +103,7 @@ export default function Upcoming({ id = "coming-up" }: { id?: string }) {
                   <p className="upc-option__price"><b>{o.price}</b> per person</p>
                 </div>
                 <p className="upc-option__line">{o.line}</p>
-                {full.includes(o.id) ? <p className="upc-soldout">Sold out</p> : closed ? <a className="upc-btn upc-btn--primary" href={`tel:${nye.contact.phoneTel}`}>Call for last-minute slots</a> : <Btn href={o.url} kind="primary">Reserve the {o.name}</Btn>}
+                {full.includes(o.id) ? <p className="upc-soldout">Sold out</p> : now >= Date.parse(only.startsAt) ? null : closed ? <a className="upc-btn upc-btn--primary" href={`tel:${nye.contact.phoneTel}`}>Call for last-minute slots</a> : <Btn href={o.url} kind="primary">Reserve the {o.name}</Btn>}
               </li>
             ))}
           </ul>

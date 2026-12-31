@@ -56,6 +56,6 @@ export const announcement = {
   label: "",
   links: [
     { eventId: "salakot-sessions-dec-2026", text: "New at Z: Salakot, our ground-floor resto-bar. DJs Wed to Sat", url: "eat-and-drink/#salakot" },
-    { eventId: "nye-2026", text: "New Year's Eve White Party, Dec 31: reserve your slot", closedText: "New Year's Eve White Party, tonight from 7PM: call for last-minute slots", url: "events/new-years-eve/" },
+    { eventId: "nye-2026", text: "New Year's Eve White Party, Dec 31: reserve your slot", closedText: "New Year's Eve White Party, tonight from 7PM: call for last-minute slots", liveText: "New Year's Eve White Party: happening now, til late", url: "events/new-years-eve/" },
   ],
 };

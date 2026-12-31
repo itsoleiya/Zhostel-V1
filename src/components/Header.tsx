@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState } from "react";
 import { Link, useLocation } from "react-router-dom";
+import { nye } from "../data/nye";
 import { navGroups, navPrimary, site } from "../data/site";
 import { venues } from "../data/venues";
 import { assetUrl } from "../utils/assets";
@@ -77,7 +78,7 @@ export default function Header() {
               <div key={g.title} className="zmenu__group">
                 <h2>{g.title}</h2>
                 <ul>
-                  {g.links.map((l) => <li key={l.to}><NavLink to={l.to} current={isCurrent(l.to)}>{l.label}</NavLink></li>)}
+                  {g.links.filter((l) => l.to !== nye.path || Date.now() < Date.parse(nye.endsAt)).map((l) => <li key={l.to}><NavLink to={l.to} current={isCurrent(l.to)}>{l.label}</NavLink></li>)}
                 </ul>
               </div>
             ))}

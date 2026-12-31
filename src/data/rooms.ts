@@ -96,7 +96,7 @@ export const privateRooms: Room[] = [
       "Good vibes taken on a whole new level! Strategically located on the highest floors, our private rooms are the perfect place for comfort while staying at the hostel --- it is fully air-conditioned, features a queen size bed with two pillows and duvet, your own private bathroom en-suite, and two bathrobes. And the great part? You are just a few steps away from the world-renowned Z Roofdeck, which gives you a breathtaking view of the skyline while having some cold beers at the bar. The music beats might just get you in the groove for some drinks and socializing at night! So if you are looking for a good night’s sleep, this might not be the ideal place for you.",
     ],
     notes: ["*Hairdryer, flat iron and board are available upon request", "*Free Breakfast for 2 included", "*Room Size: 15 sqm."],
-    publishedPrice: ["PHP 3000"],
+    publishedPrice: ["From PHP 3000"],
     priceNote: "*Price may vary",
     images: [
       { src: "/z/room-private-queen-full.webp", alt: "Private room with a queen bed, reading lamps and a wide window", whole: true },
@@ -117,7 +117,7 @@ export const privateRooms: Room[] = [
       "Privacy and personal space in one — Z Hostel is spoiling you with this Private Bunk Bed Room! Now you can have a whole room for you and your buddy but you also get your own down or private time from each other. Not that being cozy is bad but you get what we mean!",
     ],
     notes: ["*Hairdryer, flat iron and board are available upon request", "*Free Breakfast for 2 included", "*Room Size: 15 sqm."],
-    publishedPrice: ["PHP 3000"],
+    publishedPrice: ["From PHP 3000"],
     priceNote: "*Price may vary",
     images: [
       { src: "/z/room-private-bunk-full.webp", alt: "Private room with a bunk bed and reading lamps", whole: true },
